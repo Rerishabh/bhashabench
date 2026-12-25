@@ -1,0 +1,1 @@
+"""BhashaBench backend application package."""

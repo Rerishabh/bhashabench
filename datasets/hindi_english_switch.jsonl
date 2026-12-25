@@ -1,0 +1,24 @@
+{"id":"HB001","input":"Kal mujhe Hyderabad jaana hai","expected_text":"Kal mujhe Hyderabad jaana hai","expected_entities":["Hyderabad"],"category":"code_switching"}
+{"id":"HB002","input":"मुझे कल दिल्ली जाना है","expected_text":"मुझे कल दिल्ली जाना है","expected_entities":["दिल्ली"],"category":"devanagari"}
+{"id":"HB003","input":"Please Rohan ko report bhej dena","expected_text":"Please Rohan ko report bhej dena","expected_entities":["Rohan"],"category":"mixed_instruction"}
+{"id":"HB004","input":"Meeting 25 December 2026 ko hai","expected_text":"Meeting 25 December 2026 ko hai","expected_entities":[],"category":"dates"}
+{"id":"HB005","input":"₹2500 ka payment kal karna","expected_text":"₹2500 ka payment kal karna","expected_entities":[],"category":"currency"}
+{"id":"HB006","input":"Discount 3.75 percent hai","expected_text":"Discount 3.75 percent hai","expected_entities":[],"category":"decimal_numbers"}
+{"id":"HB007","input":"Mera number 98765-43210 hai","expected_text":"Mera number 98765-43210 hai","expected_entities":[],"category":"phone_numbers"}
+{"id":"HB008","input":"Ananya Chennai se aa rahi hai","expected_text":"Ananya Chennai se aa rahi hai","expected_entities":["Ananya","Chennai"],"category":"names_and_cities"}
+{"id":"HB009","input":"राहुल को Mumbai office में मिलना","expected_text":"राहुल को Mumbai office में मिलना","expected_entities":["राहुल","Mumbai"],"category":"mixed_script_entities"}
+{"id":"HB010","input":"Sarvam AI ने नया update जारी किया","expected_text":"Sarvam AI ने नया update जारी किया","expected_entities":["Sarvam AI"],"category":"organizations"}
+{"id":"HB011","input":"Bengaluru में आज traffic बहुत slow है","expected_text":"Bengaluru में आज traffic बहुत slow है","expected_entities":["Bengaluru"],"category":"code_switching"}
+{"id":"HB012","input":"कृपया इस email का short summary भेजें","expected_text":"कृपया इस email का short summary भेजें","expected_entities":[],"category":"mixed_instruction"}
+{"id":"HB013","input":"Train 12951 रात 8:45 बजे Kanpur पहुँचेगी","expected_text":"Train 12951 रात 8:45 बजे Kanpur पहुँचेगी","expected_entities":["Kanpur"],"category":"dates_and_times"}
+{"id":"HB014","input":"Aaj account se 12500 रुपये transfer हुए","expected_text":"Aaj account se 12500 रुपये transfer हुए","expected_entities":[],"category":"currency"}
+{"id":"HB015","input":"Temperature 36.6 degree है","expected_text":"Temperature 36.6 degree है","expected_entities":[],"category":"decimal_numbers"}
+{"id":"HB016","input":"Meera ने Infosys Bengaluru में join किया","expected_text":"Meera ने Infosys Bengaluru में join किया","expected_entities":["Meera","Infosys","Bengaluru"],"category":"names_and_organizations"}
+{"id":"HB017","input":"कल Chennai से flight 6 बजे है","expected_text":"कल Chennai से flight 6 बजे है","expected_entities":["Chennai"],"category":"code_switching"}
+{"id":"HB018","input":"इस paragraph को English में translate करो","expected_text":"इस paragraph को English में translate करो","expected_entities":[],"category":"mixed_instruction"}
+{"id":"HB019","input":"Jaipur में 14 August को event होगा","expected_text":"Jaipur में 14 August को event होगा","expected_entities":["Jaipur"],"category":"dates_and_cities"}
+{"id":"HB020","input":"₹499.99 का refund process हो गया","expected_text":"₹499.99 का refund process हो गया","expected_entities":[],"category":"currency_and_decimals"}
+{"id":"HB021","input":"Amit ने Indian Railways को feedback दिया","expected_text":"Amit ने Indian Railways को feedback दिया","expected_entities":["Amit","Indian Railways"],"category":"names_and_organizations"}
+{"id":"HB022","input":"मेरा customer ID 440012 और OTP 7834 है","expected_text":"मेरा customer ID 440012 और OTP 7834 है","expected_entities":[],"category":"numeric_sequences"}
+{"id":"HB023","input":"Can you कल शाम 5 बजे call करना?","expected_text":"Can you कल शाम 5 बजे call करना?","expected_entities":[],"category":"mixed_instruction"}
+{"id":"HB024","input":"Kochi में weather 29.4 degree है","expected_text":"Kochi में weather 29.4 degree है","expected_entities":["Kochi"],"category":"cities_and_decimals"}
