@@ -1,4 +1,13 @@
 # BhashaBench
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Bulbul_%7C_Saaras-6F42C1)
+![pytest](https://img.shields.io/badge/pytest-210_passed-0A9EDC?logo=pytest&logoColor=white)
+![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
+![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_%7C_18_TTS_%2B_18_STT-2EA043)
+![Median Latency](https://img.shields.io/badge/Median_Latency-1.74s_(v4--flash)-007EC6)
+![CER / WER](https://img.shields.io/badge/Round--Trip_CER%2FWER-1.79%25_%2F_2.56%25-8957E5)
+
 
 **Making Indian-language AI measurable.**
 
@@ -6,7 +15,7 @@
 **Track:** Beta Testers  
 **Category:** Multilingual AI Evaluation & Reliability Engineering
 
-**Tags:** `@SarvamAI` `@SarvamForDevs` `#SarvamYearEndHackathon` `#AI` `#SpeechAI` `#MultilingualAI` `#Evaluation`
+
 
 BhashaBench is a reproducible multilingual AI evaluation platform focused on Indian-language applications. It combines an offline, deterministic evaluation engine with isolated Sarvam AI adapters, Hindi and Hindi-English reference samples, speech-generation benchmarking, and independent quality metrics.
 
