@@ -1,13 +1,12 @@
 # BhashaBench
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Bulbul_%7C_Saaras-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-210_passed-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-222_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
-![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_%7C_18_TTS_%2B_18_STT-2EA043)
-![Median Latency](https://img.shields.io/badge/Median_Latency-1.74s_(v4--flash)-007EC6)
-![CER / WER](https://img.shields.io/badge/Round--Trip_CER%2FWER-1.79%25_%2F_2.56%25-8957E5)
-
+![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
+![Evaluations](https://img.shields.io/badge/Evaluations-180_Successful-8957E5)
 
 **Making Indian-language AI measurable.**
 
@@ -15,15 +14,17 @@
 **Track:** Beta Testers  
 **Category:** Multilingual AI Evaluation & Reliability Engineering
 
+BhashaBench is a reproducible multilingual AI evaluation platform focused on Indian-language applications.
 
-
-BhashaBench is a reproducible multilingual AI evaluation platform focused on Indian-language applications. It combines an offline, deterministic evaluation engine with isolated Sarvam AI adapters, Hindi and Hindi-English reference samples, speech-generation benchmarking, and independent quality metrics.
+It combines an offline, deterministic evaluation engine with isolated Sarvam AI adapters, Hindi and Hindi-English reference samples, speech-generation benchmarking, and independent quality metrics.
 
 Its goal is to make multilingual AI performance measurable beyond a single broad accuracy score.
 
 ## Problem Statement
 
-Transcription and speech quality cannot be captured by a single metric. A system can produce a plausible sentence while dropping a number, changing an entity, or mishandling a Hindi-English language switch.
+Transcription and speech quality cannot be captured by a single metric.
+
+A system can produce a plausible sentence while dropping a number, changing an entity, mishandling a Hindi-English language switch, or producing inconsistent results across repeated requests.
 
 BhashaBench evaluates these dimensions independently so developers can identify where model outputs differ, investigate reliability issues, and make evidence-based comparisons.
 
@@ -36,7 +37,10 @@ BhashaBench evaluates these dimensions independently so developers can identify 
 - Isolated Sarvam AI adapters for chat, speech-to-text, and text-to-speech.
 - Support for public Bulbul v3 and v4-flash TTS models.
 - An isolated, environment-configured adapter for Sarvam's latest TTS model.
-- A three-way TTS benchmark runner with optional Saaras speech-to-text round-trip evaluation.
+- Three-way TTS benchmark runner with optional Saaras speech-to-text round-trip evaluation.
+- Configurable repeated benchmark runs with per-model and per-prompt statistics.
+- Median, mean, p95, minimum, and maximum latency analysis.
+- JSON and CSV benchmark reports.
 - FastAPI health and evaluation endpoints that work without model credentials.
 - Offline automated tests for metrics, API validation, adapters, and benchmark functionality.
 
@@ -131,11 +135,13 @@ Unsupported-script-only inputs have no recognized distribution. They match one a
 
 The benchmark compares three TTS configurations across six fixed Hindi (`hi-IN`) and Hindi-English code-mixed prompts.
 
-Evaluated configurations:
+### Evaluated Configurations
 
 1. **Bulbul v3**
 2. **Bulbul v4-flash**
-3. **Sarvam's latest TTS model**, represented by the public alias `sarvam-latest-tts`
+3. **Sarvam's latest TTS model**, represented publicly by the neutral alias `sarvam-latest-tts`.
+
+### Prompt Coverage
 
 The six prompts cover:
 
@@ -146,7 +152,7 @@ The six prompts cover:
 - Code-mixed numbers
 - Code-mixed conversation
 
-The runner supports:
+### Benchmark Capabilities
 
 - TTS generation and audio saving.
 - Full-response latency measurement.
@@ -154,88 +160,142 @@ The runner supports:
 - Sanitized request metadata.
 - Optional Saaras STT round-trip evaluation.
 - CER and WER calculation against reference text.
+- Configurable repeated runs using `--repeats`.
+- Per-model and per-prompt aggregation.
+- Minimum, median, mean, p95, and maximum latency statistics.
 - Dry-run configuration validation without API calls.
 - JSON and CSV benchmark reports.
+- Configurable output directory using `--output-dir`.
 
-### Preliminary Benchmark Results
+## Five-Repeat Benchmark Results
 
-**Initial single-run snapshot: 18/18 successful TTS generations and 18/18 successful STT round trips, with zero reported warnings.**
+**Day 3: 180 successful evaluations across three TTS configurations.**
 
-| Model | Success | Median Latency | Mean Latency | Mean Audio Size | STT Samples | Mean CER | Mean WER |
+The benchmark was executed with five repetitions per prompt and model.
+
+| Evaluation | Result |
+| --- | ---: |
+| TTS configurations | 3 |
+| Prompts per configuration | 6 |
+| Repetitions per prompt | 5 |
+| TTS generations | 90/90 successful |
+| STT evaluations | 90/90 successful |
+| Total evaluations | 180 |
+| Reported failures | 0 |
+
+### Model Comparison
+
+| Model | TTS Success | Median Latency | Mean Latency | p95 Latency | Maximum Latency | Mean CER | Mean WER |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `bulbul:v3` | 6/6 | 3,661.0 ms | 5,636.9 ms | 148,690.3 B | 6 | 0.0258 | 0.0360 |
-| `bulbul:v4-flash` | 6/6 | 1,744.2 ms | 4,354.4 ms | 168,212 B | 6 | 0.0179 | 0.0256 |
-| `sarvam-latest-tts` | 6/6 | 1,870.7 ms | 8,437.4 ms | 187,616 B | 6 | 0.0179 | 0.0256 |
+| `bulbul:v3` | 30/30 | 1,225.1 ms | 1,296.2 ms | 1,839.7 ms | 2,148.7 ms | 0.0250 | 0.0303 |
+| `bulbul:v4-flash` | 30/30 | 891.0 ms | 1,003.4 ms | 1,655.1 ms | 3,296.1 ms | 0.0179 | 0.0256 |
+| `sarvam-latest-tts` | 30/30 | 1,225.1 ms | 1,243.5 ms | 1,776.2 ms | 2,213.0 ms | 0.0196 | 0.0287 |
 
-*These are preliminary observations from one run over six prompts, not statistically conclusive model rankings. Latency is full-response wall-clock time. CER and WER measure the TTS-to-STT round trip and can include speech-recognition and number-formatting effects.*
+### Key Findings
 
-### Notable Observations
+**1. Bulbul v4-flash recorded the lowest median latency.**
 
-**1. Latency differences**
+Its median latency was 891.0 ms, compared with 1,225.1 ms for both Bulbul v3 and the latest TTS configuration.
 
-Bulbul v4-flash recorded the lowest median latency in this initial run at 1.74 seconds. The latest TTS configuration recorded 1.87 seconds, while Bulbul v3 recorded 3.66 seconds.
+This represents approximately 27.3% lower median latency than the other two configurations in this benchmark session.
 
-**2. Conversational prompt latency spikes**
+**2. Bulbul v4-flash recorded the lowest mean latency.**
 
-Longer conversational prompts produced substantial latency spikes across all three configurations:
+Its mean latency was 1,003.4 ms, approximately 19.3% lower than the latest TTS configuration.
 
-| Prompt | Bulbul v3 | Bulbul v4-flash | Latest TTS |
-| --- | ---: | ---: | ---: |
-| `mix_conversation` | 12.35 s | 18.72 s | 29.78 s |
+It also recorded the lowest mean CER and WER in this experiment.
 
-This highlights the importance of measuring latency across different prompt lengths and content types.
+However, its maximum observed latency was 3,296.1 ms, higher than the maximum observed for the other two configurations.
 
-**3. Round-trip scoring**
+**3. Repeated evaluation exposed numeric-format discrepancies.**
 
-Bulbul v4-flash and the latest TTS configuration tied in the initial aggregate round-trip scores:
+The `mix_numbers` prompt used this reference:
 
-- CER: 0.0179
-- WER: 0.0256
+`आपका order 25 December को deliver होगा और total amount 1499 रुपये है।`
 
-**4. Numeric prompt investigation**
+Across all 15 model repetitions, Saaras produced a transcript containing:
 
-All three configurations produced identical CER and WER on the `mix_numbers` prompt:
+`आपका order 25 December को deliver होगा और total amount ₹1499 है।`
 
-- CER: 0.1071
-- WER: 0.1538
+This produced a recurring CER of 0.1071 and WER of 0.1538.
 
-This suggests a potential shared STT or number-normalization issue worth investigating. It does not independently establish that the TTS outputs had identical pronunciation errors.
+The discrepancy highlights the importance of distinguishing numeric meaning from surface-form differences. It does not independently establish whether the issue originates in speech generation or speech recognition.
 
-**5. Consistent results on several prompts**
+**4. Repeated evaluation detected intermittent round-trip substitutions.**
 
-Four of the six prompts achieved zero CER and WER across all three configurations.
+Two notable discrepancies appeared in the Bulbul v3 results:
 
-### Running the Benchmark
+- `mix_numbers`, repetition 3: the transcript contained `25 January` instead of the reference `25 December`.
+- `hi_conversation`, repetition 2: the transcript contained `आए` instead of the reference `रहे`.
+
+These are observed TTS-to-STT round-trip discrepancies. Their source has not yet been established through independent audio inspection.
+
+**5. Repeated runs provide more useful evidence than single-run snapshots.**
+
+The five-repeat experiment exposed inconsistencies that would have been easy to miss in a single-run benchmark.
+
+### Benchmark Interpretation and Limitations
+
+These results represent one benchmark session using six prompts and five repetitions per model/prompt combination.
+
+They should be interpreted as descriptive experimental observations, not statistically conclusive model rankings or production latency guarantees.
+
+In particular:
+
+- The p95 values are calculated from 30 observations per model using linear interpolation. They are not production-scale latency SLO measurements.
+- Latency represents full-response wall-clock time.
+- CER and WER measure the combined TTS-to-STT round trip. They can include speech-recognition, pronunciation, transcription, and text-normalization effects.
+- A transcript discrepancy does not independently prove that the TTS model generated incorrect speech.
+- Audio file size is not a direct measure of speech quality.
+- No subjective voice-quality ranking is claimed.
+- Further repetitions, additional prompts, and independent audio inspection are needed for stronger conclusions.
+
+## Running the Benchmark
 
 Run these commands from the `backend` directory in Windows PowerShell.
 
-The benchmark requires `SARVAM_API_KEY` and the environment-configured beta model setting in `backend/.env`. The beta speaker can be supplied through the command line.
+The benchmark requires `SARVAM_API_KEY` and the environment-configured beta model setting in `backend/.env`. Supply the beta speaker through the command line or the corresponding local environment configuration.
 
-Validate configuration without making API calls:
-
-```powershell
-..\.venv\Scripts\python.exe scripts\benchmark_tts_3way.py --dry-run --beta-speaker aparna_hi_customer
-```
-
-Run the live benchmark with Saaras STT round-trip scoring:
+### Validate Configuration Without API Calls
 
 ```powershell
-..\.venv\Scripts\python.exe scripts\benchmark_tts_3way.py --with-stt --beta-speaker aparna_hi_customer
+..\.venv\Scripts\python.exe scripts\benchmark_tts_3way.py --dry-run --beta-speaker YOUR_CONFIGURED_SPEAKER
 ```
 
-The live run performs up to 18 TTS generations and 18 STT calls.
+### Run a Standard Benchmark
 
-Generated files:
+```powershell
+..\.venv\Scripts\python.exe scripts\benchmark_tts_3way.py --with-stt --beta-speaker YOUR_CONFIGURED_SPEAKER
+```
+
+### Run Five Repetitions
+
+```powershell
+..\.venv\Scripts\python.exe scripts\benchmark_tts_3way.py `
+  --with-stt `
+  --repeats 5 `
+  --beta-speaker YOUR_CONFIGURED_SPEAKER `
+  --output-dir ..\outputs\tts_benchmark_3way_r5
+```
+
+With six prompts, three configurations, and five repetitions, the run performs up to:
+
+- 90 TTS generations.
+- 90 STT evaluations.
+
+### Generated Files
 
 ```text
 outputs/
-└── tts_benchmark_3way/
+└── tts_benchmark_3way_r5/
     ├── audio/
     ├── results.json
     └── summary.csv
 ```
 
-These outputs are local and Git-ignored.
+The JSON report contains individual run records and aggregated statistics by model and prompt. The CSV report contains individual and aggregated benchmark rows.
+
+Generated audio and reports are local benchmark artifacts and are excluded from Git.
 
 ## Dataset
 
@@ -294,7 +354,7 @@ Populate the required values locally:
 - `SARVAM_CHAT_MODEL` (optional, for chat adapter use)
 - `SARVAM_BETA_TTS_MODEL` (for the isolated latest-TTS adapter)
 
-Never commit `.env` files or expose credentials and private model identifiers in source code, logs, or public documentation.
+Never commit `.env` files or expose credentials, private model identifiers, or private preview URLs in source code, logs, or public documentation.
 
 ### Run the API
 
@@ -338,16 +398,17 @@ $env:PYTHONPATH = "."
 ..\.venv\Scripts\python.exe -m pytest -v
 ```
 
-**210 offline tests passing**, covering:
+**222 offline tests reported passing**, covering:
 
 - Deterministic evaluation metrics.
 - API validation and responses.
 - Mocked Sarvam adapter behavior.
 - Isolated latest-TTS adapter behavior.
 - Three-way benchmark runner functionality.
+- Repeated benchmark execution and aggregation.
 - JSONL dataset structure.
 
-The offline tests do not make network calls or consume model credits.
+The offline tests use mocked adapters and do not make live model calls or consume model credits.
 
 ## Security Notes
 
@@ -372,24 +433,27 @@ The offline tests do not make network calls or consume model credits.
 - Isolated environment-configured latest-TTS adapter.
 - Three-way TTS benchmark runner.
 - Optional Saaras STT round-trip scoring.
-- Dry-run benchmark validation.
+- Configurable repeated benchmarking.
+- Per-model and per-prompt aggregation.
+- Median, mean, p95, minimum, and maximum latency reporting.
+- JSON and CSV benchmark reports.
 - FastAPI health and evaluation endpoints.
-- 210 passing offline tests.
+- 222 reported passing offline tests.
 
 ### Next Steps
 
-- Repeated multi-run benchmarking with at least five runs per prompt and model.
-- Median, mean, p95, and latency-variance analysis.
-- Inspection of exact `mix_numbers` references and STT transcripts.
-- Expanded long-form Hindi and code-mixed conversational prompts.
-- Duration-aware speech evaluation.
-- Audio quality assessment beyond automated round-trip metrics.
-- Persistent result storage.
-- Frontend evaluation interface and experiment dashboards.
+- Validate speech-generation and recognition support across additional Indian languages.
+- Expand the reference dataset beyond Hindi and Hindi-English code-switching.
+- Build a multilingual benchmark suite with language-specific reference samples.
+- Inspect audio for the detected round-trip substitutions.
+- Add duration-aware speech evaluation.
+- Introduce subjective audio-quality assessment alongside automated metrics.
+- Build a Streamlit dashboard for benchmark exploration and model comparison.
+- Add persistent experiment history and reproducibility metadata.
 
 ---
 
-**BhashaBench is being built around one principle: multilingual AI should be evaluated across the details that matter, not hidden behind a single score.**
+**BhashaBench is built around one principle: multilingual AI should be evaluated across the details that matter, not hidden behind a single score.**
 
 Built for the **Sarvam Year-End Hackathon 2026**.
 
