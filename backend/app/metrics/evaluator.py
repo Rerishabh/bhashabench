@@ -2,7 +2,10 @@
 
 from collections import Counter
 import re
+from typing import Any
 import unicodedata
+
+from .numeric import evaluate_numeric_preservation
 
 
 _CURRENCY_PREFIX_PATTERN = re.compile(r"(?<![^\W\d_])(?:rs\.?|inr)(?=[-+]?\d)", re.IGNORECASE)
@@ -198,14 +201,21 @@ def evaluate_pair(
     hypothesis: str,
     expected_entities: list[str] | None = None,
     predicted_entities: list[str] | None = None,
-) -> dict[str, float | None]:
+    language: str | None = None,
+) -> dict[str, Any]:
     """Return each benchmark metric independently, without a composite score.
 
     ``wer`` and ``cer`` are lower-is-better (>= 0.0, can exceed 1.0). The other
     three are higher-is-better, in [0.0, 1.0]. ``entity_accuracy`` is None when
     either entity list is None, because the evaluation is incomplete.
+
+    Giving a ``language`` (such as ``te-IN``) adds the six ``numeric_*`` fields of
+    ``evaluate_numeric_preservation``: precision, recall and F1 in [0.0, 1.0],
+    whether the entities match exactly, and the entity counts of each text. Without
+    it, the result keeps only the five fields above. ``numeric_accuracy`` compares
+    bare numbers and is not affected by ``language``.
     """
-    return {
+    scores: dict[str, Any] = {
         "wer": calculate_wer(reference, hypothesis),
         "cer": calculate_cer(reference, hypothesis),
         "numeric_accuracy": numeric_accuracy(reference, hypothesis),
@@ -216,3 +226,14 @@ def evaluate_pair(
         ),
         "code_switch_accuracy": code_switch_accuracy(reference, hypothesis),
     }
+    if language is not None:
+        numeric = evaluate_numeric_preservation(reference, hypothesis, language)
+        scores |= {
+            "numeric_precision": numeric.precision,
+            "numeric_recall": numeric.recall,
+            "numeric_f1": numeric.f1,
+            "numeric_exact_match": numeric.exact_match,
+            "numeric_reference_entities": dict(numeric.reference_entities),
+            "numeric_hypothesis_entities": dict(numeric.hypothesis_entities),
+        }
+    return scores
