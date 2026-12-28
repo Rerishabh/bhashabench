@@ -1,4 +1,5 @@
-﻿import json
+﻿import importlib.util
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +15,10 @@ NUMERIC_SCORES = ["precision", "recall", "f1"]
 NUMERIC_COLUMNS = [
     "id", "language", "model", "reference_entities", "hypothesis_entities", "exact_match", *NUMERIC_SCORES, "cer", "wer"
 ]
+
+PHASE1_DIR = ROOT / "outputs" / "phase1_integrations"
+SCHEMA_FILE = ROOT / "backend" / "app" / "metrics" / "schema.py"
+MODE_LABELS = {"live": "LIVE", "offline_fixture": "OFFLINE FIXTURE", "imported": "IMPORTED"}
 
 st.set_page_config(page_title="BhashaBench — Multilingual TTS/STT Eval", layout="wide")
 st.title("BhashaBench — Day 4 Multilingual Pilot Dashboard")
@@ -73,6 +78,210 @@ def load_numeric(path: Path, reader) -> pd.DataFrame | None:
         "To regenerate it offline, run: python backend/scripts/evaluate_numeric_day5.py"
     )
     return None
+
+
+def load_schema():
+    """Load the schema by path: this script is also named ``app``, which hides the backend package."""
+    spec = importlib.util.spec_from_file_location("bhashabench_schema", SCHEMA_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_phase1() -> pd.DataFrame:
+    """Read every Phase 1 records file; warn about and skip files that break the schema."""
+    rows = []
+    paths = sorted(PHASE1_DIR.glob("*.json"))
+    schema = load_schema() if paths else None
+    for path in paths:
+        try:
+            rows += [{"file": path.name, **record.to_dict()} for record in schema.load_records(path)]
+        except schema.EvaluationRecordError as error:
+            st.warning(f"Phase 1 file skipped: {error}")
+        except OSError:
+            st.warning(f"Phase 1 file skipped: {path.name} could not be read")
+    return pd.DataFrame(rows)
+
+
+def metric_columns(records: pd.DataFrame, *names: str) -> pd.DataFrame:
+    """Add numeric metrics as columns; an absent or invalid value becomes empty, not zero."""
+    return records.assign(
+        **{
+            name: pd.to_numeric(
+                pd.Series([metrics.get(name) for metrics in records["metrics"]], index=records.index, dtype=object),
+                errors="coerce",
+            )
+            for name in names
+        }
+    )
+
+
+def show_mean(column, label: str, values: pd.Series) -> None:
+    column.metric(label, "n/a" if values.dropna().empty else f"{values.mean():.4f}")
+
+
+def read_evidence(evidence_path: str | None) -> dict:
+    """Read an evidence file inside the Phase 1 folder, or return an empty dict."""
+    try:
+        path = (PHASE1_DIR / evidence_path).resolve()
+        evidence = json.loads(path.read_text(encoding="utf-8")) if path.is_relative_to(PHASE1_DIR.resolve()) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+    return evidence if isinstance(evidence, dict) else {}
+
+
+def show_mayura(records: pd.DataFrame) -> None:
+    st.markdown("#### Mayura")
+    done = metric_columns(
+        records[records["status"] == "completed"], "numeric_precision", "numeric_recall", "numeric_f1"
+    )
+    columns = st.columns(5)
+    columns[0].metric("Translations", len(done))
+    columns[1].metric("Failed Translations", len(records) - len(done))
+    show_mean(columns[2], "Translation Numeric F1", done["numeric_f1"])
+    show_mean(columns[3], "Translation Numeric Precision", done["numeric_precision"])
+    show_mean(columns[4], "Translation Numeric Recall", done["numeric_recall"])
+    st.caption("These scores cover dates, amounts and numbers only. They do not show that the meaning was preserved.")
+    if done.empty:
+        return
+    languages = done.groupby("language", as_index=False).agg(
+        translations=("input_id", "size"),
+        numeric_f1=("numeric_f1", "mean"),
+        numeric_precision=("numeric_precision", "mean"),
+        numeric_recall=("numeric_recall", "mean"),
+    )
+    st.dataframe(languages, width="stretch", hide_index=True)
+    st.bar_chart(
+        languages, x="language", y="numeric_f1", stack=False, x_label="Target language", y_label="Numeric F1"
+    )
+    evidence = [read_evidence(path) for path in done["evidence_path"]]
+    st.markdown("**Translation examples**")
+    st.dataframe(
+        done[["input_id", "language", "numeric_f1"]].assign(
+            source_text=[item.get("source_text") for item in evidence],
+            translated_text=[item.get("translated_text") for item in evidence],
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+
+
+def show_document_ai(records: pd.DataFrame) -> None:
+    st.markdown("#### Document AI")
+    columns = st.columns(4)
+    counts = records["status"].value_counts()
+    columns[0].metric("Documents Processed", len(records))
+    columns[1].metric("Completed Jobs", int(counts.get("completed", 0)))
+    columns[2].metric("Partially Completed Jobs", int(counts.get("partially_completed", 0)))
+    columns[3].metric("Failed Jobs", int(counts.drop(["completed", "partially_completed"], errors="ignore").sum()))
+
+    fields = pd.DataFrame(
+        [
+            {"input_id": input_id, **field, "confidence": (metrics.get("confidence") or {}).get(field["field"])}
+            for input_id, metrics in zip(records["input_id"], records["metrics"])
+            for field in metrics.get("fields") or []
+        ]
+    )
+    if not fields.empty:
+        fields["confidence"] = [None if value is None else str(value) for value in fields["confidence"]]
+        columns = st.columns(3)
+        show_mean(columns[0], "Extraction F1", metric_columns(records, "extraction_f1")["extraction_f1"])
+        show_mean(columns[1], "Date Accuracy", fields.loc[fields["type"] == "date", "exact_match"].astype(float))
+        is_amount = fields["type"].isin(["amount", "currency"])
+        show_mean(columns[2], "Amount Accuracy", fields.loc[is_amount, "exact_match"].astype(float))
+        st.caption(
+            "Jobs without output are not in these scores. Confidence is reported by the API; it is not accuracy."
+        )
+        st.dataframe(fields, width="stretch", hide_index=True)
+    st.dataframe(
+        records[["input_id", "capability", "language", "evaluation_type", "status"]], width="stretch", hide_index=True
+    )
+
+
+def show_prism(records: pd.DataFrame) -> None:
+    st.markdown("#### Prism")
+    decisions = metric_columns(records, "acceptable_probability").assign(
+        **{
+            name: [metrics.get(name) for metrics in records["metrics"]]
+            for name in ("question_id", "question_type", "prism_route", "route")
+        },
+        failed_checks=[", ".join(metrics.get("failed_checks") or []) for metrics in records["metrics"]],
+    )
+    is_done = decisions["status"] == "completed"
+    columns = st.columns(5)
+    columns[0].metric("Total Decisions", int(is_done.sum()))
+    columns[1].metric("Failed Decisions", int((~is_done).sum()))
+    columns[2].metric("Auto-pass", int((decisions["route"] == "auto_pass").sum()))
+    columns[3].metric("Human Review", int((decisions["route"] == "human_review").sum()))
+    columns[4].metric("Fail", int((decisions["route"] == "fail").sum()))
+    st.caption(
+        "Prism is a second opinion and does not change the deterministic scores. Its probabilities are not "
+        "guaranteed chances of being right, and the routing thresholds need checking against labelled examples. "
+        "A failed deterministic check blocks auto-pass, and a failed decision goes to human review."
+    )
+    st.markdown("**Decision distribution**")
+    routes = decisions.groupby(["question_id", "route"], as_index=False).size()
+    st.bar_chart(
+        routes, x="question_id", y="size", color="route", stack=False, x_label="Question", y_label="Decisions"
+    )
+
+    probabilities = []
+    for input_id, metrics in zip(records["input_id"], records["metrics"]):
+        answer = metrics.get("answer") or {}
+        options = {"yes": answer["noul"]} if "noul" in answer else answer.get("probabilities") or {}
+        probabilities += [
+            {"input_id": input_id, "question_id": metrics.get("question_id"), "option": option, "probability": value}
+            for option, value in options.items()
+        ]
+    if probabilities:
+        probabilities = pd.DataFrame(probabilities)
+        means = probabilities.groupby(["question_id", "option"], as_index=False)["probability"].mean()
+        st.markdown("**Probability distribution** (as returned; yes/no questions return only the probability of yes)")
+        st.bar_chart(
+            means, x="question_id", y="probability", color="option", stack=False,
+            x_label="Question", y_label="Mean probability",
+        )
+        st.dataframe(probabilities, width="stretch", hide_index=True)
+    shown = [
+        "input_id", "question_id", "question_type", "acceptable_probability", "prism_route", "route", "failed_checks",
+        "status",
+    ]
+    st.dataframe(decisions[shown], width="stretch", hide_index=True)
+
+
+def show_other_products(records: pd.DataFrame) -> None:
+    st.markdown("#### Other products")
+    st.dataframe(
+        metric_columns(records, "wer", "cer", "numeric_f1").drop(columns=["metrics", "evidence_path"]),
+        width="stretch",
+        hide_index=True,
+    )
+
+
+def show_phase1() -> None:
+    st.subheader("Phase 1 Integrations")
+    records = load_phase1()
+    if records.empty:
+        st.info(
+            "No Phase 1 evaluation records yet. Save them to outputs/phase1_integrations/ with "
+            "app.phase1_workflow.save_run. The other sections are not affected."
+        )
+        return
+    modes = [mode for mode in MODE_LABELS if mode in set(records["mode"])]
+    mode = st.radio("Result source", modes, format_func=MODE_LABELS.get, horizontal=True)
+    st.markdown(f"**Source: {MODE_LABELS[mode]}**")
+    if mode == "offline_fixture":
+        st.caption("Synthetic responses that test the pipeline. These numbers say nothing about Sarvam models.")
+    st.caption("Sources are never combined. The sidebar filters do not apply to this section.")
+    records = records[records["mode"] == mode]
+    sections = {"mayura": show_mayura, "document_ai": show_document_ai, "prism": show_prism}
+    keys = records["product"].where(records["product"].isin(sections), "other")
+    for key, show in {**sections, "other": show_other_products}.items():
+        if (keys == key).any():
+            try:
+                show(records[keys == key])
+            except (AttributeError, KeyError, TypeError, ValueError):
+                st.warning(f"Some {key} records have metrics that this section cannot show.")
 
 
 # Sidebar filters
@@ -175,7 +384,10 @@ if numeric_df is not None:
             hide_index=True,
         )
 
-# 5. Audio & Transcript Explorer
+# 5. Phase 1 Integrations
+show_phase1()
+
+# 6. Audio & Transcript Explorer
 st.subheader("Audio & Transcript Explorer")
 for _, r in exec_df.iterrows():
     with st.expander(
@@ -198,6 +410,6 @@ for _, r in exec_df.iterrows():
                 else:
                     st.warning(f"WAV file missing: {wav_path}")
 
-# 6. Raw Run Details Table
+# 7. Raw Run Details Table
 st.subheader("Run Details")
 st.dataframe(filtered, width="stretch")

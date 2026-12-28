@@ -10,7 +10,12 @@ import pytest
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest
 
-APP = Path(__file__).resolve().parents[2] / "dashboard" / "app.py"
+from app.metrics.schema import EvaluationRecord, save_records
+from scripts import run_phase1_fixtures
+
+ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / "dashboard" / "app.py"
+SCHEMA = Path("backend") / "app" / "metrics" / "schema.py"
 MODELS = ("bulbul:v3", "bulbul:v4-flash")
 LANGUAGES = ("bn-IN", "te-IN")
 
@@ -56,7 +61,26 @@ def project(tmp_path):
         for (model, language), ok in zip(pairs, (True, True, True, False))
     ]
     write_numeric_files(tmp_path / "outputs" / "numeric_preservation_day5", records)
+
+    # One record without charts or banners keeps the Phase 1 section out of the checks of the other sections.
+    (tmp_path / SCHEMA).parent.mkdir(parents=True)
+    shutil.copy(ROOT / SCHEMA, tmp_path / SCHEMA)
+    save_records(phase1_dir(tmp_path) / "run.json", [phase1_record()])
     return tmp_path
+
+
+def phase1_dir(project):
+    return project / "outputs" / "phase1_integrations"
+
+
+def phase1_record(product="saaras", metrics=None, mode="imported", **changes):
+    return EvaluationRecord(
+        **{
+            "product": product, "capability": "c", "input_id": "P1", "language": "hi-IN", "evaluation_type": "t",
+            "metrics": metrics or {}, "status": "completed", "evidence_path": None, "mode": mode,
+        }
+        | changes
+    )
 
 
 def run(project):
@@ -139,3 +163,85 @@ def test_differing_files_are_reported(project):
 
     assert "different results" in app.warning[0].value
     assert metrics(app)["Numeric Entity F1"] == "0.7500"
+
+
+def test_phase1_without_records_shows_a_banner(project):
+    shutil.rmtree(phase1_dir(project))
+
+    app = run(project)
+
+    assert ["No Phase 1" in info.value for info in app.info] == [True]
+    assert not app.warning
+    assert not app.radio
+    assert metrics(app)["Numeric Entity F1"] == "0.7500"
+
+
+def test_phase1_shows_the_saved_records(project):
+    (phase1_dir(project) / "run.json").unlink()
+    records = run_phase1_fixtures.run(phase1_dir(project))
+
+    app = run(project)
+
+    assert not app.warning
+    assert any("Source: OFFLINE FIXTURE" in element.value for element in app.markdown)
+    values = metrics(app)
+    prism = [record.metrics["route"] for record in records if record.product == "prism"]
+    f1 = [r.metrics["numeric_f1"] for r in records if r.product == "mayura" and r.metrics]
+    assert {name: values[name] for name in ("Translations", "Failed Translations", "Translation Numeric F1")} == {
+        "Translations": "3", "Failed Translations": "1", "Translation Numeric F1": f"{sum(f1) / 3:.4f}"
+    }
+    assert [values[f"{name} Jobs"] for name in ("Completed", "Partially Completed", "Failed")] == ["3", "0", "1"]
+    assert (values["Date Accuracy"], values["Amount Accuracy"]) == ("1.0000", "0.5000")
+    assert values["Total Decisions"] == str(len(prism))
+    assert [values[name] for name in ("Auto-pass", "Human Review", "Fail")] == [
+        str(prism.count(name)) for name in ("auto_pass", "human_review", "fail")
+    ]
+    examples = next(table.value for table in app.dataframe if "translated_text" in table.value)
+    assert set(examples["translated_text"]) == {text for text, *_ in run_phase1_fixtures.TRANSLATIONS.values()}
+    for spec in chart_specs(app)[5:7]:
+        assert spec["encoding"]["y"].get("stack") in (None, False)
+
+
+def test_phase1_never_combines_modes(project):
+    scores = {"live": 1.0, "offline_fixture": 0.0, "imported": 0.5}
+    save_records(
+        phase1_dir(project) / "run.json",
+        [phase1_record("mayura", {"numeric_f1": score}, mode) for mode, score in scores.items()],
+    )
+    app = run(project)
+
+    assert app.radio[0].options == ["LIVE", "OFFLINE FIXTURE", "IMPORTED"]
+    for mode, score in scores.items():
+        app.radio[0].set_value(mode).run()
+        assert not app.exception
+        assert metrics(app)["Translations"] == "1"
+        assert metrics(app)["Translation Numeric F1"] == f"{score:.4f}"
+
+
+def test_phase1_skips_malformed_files_only(project):
+    (phase1_dir(project) / "broken.json").write_text("[{}]", encoding="utf-8")
+
+    app = run(project)
+
+    assert len(app.warning) == 1
+    assert "broken.json: record 0: missing fields" in app.warning[0].value
+    assert any("Source: IMPORTED" in element.value for element in app.markdown)
+
+
+@pytest.mark.parametrize(
+    "product, unusable",
+    [("mayura", {"numeric_f1": "high"}), ("document_ai", {"fields": [1]}), ("prism", {"answer": [1], "route": 5})],
+)
+def test_phase1_unexpected_metrics_do_not_break_the_dashboard(project, product, unusable):
+    save_records(phase1_dir(project) / "run.json", [phase1_record(product, unusable)])
+    run(project)
+
+
+def test_phase1_evidence_outside_the_folder_is_not_read(project):
+    (project / "private.json").write_text('{"source_text": "private"}', encoding="utf-8")
+    record = phase1_record("mayura", {"numeric_f1": 1.0}, evidence_path="../../private.json")
+    save_records(phase1_dir(project) / "run.json", [record])
+
+    examples = next(table.value for table in run(project).dataframe if "source_text" in table.value)
+
+    assert examples["source_text"].isna().all()
