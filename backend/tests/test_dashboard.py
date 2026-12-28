@@ -245,3 +245,85 @@ def test_phase1_evidence_outside_the_folder_is_not_read(project):
     examples = next(table.value for table in run(project).dataframe if "source_text" in table.value)
 
     assert examples["source_text"].isna().all()
+
+
+def phase2_dir(project):
+    return project / "outputs" / "phase2_integrations"
+
+
+def token_factory_record(model, mode="live", status="completed", **metrics):
+    return phase1_record("token_factory", {"model": model, **metrics}, mode, status=status)
+
+
+def test_phase2_without_records_only_shows_a_note(project):
+    app = run(project)
+
+    assert "Phase 2 Integrations" in [element.value for element in app.subheader]
+    assert ["No Phase 2" in caption.value for caption in app.caption].count(True) == 1
+    assert len(app.radio) == 1
+
+
+def test_phase2_compares_models_and_transcriptions(project):
+    evidence = {"text": "answer", "reference": "r", "transcript": "t"}
+    (phase2_dir(project) / "evidence").mkdir(parents=True)
+    (phase2_dir(project) / "evidence" / "1.json").write_text(json.dumps(evidence), encoding="utf-8")
+    dictation = {
+        "model": "d", "latency_ms": 90.0, "wer": 0.25, "cer": 0.125, "numeric_f1": 1.0, "text_wer": 0.5,
+        "text_cer": 0.5, "text_numeric_f1": 0.0, "degraded": None,
+    }
+    save_records(
+        phase2_dir(project) / "run.json",
+        [
+            token_factory_record("a", latency_ms=100.0, numeric_f1=1.0, usage={"total_tokens": 7}),
+            token_factory_record("b", latency_ms=300.0, numeric_f1=0.5, usage=None),
+            token_factory_record("c", status="failed", latency_ms=5.0, error_kind="rate_limit"),
+            phase1_record("dictate", dictation, "live", evidence_path="evidence/1.json"),
+        ],
+    )
+
+    app = run(project)
+
+    assert not app.warning
+    values = metrics(app)
+    assert [values[name] for name in ("Completions", "Failed Completions", "Models Compared")] == ["2", "1", "2"]
+    assert values["Completion Numeric F1"] == "0.7500"
+    assert [values[f"Dictate {name}"] for name in ("WER", "CER", "Numeric F1")] == ["0.2500", "0.1250", "1.0000"]
+    models = next(table.value for table in app.dataframe if "total_tokens" in table.value)
+    assert list(models["model"]) == ["a", "b", "c"]
+    assert list(models["status"]) == ["completed", "completed", "failed"]
+    assert list(models["latency_ms"]) == [100.0, 300.0, 5.0]
+    dictations = next(table.value for table in app.dataframe if "text_wer" in table.value)
+    assert (dictations["transcript"][3], dictations["text_wer"][3]) == ("t", 0.5)
+
+
+def test_phase2_never_combines_modes(project):
+    scores = {"live": 1.0, "offline_fixture": 0.0}
+    save_records(
+        phase2_dir(project) / "run.json",
+        [token_factory_record("a", mode, latency_ms=1.0, numeric_f1=score) for mode, score in scores.items()],
+    )
+    app = run(project)
+
+    assert app.radio[1].options == ["LIVE", "OFFLINE FIXTURE"]
+    for mode, score in scores.items():
+        app.radio[1].set_value(mode).run()
+        assert not app.exception
+        assert (metrics(app)["Completions"], metrics(app)["Completion Numeric F1"]) == ("1", f"{score:.4f}")
+        # The Phase 1 source is chosen separately.
+        assert app.radio[0].value == "imported"
+
+
+@pytest.mark.parametrize("product", ["token_factory", "dictate"])
+@pytest.mark.parametrize("unusable", [{}, {"model": 5, "usage": [1], "latency_ms": "slow", "wer": "x"}])
+def test_phase2_unexpected_metrics_do_not_break_the_dashboard(project, product, unusable):
+    save_records(phase2_dir(project) / "run.json", [phase1_record(product, unusable)])
+    run(project)
+
+
+def test_phase2_skips_malformed_files_only(project):
+    phase2_dir(project).mkdir()
+    (phase2_dir(project) / "broken.json").write_text("[{}]", encoding="utf-8")
+
+    app = run(project)
+
+    assert ["Phase 2 file skipped: broken.json" in warning.value for warning in app.warning] == [True]

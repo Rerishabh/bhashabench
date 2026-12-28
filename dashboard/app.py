@@ -17,6 +17,7 @@ NUMERIC_COLUMNS = [
 ]
 
 PHASE1_DIR = ROOT / "outputs" / "phase1_integrations"
+PHASE2_DIR = ROOT / "outputs" / "phase2_integrations"
 SCHEMA_FILE = ROOT / "backend" / "app" / "metrics" / "schema.py"
 MODE_LABELS = {"live": "LIVE", "offline_fixture": "OFFLINE FIXTURE", "imported": "IMPORTED"}
 
@@ -88,18 +89,18 @@ def load_schema():
     return module
 
 
-def load_phase1() -> pd.DataFrame:
-    """Read every Phase 1 records file; warn about and skip files that break the schema."""
+def load_integrations(folder: Path, phase: str) -> pd.DataFrame:
+    """Read every records file of a phase; warn about and skip files that break the schema."""
     rows = []
-    paths = sorted(PHASE1_DIR.glob("*.json"))
+    paths = sorted(folder.glob("*.json"))
     schema = load_schema() if paths else None
     for path in paths:
         try:
             rows += [{"file": path.name, **record.to_dict()} for record in schema.load_records(path)]
         except schema.EvaluationRecordError as error:
-            st.warning(f"Phase 1 file skipped: {error}")
+            st.warning(f"{phase} file skipped: {error}")
         except OSError:
-            st.warning(f"Phase 1 file skipped: {path.name} could not be read")
+            st.warning(f"{phase} file skipped: {path.name} could not be read")
     return pd.DataFrame(rows)
 
 
@@ -120,11 +121,11 @@ def show_mean(column, label: str, values: pd.Series) -> None:
     column.metric(label, "n/a" if values.dropna().empty else f"{values.mean():.4f}")
 
 
-def read_evidence(evidence_path: str | None) -> dict:
-    """Read an evidence file inside the Phase 1 folder, or return an empty dict."""
+def read_evidence(evidence_path: str | None, folder: Path = PHASE1_DIR) -> dict:
+    """Read an evidence file inside the folder, or return an empty dict."""
     try:
-        path = (PHASE1_DIR / evidence_path).resolve()
-        evidence = json.loads(path.read_text(encoding="utf-8")) if path.is_relative_to(PHASE1_DIR.resolve()) else {}
+        path = (folder / evidence_path).resolve()
+        evidence = json.loads(path.read_text(encoding="utf-8")) if path.is_relative_to(folder.resolve()) else {}
     except (OSError, ValueError, TypeError):
         return {}
     return evidence if isinstance(evidence, dict) else {}
@@ -249,6 +250,68 @@ def show_prism(records: pd.DataFrame) -> None:
     st.dataframe(decisions[shown], width="stretch", hide_index=True)
 
 
+def text_columns(records: pd.DataFrame, *names: str) -> pd.DataFrame:
+    """Add text metrics as columns; an absent value stays empty."""
+    values = {name: [metrics.get(name) for metrics in records["metrics"]] for name in names}
+    return records.assign(**{name: [None if v is None else str(v) for v in column] for name, column in values.items()})
+
+
+def show_token_factory(records: pd.DataFrame) -> None:
+    st.markdown("#### Token Factory")
+    runs = metric_columns(text_columns(records, "model", "finish_reason", "error_kind"), "latency_ms", "numeric_f1")
+    runs["total_tokens"] = [(metrics.get("usage") or {}).get("total_tokens") for metrics in runs["metrics"]]
+    done = runs[runs["status"] == "completed"]
+    columns = st.columns(4)
+    columns[0].metric("Completions", len(done))
+    columns[1].metric("Failed Completions", len(runs) - len(done))
+    columns[2].metric("Models Compared", done["model"].nunique())
+    show_mean(columns[3], "Completion Numeric F1", done["numeric_f1"])
+    st.caption(
+        "Numeric F1 checks only whether the answer kept the dates, amounts and numbers of the reference. "
+        "A few prompts cannot rank the models, and latency also depends on answer length and reasoning."
+    )
+    if not done.empty:
+        means = done.groupby("model", as_index=False)[["latency_ms", "numeric_f1"]].mean()
+        latency, score = st.columns(2)
+        with latency:
+            st.bar_chart(means, x="model", y="latency_ms", stack=False, x_label="Model", y_label="Mean latency (ms)")
+        with score:
+            st.bar_chart(means, x="model", y="numeric_f1", stack=False, x_label="Model", y_label="Mean numeric F1")
+    st.dataframe(
+        runs[
+            ["input_id", "language", "model", "status", "latency_ms", "numeric_f1", "total_tokens", "finish_reason",
+             "error_kind"]
+        ].assign(answer=[read_evidence(path, PHASE2_DIR).get("text") for path in runs["evidence_path"]]),
+        width="stretch",
+        hide_index=True,
+    )
+
+
+def show_dictate(records: pd.DataFrame) -> None:
+    st.markdown("#### Dictate")
+    scores = ["wer", "cer", "numeric_f1", "text_wer", "text_cer", "text_numeric_f1"]
+    runs = metric_columns(text_columns(records, "model", "degraded", "error_kind"), "latency_ms", *scores)
+    done = runs[runs["status"] == "completed"]
+    columns = st.columns(5)
+    columns[0].metric("Dictations", len(done))
+    columns[1].metric("Failed Dictations", len(runs) - len(done))
+    show_mean(columns[2], "Dictate WER", done["wer"])
+    show_mean(columns[3], "Dictate CER", done["cer"])
+    show_mean(columns[4], "Dictate Numeric F1", done["numeric_f1"])
+    st.caption(
+        "WER and CER: lower is better. The cards score the raw transcript; the text_ columns score the finished text. "
+        "These are text comparisons and do not measure audio quality."
+    )
+    evidence = [read_evidence(path, PHASE2_DIR) for path in runs["evidence_path"]]
+    st.dataframe(
+        runs[["input_id", "language", "model", "status", "latency_ms", *scores, "degraded", "error_kind"]].assign(
+            **{name: [item.get(name) for item in evidence] for name in ("reference", "transcript", "text")}
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+
+
 def show_other_products(records: pd.DataFrame) -> None:
     st.markdown("#### Other products")
     st.dataframe(
@@ -260,21 +323,37 @@ def show_other_products(records: pd.DataFrame) -> None:
 
 def show_phase1() -> None:
     st.subheader("Phase 1 Integrations")
-    records = load_phase1()
+    records = load_integrations(PHASE1_DIR, "Phase 1")
     if records.empty:
         st.info(
             "No Phase 1 evaluation records yet. Save them to outputs/phase1_integrations/ with "
             "app.phase1_workflow.save_run. The other sections are not affected."
         )
         return
+    show_one_mode(records, {"mayura": show_mayura, "document_ai": show_document_ai, "prism": show_prism}, "phase1_mode")
+
+
+def show_phase2() -> None:
+    st.subheader("Phase 2 Integrations")
+    records = load_integrations(PHASE2_DIR, "Phase 2")
+    if records.empty:
+        st.caption(
+            "No Phase 2 evaluation records yet. A live run of backend/scripts/smoke_phase2_live.py saves them to "
+            "outputs/phase2_integrations/."
+        )
+        return
+    show_one_mode(records, {"token_factory": show_token_factory, "dictate": show_dictate}, "phase2_mode")
+
+
+def show_one_mode(records: pd.DataFrame, sections: dict, key: str) -> None:
+    """Let the user pick one result source and show only its records, product by product."""
     modes = [mode for mode in MODE_LABELS if mode in set(records["mode"])]
-    mode = st.radio("Result source", modes, format_func=MODE_LABELS.get, horizontal=True)
+    mode = st.radio("Result source", modes, format_func=MODE_LABELS.get, horizontal=True, key=key)
     st.markdown(f"**Source: {MODE_LABELS[mode]}**")
     if mode == "offline_fixture":
         st.caption("Synthetic responses that test the pipeline. These numbers say nothing about Sarvam models.")
     st.caption("Sources are never combined. The sidebar filters do not apply to this section.")
     records = records[records["mode"] == mode]
-    sections = {"mayura": show_mayura, "document_ai": show_document_ai, "prism": show_prism}
     keys = records["product"].where(records["product"].isin(sections), "other")
     for key, show in {**sections, "other": show_other_products}.items():
         if (keys == key).any():
@@ -387,7 +466,10 @@ if numeric_df is not None:
 # 5. Phase 1 Integrations
 show_phase1()
 
-# 6. Audio & Transcript Explorer
+# 6. Phase 2 Integrations
+show_phase2()
+
+# 7. Audio & Transcript Explorer
 st.subheader("Audio & Transcript Explorer")
 for _, r in exec_df.iterrows():
     with st.expander(
@@ -410,6 +492,6 @@ for _, r in exec_df.iterrows():
                 else:
                     st.warning(f"WAV file missing: {wav_path}")
 
-# 7. Raw Run Details Table
+# 8. Raw Run Details Table
 st.subheader("Run Details")
 st.dataframe(filtered, width="stretch")

@@ -1,4 +1,4 @@
-"""Helpers shared by the Mayura, Document AI and Prism adapters."""
+"""Helpers shared by the Mayura, Document AI, Prism, Token Factory and Dictate adapters."""
 
 from collections.abc import Mapping
 import re
@@ -45,6 +45,11 @@ def call_error(exception: Exception) -> ProviderError:
     if isinstance(exception, ApiError) and exception.status_code is not None and 200 <= exception.status_code < 300:
         return provider_error("invalid_response", exception.status_code)
     return classify_exception(exception)
+
+
+def has_response(error: ProviderError | None) -> bool:
+    """Whether Sarvam answered the request. Local rejections and lost connections have no answer."""
+    return error is None or error.status_code is not None or error.kind == "invalid_response"
 
 
 def error_request_id(exception: Exception) -> str | None:
