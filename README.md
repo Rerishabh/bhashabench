@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
-![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Bulbul_%7C_Saaras-6F42C1)
+![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Multilingual_Integrations-6F42C1)
 ![pytest](https://img.shields.io/badge/pytest-963_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
 ![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
@@ -16,7 +16,7 @@
 
 BhashaBench is a reproducible multilingual AI evaluation platform focused on Indian-language applications.
 
-It combines an offline, deterministic evaluation engine with isolated Sarvam AI adapters, Hindi and Hindi-English reference samples, speech-generation benchmarking, and independent quality metrics.
+It combines a deterministic evaluation engine, isolated Sarvam AI adapters, multilingual reference samples, speech-generation benchmarking, numeric-preservation analysis, and an interactive evaluation dashboard.
 
 Its goal is to make multilingual AI performance measurable beyond a single broad accuracy score.
 
@@ -32,27 +32,45 @@ BhashaBench evaluates these dimensions independently so developers can identify 
 
 - Pure Python Word Error Rate (WER) and Character Error Rate (CER) with Unicode-aware normalization.
 - Numeric and entity multiset F1 scores that penalize missing and extra occurrences.
-- Latin/Devanagari script-distribution similarity for code-switch analysis.
-- A 24-record Hindi-English reference dataset covering names, organizations, dates, currency, decimals, and number sequences.
+- Script-distribution similarity for Latin and Devanagari text.
+- Numeric preservation across Indian-language digits, currencies, dates, decimal values, and supported number expressions.
+- Language-aware month-name normalization across ten Indian languages and English.
+- A 24-record Hindi-English reference dataset.
 - Isolated Sarvam AI adapters for chat, speech-to-text, and text-to-speech.
-- Support for public Bulbul v3 and v4-flash TTS models.
+- Public Bulbul v3 and v4-flash TTS integrations.
 - An isolated, environment-configured adapter for Sarvam's latest TTS model.
 - Three-way TTS benchmark runner with optional Saaras speech-to-text round-trip evaluation.
 - Configurable repeated benchmark runs with per-model and per-prompt statistics.
 - Median, mean, p95, minimum, and maximum latency analysis.
-- JSON and CSV benchmark reports.
-- FastAPI health and evaluation endpoints that work without model credentials.
-- Offline automated tests for metrics, API validation, adapters, and benchmark functionality.
+- Nine-language multilingual TTS pilot across Bulbul v3 and v4-flash.
+- Mayura translation integration with numeric and entity preservation evaluation.
+- Document AI Parse and Extract integration with field-level evaluation.
+- Sarvam Prism integration for structured evaluation decisions.
+- Shared evaluation records with explicit `live`, `offline_fixture`, and `imported` modes.
+- Streamlit dashboard for benchmark exploration, comparisons, audio playback, transcripts, and integration evidence.
+- FastAPI health and evaluation endpoints.
+- Automated offline tests for metrics, API validation, adapters, benchmark functionality, dashboard behavior, and integration workflows.
 
 ## Architecture
 
-BhashaBench separates evaluation, model integration, and benchmark execution.
+BhashaBench separates deterministic evaluation, model integration, benchmark execution, and result visualization.
 
 ### 1. Deterministic Evaluation Engine
 
-`backend/app/metrics/evaluator.py`
+`backend/app/metrics/`
 
-Contains pure Python evaluation functions. Scores are reproducible and do not require internet access, a database, or model access.
+Contains pure Python evaluation functions.
+
+Implemented metrics include:
+
+- WER
+- CER
+- Numeric multiset F1
+- Entity phrase multiset F1
+- Script-distribution similarity
+- Language-aware numeric preservation extensions
+
+Scores are reproducible and do not require internet access, a database, or model access.
 
 ### 2. Model Adapter Layer
 
@@ -64,15 +82,27 @@ Contains isolated integrations:
 - `sarvam_stt.py` — Saaras speech-to-text integration.
 - `sarvam_tts.py` — public Bulbul TTS integration (`bulbul:v3`, `bulbul:v4-flash`).
 - `sarvam_beta_tts.py` — environment-configured integration for Sarvam's latest TTS model, represented publicly by the neutral alias `sarvam-latest-tts`.
+- `mayura_adapter.py` — Mayura translation integration.
+- `document_ai_adapter.py` — Document AI Parse and Extract integration.
+- `prism_adapter.py` — structured evaluation decisions using Sarvam Prism.
 
-These adapters remain separate from the deterministic evaluation engine. The text-pair evaluation endpoint does not initialize them.
+These adapters remain separate from the deterministic evaluation engine.
 
-### 3. Benchmark Runner and API Layer
+### 3. Benchmark and Workflow Layer
+
+- `backend/scripts/benchmark_tts_3way.py` — three-way TTS benchmarking with optional Saaras STT round-trip scoring.
+- `backend/scripts/pilot_multilingual_tts.py` — multilingual TTS pilot execution.
+- `backend/scripts/audit_multilingual_compat.py` — language and speaker compatibility checks.
+- `backend/scripts/evaluate_numeric_day5.py` — numeric-preservation evaluation.
+- `backend/scripts/smoke_phase1_live.py` — gated live smoke testing for Phase 1 integrations.
+- `backend/app/phase1_workflow.py` — shared Phase 1 evaluation workflow.
+
+### 4. API and Dashboard
 
 - `backend/app/main.py` — FastAPI health and text-pair evaluation endpoints.
-- `backend/scripts/benchmark_tts_3way.py` — three-way TTS benchmarking with optional Saaras STT round-trip scoring.
+- `dashboard/app.py` — Streamlit dashboard for benchmark results and integration evidence.
 
-Generated audio and benchmark reports are stored under `outputs/`, which is excluded from Git.
+Generated audio, reports, and live integration records are stored under `outputs/`, which is excluded from Git.
 
 ## Evaluation Metrics
 
@@ -98,17 +128,21 @@ Levenshtein character edit distance divided by normalized reference characters a
 
 **Numeric Accuracy**
 
-Multiset F1 over integer and decimal occurrences, compared exactly without rounding.
+Multiset F1 over extracted numeric occurrences.
 
 - Repeated values remain significant.
 - Missing and extra numbers reduce the score.
 - Leading and trailing zeroes are canonicalized (`3.50` equals `3.5`).
 - Valid Western and Indian comma grouping is treated as thousands grouping (`1,000` = 1000; `₹1,50,000` = 150000).
-- Otherwise, a single comma is treated as a decimal comma (`1,5` = 1.5).
+- A single comma followed by one or two digits can be treated as a decimal comma (`1,5` = 1.5).
 - Other comma-joined digits are treated as separate numbers.
-- Hyphenated phone numbers are read as separate numbers.
-- Spelled-out numbers and digits directly followed by letters are not extracted.
-- Two texts containing no numbers score 1.
+- Currency categories are normalized.
+- Supported Indic digits are converted to their numeric equivalents.
+- Supported date expressions are normalized into canonical date representations.
+- Supported English and native-language number scales are recognized.
+- Repeated occurrences are preserved rather than collapsed into a set.
+
+The native-language number parser has documented limitations. It does not cover every possible spoken-number construction, abbreviation, or scale combination.
 
 **Entity Accuracy**
 
@@ -123,11 +157,13 @@ Multiset F1 over normalized full entity phrases.
 
 Measures Latin versus Devanagari script-distribution similarity using one minus the total-variation distance between token proportions.
 
-This is not semantic preservation. Two texts with the same script distribution can score highly despite different meanings. Romanized Hindi counts as Latin script and is not distinguished from English.
+This is not semantic preservation or a complete language-switch detector. Two texts with the same script distribution can score highly despite different meanings. Romanized Hindi counts as Latin script and is not distinguished from English.
 
 Unsupported-script-only inputs have no recognized distribution. They match one another but score zero against supported-script text.
 
-`evaluate_pair()` returns all five metrics independently. BhashaBench intentionally avoids hiding these dimensions inside a single composite reliability score.
+`evaluate_pair()` returns the original five metrics by default. When a language is supplied, it can additionally return the extended numeric-preservation metrics.
+
+BhashaBench intentionally avoids hiding these dimensions inside a single composite reliability score.
 
 ## Three-Way TTS Benchmark
 
@@ -250,6 +286,327 @@ In particular:
 - No subjective voice-quality ranking is claimed.
 - Further repetitions, additional prompts, and independent audio inspection are needed for stronger conclusions.
 
+## Multilingual TTS Pilot
+
+**Day 4: Nine additional Indian languages tested across two public TTS configurations.**
+
+The multilingual pilot expands beyond the original Hindi and Hindi-English benchmark.
+
+### Languages
+
+| Language | Code |
+| --- | --- |
+| Bengali | `bn-IN` |
+| Tamil | `ta-IN` |
+| Telugu | `te-IN` |
+| Marathi | `mr-IN` |
+| Gujarati | `gu-IN` |
+| Kannada | `kn-IN` |
+| Malayalam | `ml-IN` |
+| Punjabi | `pa-IN` |
+| Odia | `od-IN` |
+
+Together with Hindi, the evaluation framework covers ten Indian-language targets.
+
+### Pilot Results
+
+| Model | Successful TTS calls | Languages tested | Mean latency |
+| --- | ---: | ---: | ---: |
+| Bulbul v3 | 9/9 | 9 | 1,578.28 ms |
+| Bulbul v4-flash | 9/9 | 9 | 1,117.73 ms |
+| **Total** | **18/18** | **9** | |
+
+Both models successfully generated audio for all nine pilot languages.
+
+In this particular pilot run, v4-flash recorded approximately 29.2% lower mean latency than v3 and was faster in all nine language comparisons.
+
+These are single-run observations, not repeated benchmark results or production latency guarantees.
+
+### Multilingual Evaluation Workflow
+
+The pilot runner:
+
+- Uses explicit language-specific speaker mappings.
+- Separates Bulbul v3 and v4-flash speaker identifiers.
+- Generates WAV audio.
+- Optionally sends generated audio to Saaras for transcription.
+- Records latency, transcripts, CER, and WER.
+- Saves JSON and CSV results.
+- Supports dry-run configuration validation.
+
+### Interpretation Limitations
+
+Raw CER and WER across different scripts should not automatically be compared as equivalent measures of language quality.
+
+Differences in number normalization, transliteration, loanwords, punctuation, and written conventions can affect these scores.
+
+The current pilot uses draft reference prompts that have not all been verified by native speakers. Successful API responses demonstrate integration functionality, not human-validated speech quality.
+
+## Day 5: Numeric Preservation
+
+BhashaBench extends numeric evaluation beyond Western digits and simple decimal extraction.
+
+`backend/app/metrics/numeric.py`
+
+The numeric-preservation module evaluates whether important numerical information survives transcription and translation.
+
+### Supported Normalization
+
+- Indic digits from the supported scripts.
+- Western and Indian comma grouping.
+- Decimal normalization.
+- Currency category normalization.
+- Supported date formats.
+- English number scales such as thousand, lakh, crore, million, and billion.
+- Supported native-language scale words.
+- Telugu spoken-number parsing for supported constructions.
+- Language-aware month-name recognition.
+
+### Date Handling
+
+Supported month names are normalized into canonical date representations.
+
+For example:
+
+- `28 December`
+- `28 दिसंबर`
+
+Both can normalize to:
+
+`DATE:12-28`
+
+Ambiguous numeric dates are not automatically guessed.
+
+### Important Limitations
+
+The parser is intentionally conservative and does not claim complete natural-language number understanding.
+
+Examples of remaining limitations include:
+
+- Some native-language hundreds and thousands constructions.
+- Abbreviated scale words.
+- Certain chained number-scale expressions.
+- Ambiguous numeric dates.
+- Unreviewed native-language month variants and case endings.
+
+These limitations should be considered when interpreting numeric-preservation scores.
+
+## Phase 1: Live Sarvam Integrations
+
+**Phase 1 integrations successfully smoke-tested against live Sarvam APIs.**
+
+Three additional Sarvam products are connected to BhashaBench through a shared evaluation record format.
+
+The live smoke tests verify that actual provider responses can flow through the integration and evaluation pipeline.
+
+### Shared Evaluation Record
+
+`backend/app/metrics/schema.py`
+
+The shared `EvaluationRecord` structure includes:
+
+- Product
+- Capability
+- Input identifier
+- Language
+- Evaluation type
+- Metrics
+- Status
+- Evidence path
+- Execution mode
+
+This allows different provider integrations to feed a consistent dashboard and evaluation workflow.
+
+### 1. Mayura: Translation Evaluation
+
+`backend/app/adapters/mayura_adapter.py`
+
+Mayura is used to evaluate translation output for preservation of dates, amounts, and numerical information.
+
+**Live verification:**
+
+| Language | Result | Numeric F1 | Latency |
+| --- | --- | ---: | ---: |
+| Hindi (`hi-IN`) | Successful | 1.0000 | 1,745 ms |
+| Tamil (`ta-IN`) | Successful | 1.0000 | 2,317 ms |
+
+Hindi output:
+
+`नियुक्ति 28 दिसंबर को है। राशि ₹1499 है।`
+
+Tamil output:
+
+`appointment டிசம்பர் 28 அன்று உள்ளது. தொகை ₹1499.`
+
+Both translations preserved the expected date and monetary amount.
+
+The Tamil output retains the English word `appointment`, illustrating why numeric preservation must be evaluated separately from overall translation quality.
+
+**Verified:** 2 translations completed, 0 failed.
+
+### 2. Document AI: Document Extraction Evaluation
+
+`backend/app/adapters/document_ai_adapter.py`
+
+Document AI is integrated through separate Parse and Extract operations.
+
+Live testing used one synthetic, single-page invoice.
+
+**Parse result:**
+
+| Metric | Result |
+| --- | ---: |
+| Status | Completed |
+| Pages | 1 |
+| Blocks | 8 |
+| Tables | 0 |
+| Latency | 6,431 ms |
+
+**Extract result:**
+
+| Metric | Result |
+| --- | ---: |
+| Status | Completed |
+| Extraction F1 | 1.0000 |
+| Date accuracy | 1.0000 |
+| Amount accuracy | 1.0000 |
+| Missing required fields | 0 |
+| Latency | 5,583 ms |
+
+The extraction workflow successfully evaluated the required invoice fields against known expected values.
+
+This verifies the basic asynchronous Parse and Extract workflow on the test invoice. It does not establish performance across diverse real-world documents or complex table layouts.
+
+**Verified:** 2 operations completed.
+
+### 3. Sarvam Prism: Structured Evaluation Decisions
+
+`backend/app/adapters/prism_adapter.py`
+
+Prism provides structured decisions that can complement deterministic evaluation.
+
+It does not replace the underlying metric calculations.
+
+Live testing used successful Hindi Mayura output as evidence.
+
+**Decision 1: `noul`**
+
+| Metric | Result |
+| --- | ---: |
+| Status | Completed |
+| Latency | 522 ms |
+| Returned probability | 0.9772 |
+| Failed deterministic checks | 0 |
+| Routing result | `auto_pass` |
+
+**Decision 2: `score`**
+
+| Metric | Result |
+| --- | ---: |
+| Status | Completed |
+| Latency | 132 ms |
+| Returned score | 2.9406 |
+| Highest-category probability | 0.9700 |
+| Failed deterministic checks | 0 |
+| Routing result | `auto_pass` |
+
+The score decision returned a probability distribution across four preservation categories:
+
+| Category | Probability |
+| --- | ---: |
+| 0 | 0.0092 |
+| 1 | 0.0110 |
+| 2 | 0.0098 |
+| 3 | 0.9700 |
+
+**Important:** Prism routing thresholds remain uncalibrated placeholders. The probabilities are model outputs, not guaranteed correctness estimates. The successful `auto_pass` results verify the integration and current routing logic, not calibrated decision quality.
+
+**Verified:** 2 decisions completed, 0 failed.
+
+### Phase 1 Summary
+
+| Product | Live operations | Successful | Failed |
+| --- | ---: | ---: | ---: |
+| Mayura | 2 | 2 | 0 |
+| Document AI | 2 | 2 | 0 |
+| Prism | 2 | 2 | 0 |
+| **Total** | **6** | **6** | **0** |
+
+These are functional smoke tests, not statistically robust benchmarks or evidence of production readiness.
+
+### Reproducible Live Evidence
+
+The live smoke-test runner stores results separately:
+
+```text
+outputs/
+└── phase1_integrations/
+    ├── live_smoke_mayura.json
+    ├── live_smoke_document_ai.json
+    └── live_smoke_prism.json
+```
+
+Generated live records and supporting evidence are excluded from Git.
+
+### Integration Modes
+
+BhashaBench keeps three result sources separate:
+
+| Mode | Meaning |
+| --- | --- |
+| `live` | Actual responses from provider APIs |
+| `offline_fixture` | Synthetic or predefined results used to test the pipeline |
+| `imported` | Results produced outside BhashaBench |
+
+The dashboard allows these modes to be inspected independently. Sources are never combined into one result set.
+
+## Interactive Dashboard
+
+`dashboard/app.py`
+
+The Streamlit dashboard provides a visual interface for exploring benchmark and integration results.
+
+### Dashboard Sections
+
+**Day 4: Multilingual Pilot**
+
+- Language-level pilot overview.
+- Successful and failed API call counts.
+- Language-match verification.
+- Side-by-side Bulbul v3 and v4-flash latency comparisons.
+- Grouped latency charts.
+
+**Day 5: Numeric Preservation**
+
+- Precision, recall, and F1 metrics.
+- Exact-match rate.
+- Model comparison.
+- CER and WER alongside numeric-preservation scores.
+- Individual evaluation records.
+
+**Phase 1 Integrations**
+
+- Separate LIVE and OFFLINE FIXTURE result views.
+- Mayura translation records.
+- Document AI Parse and Extract results.
+- Prism structured decisions and probability distributions.
+- Integration-level status and metric summaries.
+
+**Audio and Transcript Explorer**
+
+- Expandable audio records.
+- Saved WAV playback.
+- Associated transcripts.
+- Evaluation metadata.
+
+**Run Details**
+
+- Individual benchmark records.
+- Model and language metadata.
+- Execution details and results.
+
+The dashboard is designed to distinguish successful API execution from successful language evaluation. A completed API request does not automatically imply perfect transcription or translation quality.
+
 ## Running the Benchmark
 
 Run these commands from the `backend` directory in Windows PowerShell.
@@ -297,38 +654,17 @@ The JSON report contains individual run records and aggregated statistics by mod
 
 Generated audio and reports are local benchmark artifacts and are excluded from Git.
 
-## Phase 1 Integrations
+## Running Phase 1 Live Smoke Tests
 
-Three more Sarvam products feed one shared record format, `EvaluationRecord` in `backend/app/metrics/schema.py`:
+`backend/scripts/smoke_phase1_live.py`
 
-- **Mayura** (`mayura_adapter.py`): translation, checked for preserved dates, amounts and numbers.
-- **Document AI** (`document_ai_adapter.py`): Parse and Extract jobs, with extracted fields scored against known values.
-- **Prism** (`prism_adapter.py`): a second opinion on saved results. It never replaces the deterministic checks.
+The smoke-test runner supports Mayura, Document AI, and Prism.
 
-**Status:** these adapters were built and tested offline, against synthetic responses. No live result is claimed here. Live verification has to be run and reported separately for each product.
+Without `--live`, the runner defaults to dry-run behavior. Dry runs make no API calls, do not read `.env`, and do not write results.
 
-### Record Modes
+Run from the repository root.
 
-| Mode | Meaning |
-| --- | --- |
-| `live` | A real response from the Sarvam API |
-| `offline_fixture` | An invented response, used to test the pipeline. It says nothing about model quality |
-| `imported` | A result produced outside BhashaBench |
-
-The dashboard shows the modes separately.
-
-### Month Names
-
-`backend/app/metrics/numeric.py` reads all twelve month names in Hindi (`hi-IN`), Bengali (`bn-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Punjabi (`pa-IN`) and Odia (`od-IN`), as well as English. `28 December` and `28 दिसंबर` both become `DATE:12-28`.
-
-- Native names are read only when their language is given. The original December names of nine languages are the exception and are always read.
-- Names must be whole words, apart from a short list of case endings after the day.
-- Ambiguous numeric dates such as `03/04/2026` are not guessed.
-- The main spellings come from Windows and Unicode CLDR locale data. The extra spelling variants and the case endings do not, and need native-speaker review. They are listed in `_MONTH_VARIANTS_TO_REVIEW` and `_MONTH_ENDINGS`.
-
-### Live Smoke Tests
-
-`backend/scripts/smoke_phase1_live.py` makes the smallest useful live check of one product. Without `--live` it is a dry run: it shows the plan, makes no API calls, reads no `.env` file and writes nothing. From the repository root:
+### Dry Run
 
 ```powershell
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product mayura --dry-run
@@ -336,26 +672,74 @@ The dashboard shows the modes separately.
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product prism --dry-run
 ```
 
-The commands below **call the Sarvam API and use credits**. They need `SARVAM_API_KEY` in the environment or in `backend/.env`. Prism judges a saved live result, so run Mayura or Document AI first:
+### Live Execution
+
+The following commands call Sarvam APIs and may consume API credits.
+
+They require `SARVAM_API_KEY` in the environment or in `backend/.env`.
+
+Run Mayura or Document AI before Prism because Prism evaluates saved live evidence.
 
 ```powershell
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product mayura --live
+
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product document_ai --live
+
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product prism --live --evidence outputs\phase1_integrations\live_smoke_mayura.json
 ```
 
-- **Calls:** two translations, two document jobs on the synthetic `datasets/synthetic_invoice.png`, or two Prism decisions.
-- **Output:** `outputs/phase1_integrations/live_smoke_<product>.json`, with texts and request details in `evidence/live_smoke_<product>/`. Existing results are never overwritten.
-- **Failures:** a call that Sarvam answered with an error is saved as failed. A call without any answer is only printed.
-- **Exit code:** 0 if every operation completed, 1 if one did not, 2 if the run did not start.
-- **Scores:** numeric F1 covers dates and numbers only and does not show that a translation is good.
-- **Prism routes:** the thresholds (pass at 0.9, fail at 0.1) are uncalibrated placeholders, and Prism's probabilities do not guarantee correctness.
+### Smoke-Test Behavior
+
+- Mayura performs two translation requests.
+- Document AI performs Parse and Extract operations on the synthetic invoice.
+- Prism performs two structured decisions.
+- Existing result files are never overwritten.
+- API responses containing errors are recorded as failed results.
+- Requests that receive no response are reported but are not falsely recorded as completed live operations.
+- The runner returns a nonzero exit code when an operation fails.
+
+The Prism routing thresholds are uncalibrated placeholders and must not be interpreted as production decision thresholds.
+
+## Month Names and Numeric Normalization
+
+`backend/app/metrics/numeric.py`
+
+The numeric evaluator supports month-name normalization for:
+
+- Hindi (`hi-IN`)
+- Bengali (`bn-IN`)
+- Tamil (`ta-IN`)
+- Telugu (`te-IN`)
+- Marathi (`mr-IN`)
+- Gujarati (`gu-IN`)
+- Kannada (`kn-IN`)
+- Malayalam (`ml-IN`)
+- Punjabi (`pa-IN`)
+- Odia (`od-IN`)
+- English
+
+For example:
+
+`28 December` and `28 दिसंबर` can both normalize to `DATE:12-28`.
+
+Important limitations:
+
+- Native month names are recognized when the corresponding language is supplied.
+- The original December aliases are recognized across languages.
+- Some case endings are supported.
+- Ambiguous numeric dates are not guessed.
+- Extra spelling variants and case endings require native-speaker review.
+- Native abbreviations and unlisted endings are not recognized.
+
+The main spellings are based on Windows and Unicode CLDR locale data. Additional spelling variants are listed in `_MONTH_VARIANTS_TO_REVIEW`, and case endings are listed in `_MONTH_ENDINGS`.
 
 ## Dataset
 
 `datasets/hindi_english_switch.jsonl`
 
-Contains 24 reference benchmark samples. Each line is a separate JSON record containing:
+Contains 24 reference benchmark samples.
+
+Each line is a separate JSON record containing:
 
 - Sample ID
 - Input text
@@ -367,14 +751,18 @@ The dataset covers Hindi, Devanagari, Hindi-English code-switching, names, organ
 
 These are illustrative reference examples, not model outputs or reported evaluation results.
 
+The multilingual pilot also uses a separate nine-language draft dataset. Those prompts are not all native-speaker verified and should not be treated as a fully validated multilingual benchmark corpus.
+
 ## Technology Stack
 
 - Python 3.12
 - FastAPI
+- Streamlit
 - Uvicorn
 - Pydantic
 - Sarvam `sarvamai` SDK
 - HTTPX
+- Pandas
 - Pytest
 
 ## Local Installation
@@ -418,6 +806,14 @@ From the repository root:
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload
 ```
 
+### Run the Dashboard
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard\app.py
+```
+
 ## API Examples
 
 ### Health Check
@@ -445,23 +841,28 @@ The evaluation endpoint does not initialize model adapters or require API creden
 
 ## Testing
 
-From the `backend` directory in PowerShell:
+From the repository root:
 
 ```powershell
-$env:PYTHONPATH = "."
-..\.venv\Scripts\python.exe -m pytest -v
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-**963 offline tests reported passing**, covering:
+**963 offline tests reported passing** in the latest recorded full-suite verification.
+
+Coverage includes:
 
 - Deterministic evaluation metrics.
+- Numeric and entity normalization.
+- Month names across ten Indian languages.
 - API validation and responses.
 - Mocked Sarvam adapter behavior.
 - Isolated latest-TTS adapter behavior.
-- Three-way benchmark runner functionality.
+- Three-way benchmark functionality.
 - Repeated benchmark execution and aggregation.
-- Numeric normalization, including month names in ten Indian languages.
-- Phase 1 adapters, workflow, dashboard section and smoke-test runner.
+- Multilingual compatibility checks.
+- Phase 1 adapters and shared workflow.
+- Live smoke-test runner behavior.
+- Dashboard sections and result-mode separation.
 - JSONL dataset structure.
 
 The offline tests use mocked adapters and do not make live model calls or consume model credits.
@@ -475,6 +876,7 @@ The offline tests use mocked adapters and do not make live model calls or consum
 - Sarvam adapters sanitize error responses.
 - HTTPX request logging is suppressed during benchmark execution.
 - The latest TTS configuration is represented publicly only by the neutral alias `sarvam-latest-tts`.
+- Private beta model identifiers and preview URLs must not appear in public documentation.
 - The deterministic metrics and text-pair evaluation endpoint operate entirely offline.
 
 ## Current Implementation Status
@@ -493,20 +895,32 @@ The offline tests use mocked adapters and do not make live model calls or consum
 - Per-model and per-prompt aggregation.
 - Median, mean, p95, minimum, and maximum latency reporting.
 - JSON and CSV benchmark reports.
+- Nine-language multilingual TTS pilot.
+- Language and speaker compatibility audit.
+- Numeric-preservation extensions and month-name normalization.
+- Mayura translation adapter.
+- Document AI Parse and Extract adapter.
+- Sarvam Prism structured-decision adapter.
+- Shared evaluation record schema.
+- Phase 1 offline fixtures and gated live smoke-test runner.
+- Live smoke-test verification for Mayura, Document AI, and Prism.
+- Streamlit dashboard with separate LIVE and OFFLINE FIXTURE views.
+- Audio and transcript exploration.
 - FastAPI health and evaluation endpoints.
-- Mayura, Document AI and Prism adapters with shared evaluation records, tested offline only.
-- Smoke-test runner for those three products, dry run by default.
 - 963 reported passing offline tests.
 
 ### Next Steps
 
-- Validate speech-generation and recognition support across additional Indian languages.
-- Expand the reference dataset beyond Hindi and Hindi-English code-switching.
-- Build a multilingual benchmark suite with language-specific reference samples.
-- Inspect audio for the detected round-trip substitutions.
+- Expand the multilingual reference dataset with native-speaker-verified examples.
+- Add broader language-specific transcription and translation benchmarks.
+- Inspect audio for detected TTS-to-STT round-trip substitutions.
 - Add duration-aware speech evaluation.
 - Introduce subjective audio-quality assessment alongside automated metrics.
-- Build a Streamlit dashboard for benchmark exploration and model comparison.
+- Expand cross-model evaluation through Token Factory.
+- Evaluate long-form transcription through Dictate.
+- Extend structured evaluation to conversational voice agents and dubbing workflows.
+- Calibrate Prism thresholds against labelled evaluation data.
+- Expand document evaluation to more complex layouts, tables, and real-world document variations.
 - Add persistent experiment history and reproducibility metadata.
 
 ---
