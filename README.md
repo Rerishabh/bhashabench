@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Bulbul_%7C_Saaras-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-222_passed-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-963_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
 ![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
 ![Evaluations](https://img.shields.io/badge/Evaluations-180_Successful-8957E5)
@@ -297,6 +297,60 @@ The JSON report contains individual run records and aggregated statistics by mod
 
 Generated audio and reports are local benchmark artifacts and are excluded from Git.
 
+## Phase 1 Integrations
+
+Three more Sarvam products feed one shared record format, `EvaluationRecord` in `backend/app/metrics/schema.py`:
+
+- **Mayura** (`mayura_adapter.py`): translation, checked for preserved dates, amounts and numbers.
+- **Document AI** (`document_ai_adapter.py`): Parse and Extract jobs, with extracted fields scored against known values.
+- **Prism** (`prism_adapter.py`): a second opinion on saved results. It never replaces the deterministic checks.
+
+**Status:** these adapters were built and tested offline, against synthetic responses. No live result is claimed here. Live verification has to be run and reported separately for each product.
+
+### Record Modes
+
+| Mode | Meaning |
+| --- | --- |
+| `live` | A real response from the Sarvam API |
+| `offline_fixture` | An invented response, used to test the pipeline. It says nothing about model quality |
+| `imported` | A result produced outside BhashaBench |
+
+The dashboard shows the modes separately.
+
+### Month Names
+
+`backend/app/metrics/numeric.py` reads all twelve month names in Hindi (`hi-IN`), Bengali (`bn-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), Marathi (`mr-IN`), Gujarati (`gu-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Punjabi (`pa-IN`) and Odia (`od-IN`), as well as English. `28 December` and `28 दिसंबर` both become `DATE:12-28`.
+
+- Native names are read only when their language is given. The original December names of nine languages are the exception and are always read.
+- Names must be whole words, apart from a short list of case endings after the day.
+- Ambiguous numeric dates such as `03/04/2026` are not guessed.
+- The main spellings come from Windows and Unicode CLDR locale data. The extra spelling variants and the case endings do not, and need native-speaker review. They are listed in `_MONTH_VARIANTS_TO_REVIEW` and `_MONTH_ENDINGS`.
+
+### Live Smoke Tests
+
+`backend/scripts/smoke_phase1_live.py` makes the smallest useful live check of one product. Without `--live` it is a dry run: it shows the plan, makes no API calls, reads no `.env` file and writes nothing. From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product mayura --dry-run
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product document_ai --dry-run
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product prism --dry-run
+```
+
+The commands below **call the Sarvam API and use credits**. They need `SARVAM_API_KEY` in the environment or in `backend/.env`. Prism judges a saved live result, so run Mayura or Document AI first:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product mayura --live
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product document_ai --live
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product prism --live --evidence outputs\phase1_integrations\live_smoke_mayura.json
+```
+
+- **Calls:** two translations, two document jobs on the synthetic `datasets/synthetic_invoice.png`, or two Prism decisions.
+- **Output:** `outputs/phase1_integrations/live_smoke_<product>.json`, with texts and request details in `evidence/live_smoke_<product>/`. Existing results are never overwritten.
+- **Failures:** a call that Sarvam answered with an error is saved as failed. A call without any answer is only printed.
+- **Exit code:** 0 if every operation completed, 1 if one did not, 2 if the run did not start.
+- **Scores:** numeric F1 covers dates and numbers only and does not show that a translation is good.
+- **Prism routes:** the thresholds (pass at 0.9, fail at 0.1) are uncalibrated placeholders, and Prism's probabilities do not guarantee correctness.
+
 ## Dataset
 
 `datasets/hindi_english_switch.jsonl`
@@ -398,7 +452,7 @@ $env:PYTHONPATH = "."
 ..\.venv\Scripts\python.exe -m pytest -v
 ```
 
-**222 offline tests reported passing**, covering:
+**963 offline tests reported passing**, covering:
 
 - Deterministic evaluation metrics.
 - API validation and responses.
@@ -406,6 +460,8 @@ $env:PYTHONPATH = "."
 - Isolated latest-TTS adapter behavior.
 - Three-way benchmark runner functionality.
 - Repeated benchmark execution and aggregation.
+- Numeric normalization, including month names in ten Indian languages.
+- Phase 1 adapters, workflow, dashboard section and smoke-test runner.
 - JSONL dataset structure.
 
 The offline tests use mocked adapters and do not make live model calls or consume model credits.
@@ -438,7 +494,9 @@ The offline tests use mocked adapters and do not make live model calls or consum
 - Median, mean, p95, minimum, and maximum latency reporting.
 - JSON and CSV benchmark reports.
 - FastAPI health and evaluation endpoints.
-- 222 reported passing offline tests.
+- Mayura, Document AI and Prism adapters with shared evaluation records, tested offline only.
+- Smoke-test runner for those three products, dry run by default.
+- 963 reported passing offline tests.
 
 ### Next Steps
 

@@ -163,8 +163,9 @@ def evaluate_translation_pair(
 
     - ``numeric_*`` compares dates, amounts, percentages and numbers. It says nothing about
       the rest of the meaning, so a perfect score is not semantic equivalence. Values that
-      ``numeric`` cannot read, such as Hindi month names or spoken numbers outside Telugu,
-      can cause false mismatches.
+      ``numeric`` cannot read, such as spoken numbers outside Telugu, can cause false
+      mismatches. Native month names are read in one language only: the target, or Telugu if
+      that is the source.
     - ``entity_accuracy`` needs ``expected_entities`` in the form expected in the
       translation (``हैदराबाद``, not ``Hyderabad``). Without ``predicted_entities``, the
       expected ones are looked up as whole words, so a joined suffix counts as a miss.

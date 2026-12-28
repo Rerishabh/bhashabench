@@ -29,6 +29,21 @@ Numeric dates:
   month-first dates (``12/28``) and dates with a year (``28/12/2026``) stay plain numbers. Plain numbers
   have no order, so ``03/04`` matches ``04/03`` and does not match ``3 April``.
 
+Month names:
+
+- English in any text. All twelve native names of Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati,
+  Kannada, Malayalam, Punjabi and Odia only when ``language`` is that language (``hi`` or ``hi-IN``).
+- The December names of the nine pilot languages are also read for every other ``language`` and for None,
+  with any ending after the day, because existing results depend on it.
+- Other native names must be whole words. After the day they may carry one ending listed in
+  ``_MONTH_ENDINGS`` (``15 ऑगस्टला``), except May, which is too short: ``28 మేకలు`` is "28 goats".
+- Native abbreviations, traditional calendar months and other endings are not read. Whole words that
+  have a second meaning are (Telugu ``మార్చి`` is also "having changed").
+- Spellings in ``_MONTH_NAMES`` come from the Windows and Unicode CLDR locale data. Those in
+  ``_MONTH_VARIANTS_TO_REVIEW`` and all endings do not, and still need native-speaker review.
+- One ``language`` applies to both texts of a comparison, so in a Hindi-Tamil pair only one side's names
+  are read.
+
 Telugu spoken numbers:
 
 - Units, 10-19, tens, hundreds and thousands, up to 99,999, following one fixed grammar.
@@ -39,7 +54,7 @@ Telugu spoken numbers:
 
 Other limitations:
 
-- Month names: English, plus December in the nine pilot languages only. Years are plain numbers.
+- Years are plain numbers.
 - Only ``-``, ``−`` and ``+`` attached to a number or currency marker are signs.
 - Percentages need ``%``, "percent" or "per cent".
 """
@@ -67,18 +82,100 @@ _NATIVE_DECEMBER = unicodedata.normalize(
     "NFC",
     "ডিসেম্বর|டிசம்பர்|డిసెంబర్|डिसेंबर|ડિસેમ્બર|ಡಿಸೆಂಬರ್|ഡിസംബർ|ഡിസംബര്\u200d|ਦਸੰਬਰ|ଡିସେମ୍ବର",
 )
+
+# January to December as given by the locale data of Windows (NLS) and its ICU library (Unicode CLDR).
+# "/" separates spellings on which the two differ.
+_MONTH_NAMES = {
+    "hi": "जनवरी फ़रवरी/फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर/सितम्बर अक्तूबर नवंबर/नवम्बर दिसंबर/दिसम्बर",
+    "bn": "জানুয়ারী ফেব্রুয়ারী মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর",
+    "ta": "ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்",
+    "te": "జనవరి ఫిబ్రవరి మార్చి ఏప్రిల్ మే జూన్ జులై ఆగస్టు సెప్టెంబర్ అక్టోబర్ నవంబర్ డిసెంబర్",
+    "mr": "जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर",
+    "gu": "જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર",
+    "kn": (
+        "ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್/ಏಪ್ರೀಲ್/ಎಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್/ಸೆಪ್ಟಂಬರ್ ಅಕ್ಟೋಬರ್ "
+        "ನವೆಂಬರ್ ಡಿಸೆಂಬರ್"
+    ),
+    "ml": "ജനുവരി ഫെബ്രുവരി മാർച്ച് ഏപ്രിൽ മേയ് ജൂൺ ജൂലൈ ഓഗസ്റ്റ് സെപ്റ്റംബർ ഒക്ടോബർ നവംബർ ഡിസംബർ",
+    "pa": "ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ",
+    "od": (
+        "ଜାନୁଆରୀ/ଜାନୁୟାରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ/ଏପ୍ରିଲ୍ ମଇ/ମେ ଜୁନ/ଜୁନ୍ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର "
+        "ନଭେମ୍ବର ଡିସେମ୍ବର"
+    ),
+}
+# Spellings believed to be common but absent from that locale data. They need native-speaker review.
+_MONTH_VARIANTS_TO_REVIEW = {
+    "hi": {10: "अक्टूबर"},
+    "bn": {1: "জানুয়ারি", 2: "ফেব্রুয়ারি", 8: "আগষ্ট"},
+    "ta": {2: "பெப்ரவரி", 7: "ஜுலை", 8: "ஆகஸ்டு"},
+    "te": {7: "జూలై", 8: "ఆగస్ట్", 9: "సెప్టెంబరు", 10: "అక్టోబరు", 11: "నవంబరు", 12: "డిసెంబరు"},
+    "gu": {7: "જુલાઇ", 8: "ઓગસ્ટ", 10: "ઓક્ટોબર"},
+    "kn": {2: "ಫೆಬ್ರುವರಿ"},
+    "ml": {5: "മെയ്", 8: "ആഗസ്റ്റ്"},
+    "pa": {2: "ਫਰਵਰੀ"},
+    "od": {2: "ଫେବ୍ରୁଆରୀ", 4: "ଏପ୍ରିଲ"},
+}
+# Case endings and joined postpositions ("on", "in", "of", "by", "until"). They need native-speaker review.
+_MONTH_ENDINGS = {
+    "bn": "ে ের র তে এ এর",
+    "ta": "ில் யில் க்கு ுக்கு க்குள் ுக்குள்",
+    "te": "న లో లోపు లోగా నాటికి వరకు",
+    "mr": "ला त चा ची चे च्या पर्यंत पासून मध्ये",
+    "gu": "ે એ ના નો ની નું ને માં થી સુધી સુધીમાં",
+    "kn": "ನ ಯ ನಲ್ಲಿ ಯಲ್ಲಿ ರಂದು ವರೆಗೆ",
+    "ml": "ിൽ യിൽ ിന് ന് വരെ",
+    "od": "ରେ ର ରୁ",
+}
+_VIRAMAS = "\u094D\u09CD\u0A4D\u0ACD\u0B4D\u0BCD\u0C4D\u0CCD\u0D4D"
+# Older two-part spelling of the Malayalam chillu letters.
+_OLD_CHILLUS = str.maketrans({"ൺ": "ണ്\u200d", "ൻ": "ന്\u200d", "ർ": "ര്\u200d", "ൽ": "ല്\u200d", "ൾ": "ള്\u200d"})
+
+
+def _native_months(language: str) -> list[tuple[str, str]]:
+    """Return, for each month, a pattern of its bare names and one that also allows an ending."""
+    endings = unicodedata.normalize("NFC", _MONTH_ENDINGS.get(language, "")).split()
+    ending = f"(?:{'|'.join(endings)})?"
+    months = []
+    for number, spellings in enumerate(_MONTH_NAMES[language].split(), start=1):
+        names = spellings.split("/") + _MONTH_VARIANTS_TO_REVIEW.get(language, {}).get(number, "").split()
+        names = [unicodedata.normalize("NFC", name) for name in names]
+        names = list(dict.fromkeys(names + [name.translate(_OLD_CHILLUS) for name in names]))
+        bare = "|".join(names)
+        # An ending that starts with a vowel sign replaces the final virama (ஜூன், ஜூனில்).
+        stems = [f"{name[:-1]}{name[-1]}?" if name[-1] in _VIRAMAS else name for name in names]
+        with_ending = "|".join([bare, *(stem + ending for stem in stems)]) if endings and number != 5 else bare
+        months.append((bare, with_ending))
+    return months
+
+
+_NATIVE_MONTHS = {language: _native_months(language) for language in _MONTH_NAMES}
+
 _ENGLISH_MONTH = rf"(?<![A-Za-z])(?:{'|'.join(_ENGLISH_MONTHS)})(?![A-Za-z])"
 _NATIVE_MONTH = rf"(?<![{_INDIC}])(?:{_NATIVE_DECEMBER})"
 _DAY = r"(?:3[01]|[12][0-9]|0?[1-9])"
 _ORDINAL = r"(?:st|nd|rd|th)?"
-# A native month may carry a suffix after the day ("28 ડિસેમ્બરના"), but not before it.
-_DATE_PATTERN = re.compile(
-    rf"(?<![0-9.,])(?P<day_first>{_DAY}){_ORDINAL}(?![0-9])\s*(?:-\s*|of\s+)?"
-    rf"(?P<month_second>{_ENGLISH_MONTH}|{_NATIVE_MONTH})"
-    rf"|(?P<month_first>{_ENGLISH_MONTH}|{_NATIVE_MONTH}(?![{_INDIC}]))\.?\s*(?:-\s*)?"
-    rf"(?P<day_second>{_DAY}){_ORDINAL}(?![0-9A-Za-z]|[.,][0-9])",
-    re.IGNORECASE,
-)
+
+
+def _date_pattern(months: list[tuple[str, str]]) -> re.Pattern[str]:
+    """Match a day and a month name in either order.
+
+    A native month may carry an ending after the day ("28 ડિસેમ્બરના"), but not before it.
+    """
+    bare, with_ending = (
+        rf"|(?<![{_INDIC}])(?:{'|'.join(patterns)})(?![{_INDIC}])" if patterns else ""
+        for patterns in ([month[0] for month in months], [month[1] for month in months])
+    )
+    return re.compile(
+        rf"(?<![0-9.,])(?P<day_first>{_DAY}){_ORDINAL}(?![0-9])\s*(?:-\s*|of\s+)?"
+        rf"(?P<month_second>{_ENGLISH_MONTH}|{_NATIVE_MONTH}{with_ending})"
+        rf"|(?P<month_first>{_ENGLISH_MONTH}|{_NATIVE_MONTH}(?![{_INDIC}]){bare})\.?\s*(?:-\s*)?"
+        rf"(?P<day_second>{_DAY}){_ORDINAL}(?![0-9A-Za-z]|[.,][0-9])",
+        re.IGNORECASE,
+    )
+
+
+_DATE_PATTERNS = {language: _date_pattern(months) for language, months in _NATIVE_MONTHS.items()}
+_DEFAULT_DATE_PATTERN = _date_pattern([])
 
 # Pilot-language currency stems (Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam,
 # Punjabi, Odia). The Malayalam lookahead excludes words such as രൂപം ("shape").
@@ -326,26 +423,30 @@ def _telugu_spoken_entities(text: str) -> list[str]:
     return entities
 
 
+def _month_number(name: str, native_months: list[tuple[str, str]]) -> int:
+    for number, pattern in enumerate(_ENGLISH_MONTHS, start=1):
+        if re.fullmatch(pattern, name, re.IGNORECASE):
+            return number
+    for number, (_, pattern) in enumerate(native_months, start=1):
+        if re.fullmatch(pattern, name):
+            return number
+    return 12  # Only the December names shared by every language are left.
+
+
 def extract_numeric_entities(text: str, language: str | None = None) -> Counter[str]:
     """Count canonical numeric entities, keeping repeated values.
 
-    Digits, scale words, dates and currency markers are recognized for any ``language``.
-    Telugu spoken numbers are read when ``language`` is None or starts with ``te``. See the
-    module docstring for limitations.
+    Digits, scale words, numeric and English dates and currency markers are recognized for any
+    ``language``. Native month names need their own ``language``. Telugu spoken numbers are read
+    when ``language`` is None or starts with ``te``. See the module docstring for limitations.
     """
+    month_language = re.split("[-_]", (language or "").lower())[0]
+    native_months = _NATIVE_MONTHS.get(month_language, [])
     text = unicodedata.normalize("NFC", normalize_digits(text)).replace("\u200b", "").replace("\u200c", "")
     entities: Counter[str] = Counter()
 
     def take_date(match: re.Match[str]) -> str:
-        month_name = match["month_second"] or match["month_first"]
-        month = next(
-            (
-                number
-                for number, pattern in enumerate(_ENGLISH_MONTHS, start=1)
-                if re.fullmatch(pattern, month_name, re.IGNORECASE)
-            ),
-            12,
-        )
+        month = _month_number(match["month_second"] or match["month_first"], native_months)
         entities[f"DATE:{month:02d}-{int(match['day_first'] or match['day_second']):02d}"] += 1
         return " ; "
 
@@ -356,7 +457,7 @@ def extract_numeric_entities(text: str, language: str | None = None) -> Counter[
         entities[f"DATE:{month:02d}-{day:02d}"] += 1
         return " ; "
 
-    text = _DATE_PATTERN.sub(take_date, text)
+    text = _DATE_PATTERNS.get(month_language, _DEFAULT_DATE_PATTERN).sub(take_date, text)
     text = _NUMERIC_DATE_PATTERN.sub(take_numeric_date, text)
     for match in _AMOUNT_PATTERN.finditer(text):
         entities.update(_amount_entities(match))

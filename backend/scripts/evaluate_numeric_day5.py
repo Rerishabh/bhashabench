@@ -146,7 +146,7 @@ def build_report(rows: list[dict], models: list[dict], languages: list[dict]) ->
         "### Supported languages and limitations",
         "\n".join((
             f"- Languages evaluated: {', '.join(LANGUAGES)}.",
-            "- Month names: English, and December only in the nine languages above.",
+            "- Month names: English and the language of each record; no native abbreviations.",
             "- Spoken numbers: Telugu only, up to 99,999. Other languages need digits.",
             "- A Telugu number word in an unlisted spelling can leave a partial value.",
             "- Ambiguous numeric dates (03/04) and dates with a year (28/12/2026) stay plain numbers, not dates.",

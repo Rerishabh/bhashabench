@@ -310,6 +310,139 @@ def test_ambiguous_date_is_not_matched_to_either_reading():
     assert evaluate_numeric_preservation("4 March", "03/04").f1 == 0.0
 
 
+MONTHS = {
+    "hi-IN": "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्तूबर नवंबर दिसंबर",
+    "bn-IN": "জানুয়ারী ফেব্রুয়ারী মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর",
+    "ta-IN": "ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்",
+    "te-IN": "జనవరి ఫిబ్రవరి మార్చి ఏప్రిల్ మే జూన్ జులై ఆగస్టు సెప్టెంబర్ అక్టోబర్ నవంబర్ డిసెంబర్",
+    "mr-IN": "जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर",
+    "gu-IN": "જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર",
+    "kn-IN": "ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್",
+    "ml-IN": "ജനുവരി ഫെബ്രുവരി മാർച്ച് ഏപ്രിൽ മേയ് ജൂൺ ജൂലൈ ഓഗസ്റ്റ് സെപ്റ്റംബർ ഒക്ടോബർ നവംബർ ഡിസംബർ",
+    "pa-IN": "ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ",
+    "od-IN": "ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର",
+}
+
+
+@pytest.mark.parametrize(
+    "language, number, month",
+    [(language, number, month) for language, names in MONTHS.items() for number, month in enumerate(names.split(), 1)],
+)
+def test_native_months_in_both_orders(language, number, month):
+    expected = {f"DATE:{number:02d}-28": 1}
+
+    for text in (f"28 {month}", f"{month} 28", f"28-{month}", f"({month} 28)।", f"28{month}"):
+        assert entities(text, language) == expected
+    if number != 12:
+        assert entities(f"28 {month}") == {"NUM:28": 1}
+
+
+@pytest.mark.parametrize(
+    "language, number, month",
+    [
+        ("hi-IN", 2, "फरवरी"), ("hi-IN", 9, "सितम्बर"), ("hi-IN", 10, "अक्टूबर"), ("hi-IN", 11, "नवम्बर"),
+        ("hi-IN", 12, "दिसम्बर"), ("bn-IN", 1, "জানুয়ারি"), ("bn-IN", 2, "ফেব্রুয়ারি"), ("bn-IN", 8, "আগষ্ট"),
+        ("ta-IN", 2, "பெப்ரவரி"), ("ta-IN", 7, "ஜுலை"), ("ta-IN", 8, "ஆகஸ்டு"), ("te-IN", 7, "జూలై"),
+        ("te-IN", 8, "ఆగస్ట్"), ("te-IN", 9, "సెప్టెంబరు"), ("te-IN", 10, "అక్టోబరు"), ("te-IN", 11, "నవంబరు"),
+        ("te-IN", 12, "డిసెంబరు"), ("gu-IN", 7, "જુલાઇ"), ("gu-IN", 8, "ઓગસ્ટ"), ("gu-IN", 10, "ઓક્ટોબર"),
+        ("kn-IN", 2, "ಫೆಬ್ರುವರಿ"), ("kn-IN", 4, "ಏಪ್ರೀಲ್"), ("kn-IN", 4, "ಎಪ್ರಿಲ್"), ("kn-IN", 9, "ಸೆಪ್ಟಂಬರ್"),
+        ("ml-IN", 5, "മെയ്"), ("ml-IN", 8, "ആഗസ്റ്റ്"), ("pa-IN", 2, "ਫਰਵਰੀ"), ("od-IN", 1, "ଜାନୁୟାରୀ"),
+        ("od-IN", 2, "ଫେବ୍ରୁଆରୀ"), ("od-IN", 4, "ଏପ୍ରିଲ୍"), ("od-IN", 4, "ଏପ୍ରିଲ"), ("od-IN", 5, "ମେ"),
+        ("od-IN", 6, "ଜୁନ୍"),
+        # Malayalam chillu letters in their older spelling, and an optional zero-width non-joiner.
+        ("ml-IN", 4, "ഏപ്രില്\u200d"), ("ml-IN", 6, "ജൂണ്\u200d"), ("ml-IN", 10, "ഒക്\u200cടോബർ"),
+    ],
+)
+def test_native_month_spelling_variants(language, number, month):
+    assert entities(f"28 {month}", language) == {f"DATE:{number:02d}-28": 1}
+    assert entities(f"{month} 28", language) == {f"DATE:{number:02d}-28": 1}
+
+
+def test_native_months_ignore_unicode_form_and_language_case():
+    for month in ("फ़रवरी", "फ\u093cरवरी", "\u095eरवरी"):
+        assert entities(f"२८ {month}", "HI-in") == {"DATE:02-28": 1}
+    assert entities("28 फ़रवरी", "hi") == entities("28 फ़रवरी", "hi_IN") == {"DATE:02-28": 1}
+    # The Tamil and Bengali vowel signs below have one-part and two-part encodings.
+    assert entities("28 அக்ட\u0bc7\u0bbeபர்", "ta-IN") == {"DATE:10-28": 1}
+    assert entities("28 অক্ট\u09c7\u09beবর", "bn-IN") == {"DATE:10-28": 1}
+    assert entities("28 OCTOBER and 5 aug", "hi-IN") == {"DATE:10-28": 1, "DATE:08-05": 1}
+
+
+@pytest.mark.parametrize(
+    "text, language, expected",
+    [
+        ("15 আগস্টে", "bn-IN", "DATE:08-15"),
+        ("15 জানুয়ারির", "bn-IN", "DATE:01-15"),
+        ("15 ஜூனில்", "ta-IN", "DATE:06-15"),
+        ("15 ஜனவரிக்குள்", "ta-IN", "DATE:01-15"),
+        ("15 ఆగస్టున", "te-IN", "DATE:08-15"),
+        ("15 ऑगस्टला", "mr-IN", "DATE:08-15"),
+        ("15 ઑગસ્ટના", "gu-IN", "DATE:08-15"),
+        ("15 ಆಗಸ್ಟ್\u200cನಲ್ಲಿ", "kn-IN", "DATE:08-15"),
+        ("15 ഓഗസ്റ്റിൽ", "ml-IN", "DATE:08-15"),
+        ("15 ଅଗଷ୍ଟରେ", "od-IN", "DATE:08-15"),
+        # Any ending is still accepted for the original December names.
+        ("28 डिसेंबरपर्यंत", "mr-IN", "DATE:12-28"),
+        ("28 ડિસેમ્બરના", None, "DATE:12-28"),
+    ],
+)
+def test_native_month_endings_after_the_day(text, language, expected):
+    assert entities(text, language) == {expected: 1}
+
+
+@pytest.mark.parametrize(
+    "text, language",
+    [
+        ("5 जूनियर डॉक्टर", "hi-IN"),
+        ("5 मईल", "hi-IN"),
+        ("5 राजून", "hi-IN"),
+        ("28 మేకలు", "te-IN"),
+        ("5 மேசை", "ta-IN"),
+        ("5 মেয়ে", "bn-IN"),
+        ("5 मेला", "mr-IN"),
+        ("5 મેં", "gu-IN"),
+        # A month with an ending is not followed by its day ("in January 5 people").
+        ("ஜனவரியில் 5 பேர்", "ta-IN"),
+    ],
+)
+def test_words_containing_a_month_name_are_not_dates(text, language):
+    number = "28" if "28" in text else "5"
+
+    assert entities(text, language) == {f"NUM:{number}": 1}
+
+
+@pytest.mark.parametrize("language", [None, "en-IN", "mr-IN", "ta-IN", "xx"])
+def test_native_months_need_their_own_language(language):
+    assert entities("28 दिसंबर", language) == {"NUM:28": 1}
+    assert entities("28 अगस्त", language) == {"NUM:28": 1}
+    # The original December names and English months stay language independent.
+    assert entities("28 డిసెంబర్, 28 June", language) == {"DATE:12-28": 1, "DATE:06-28": 1}
+
+
+def test_marathi_and_hindi_names_are_kept_apart():
+    assert entities("5 मे", "mr-IN") == {"DATE:05-05": 1}
+    assert entities("5 मे", "hi-IN") == {"NUM:5": 1}
+    assert entities("5 मई", "mr-IN") == {"NUM:5": 1}
+
+
+@pytest.mark.parametrize("language", [None, *MONTHS])
+def test_ambiguous_full_date_is_not_guessed(language):
+    assert entities("03/04/2026", language) == {"NUM:3": 1, "NUM:4": 1, "NUM:2026": 1}
+    assert entities("28/12", language) == {"DATE:12-28": 1}
+
+
+def test_hindi_translation_keeps_date_and_amount():
+    result = evaluate_numeric_preservation(
+        "The appointment is on 28 December. The amount is ₹1499.",
+        "अपॉइंटमेंट 28 दिसंबर को है। राशि ₹1,499 है।",
+        "hi-IN",
+    )
+
+    assert result.hypothesis_entities == Counter({"DATE:12-28": 1, "INR:1499": 1})
+    assert (result.exact_match, result.f1) == (True, 1.0)
+    assert evaluate_numeric_preservation("28 December", "28 नवंबर", "hi-IN").f1 == 0.0
+
+
 def test_hyphen_between_digits_is_not_a_sign():
     assert entities("98765-43210") == {"NUM:98765": 1, "NUM:43210": 1}
 
