@@ -262,6 +262,65 @@ _TELUGU_UNSUPPORTED_WORDS = frozenset({"అర", "పావు", "ముప్�
 _TELUGU_WORD_PATTERN = re.compile(r"[\u0C00-\u0C7F\u200D]+")
 _CURRENCY_AFTER_PATTERN = re.compile(r"\s*(?:రూపాయ|₹|(?:rupees?|INR)(?![A-Za-z]))", re.IGNORECASE)
 
+_HINDI_ZERO = frozenset({"शून्य", "सिफ़र", "सिफर", "जीरो", "ज़ीरो"})
+_HINDI_AMBIGUOUS_LONE = frozenset({"एक", "दो"})
+_HINDI_CARDINALS = {
+    "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "छह": 6, "छः": 6, "छे": 6,
+    "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11, "बारह": 12, "तेरह": 13, "चौदह": 14,
+    "पंद्रह": 15, "पन्द्रह": 15, "सोलह": 16, "सत्रह": 17, "अठारह": 18, "अट्ठारह": 18,
+    "उन्नीस": 19, "उन्निंस": 19, "बीस": 20, "इक्कीस": 21, "बाईस": 22, "तेईस": 23, "चौबीस": 24,
+    "पच्चीस": 25, "छब्बीस": 26, "सत्ताईस": 27, "अट्ठाईस": 28, "अठाईस": 28, "उनतीस": 29, "उन्तीस": 29,
+    "तीस": 30, "इकतीस": 31, "इकत्तीस": 31, "बत्तीस": 32, "तैंतीस": 33, "चौंतीस": 34, "पैंतीस": 35,
+    "छत्तीस": 36, "सैंतीस": 37, "अड़तीस": 38, "उनतालीस": 39, "उन्तालीस": 39, "चालीस": 40,
+    "इकतालीस": 41, "इकतालिस": 41, "बयालीस": 42, "तैंतालीस": 43, "तैतालीस": 43, "चौवालीस": 44,
+    "चवालीस": 44, "पैंतालीस": 45, "छियालीस": 46, "सैंतालीस": 47, "अड़तालीस": 48, "उनचास": 49,
+    "उन्चास": 49, "पचास": 50, "इक्यावन": 51, "इकावन": 51, "बावन": 52, "तिरपन": 53, "तिरेपन": 53,
+    "चौवन": 54, "पचपन": 55, "छप्पन": 56, "सत्तावन": 57, "अट्ठावन": 58, "अठावन": 58, "उनसठ": 59,
+    "साठ": 60, "इकसठ": 61, "बासठ": 62, "तिरसठ": 63, "तिरेसठ": 63, "चौंसठ": 64, "चौसठ": 64,
+    "पैंसठ": 65, "छियासठ": 66, "सड़सठ": 67, "अड़सठ": 68, "उनहत्तर": 69, "सत्तर": 70,
+    "इकहत्तर": 71, "बहत्तर": 72, "तिहत्तर": 73, "चौहत्तर": 74, "पचहत्तर": 75, "छिहत्तर": 76,
+    "सतहत्तर": 77, "अठहत्तर": 78, "उन्यासी": 79, "उनासी": 79, "अस्सी": 80, "इक्यासी": 81,
+    "इकासी": 81, "बयासी": 82, "तिरासी": 83, "चौरासी": 84, "पचासी": 85, "छियासी": 86,
+    "सत्तासी": 87, "अट्ठासी": 88, "अठासी": 88, "नवासी": 89, "नब्बे": 90, "इक्यानवे": 91,
+    "इक्यानबे": 91, "इकानवे": 91, "बानवे": 92, "ब्यानवे": 92, "बानबे": 92, "तिरानवे": 93,
+    "तिरानबे": 93, "चौरानवे": 94, "चौरानबे": 94, "पचानवे": 95, "पचानबे": 95, "पंचानवे": 95,
+    "छियानवे": 96, "छियानबे": 96, "सत्तानवे": 97, "सत्तानबे": 97, "अट्ठानवे": 98, "अट्ठानबे": 98,
+    "अठानवे": 98, "निन्यानवे": 99, "निन्यानबे": 99, "निनानवे": 99,
+}
+_HINDI_DAY_WORDS = {word: value for word, value in _HINDI_CARDINALS.items() if 1 <= value <= 31}
+_HINDI_SCALES = (
+    (10_000_000, frozenset({"करोड़", "करोड"}), 99),
+    (100_000, frozenset({"लाख"}), 99),
+    (1000, frozenset({"हज़ार", "हजार"}), 99),
+    (100, frozenset({"सौ"}), 9),
+)
+_HINDI_SCALE_WORDS = frozenset().union(*(words for _, words, _ in _HINDI_SCALES))
+_HINDI_VOCABULARY = _HINDI_ZERO | _HINDI_CARDINALS.keys() | _HINDI_SCALE_WORDS
+_HINDI_DAY_PATTERN_PART = "|".join(sorted(_HINDI_DAY_WORDS, key=len, reverse=True))
+_HINDI_CURRENCY_AFTER = re.compile(
+    r"\s*(?:रुप(?:ये|या|यों|ए|ैये)|₹|(?:rupees?|INR|Rs\.?)(?![A-Za-z]))",
+    re.IGNORECASE,
+)
+_HINDI_TOKEN_PATTERN = re.compile(r"[\u0900-\u0963\u0966-\u097F\u200D]+|[0-9]+")
+
+
+def _hindi_date_pattern(months: list[tuple[str, str]]) -> re.Pattern[str]:
+    day_first = rf"(?<![{_INDIC}])(?P<day_word_first>{_HINDI_DAY_PATTERN_PART})(?![{_INDIC}])"
+    day_second = rf"(?<![{_INDIC}])(?P<day_word_second>{_HINDI_DAY_PATTERN_PART})(?![{_INDIC}])"
+    bare, with_ending = (
+        rf"|(?<![{_INDIC}])(?:{'|'.join(patterns)})(?![{_INDIC}])" if patterns else ""
+        for patterns in ([month[0] for month in months], [month[1] for month in months])
+    )
+    return re.compile(
+        rf"{day_first}\s*(?:-\s*|of\s+)?(?P<month_second>{_ENGLISH_MONTH}{with_ending})"
+        rf"|(?P<month_first>{_ENGLISH_MONTH}{bare})\.?\s*(?:-\s*)?{day_second}",
+        re.IGNORECASE,
+    )
+
+
+_HINDI_DATE_PATTERN_HI = _hindi_date_pattern(_NATIVE_MONTHS["hi"])
+_HINDI_DATE_PATTERN_DEFAULT = _hindi_date_pattern([])
+
 
 @dataclass(frozen=True)
 class NumericEvalResult:
@@ -423,6 +482,99 @@ def _telugu_spoken_entities(text: str) -> list[str]:
     return entities
 
 
+def _parse_hindi_tokens(tokens: list[str], before_currency: bool) -> int | None:
+    """Parse Hindi cardinal word sequences, including mixed ``एक हज़ार 499`` forms."""
+    if not tokens:
+        return None
+    if len(tokens) == 1:
+        word = tokens[0]
+        if word in _HINDI_ZERO:
+            return 0
+        if word in _HINDI_AMBIGUOUS_LONE and not before_currency:
+            return None
+        if word == "सौ":
+            return 100
+        return _HINDI_CARDINALS.get(word)
+
+    total = 0
+    rest = tokens
+    last_scale: int | None = None
+    for scale, words, max_mult in _HINDI_SCALES:
+        pos = next((i for i, tok in enumerate(rest) if tok in words), None)
+        if pos is None:
+            continue
+        head, rest = rest[:pos], rest[pos + 1 :]
+        if not head:
+            if scale != 100:
+                return None
+            multiplier = 1
+        elif len(head) == 1 and head[0] in _HINDI_CARDINALS and 1 <= _HINDI_CARDINALS[head[0]] <= max_mult:
+            multiplier = _HINDI_CARDINALS[head[0]]
+        else:
+            return None
+        total += multiplier * scale
+        last_scale = scale
+
+    if not rest:
+        return total
+    if len(rest) == 1:
+        tail = rest[0]
+        if tail.isdigit() and last_scale is not None and int(tail) < last_scale:
+            return total + int(tail)
+        if tail in _HINDI_CARDINALS and (last_scale is None or _HINDI_CARDINALS[tail] < last_scale):
+            return total + _HINDI_CARDINALS[tail]
+    return None
+
+
+def _extract_hindi_spoken_entities(text: str) -> tuple[str, Counter[str]]:
+    """Extract Hindi number-word entities (and mixed word+digit scales) and mask consumed spans."""
+    tokens = list(_HINDI_TOKEN_PATTERN.finditer(text))
+    runs: list[list[re.Match[str]]] = []
+    for tok in tokens:
+        word = tok.group()
+        is_hindi_word = word in _HINDI_VOCABULARY
+        is_trailing_digits = word.isdigit() and runs and runs[-1][-1].group() in _HINDI_SCALE_WORDS
+        if not (is_hindi_word or is_trailing_digits):
+            continue
+        if runs and re.fullmatch(r"\s*", text[runs[-1][-1].end() : tok.start()]):
+            # Do not merge a standalone cardinal after another standalone cardinal (e.g. "पाँच दस").
+            prev_word = runs[-1][-1].group()
+            if prev_word in _HINDI_SCALE_WORDS or word in _HINDI_SCALE_WORDS:
+                runs[-1].append(tok)
+                continue
+        if is_hindi_word:
+            runs.append([tok])
+
+    found: Counter[str] = Counter()
+    spans: list[tuple[int, int]] = []
+    for run in runs:
+        start, end = run[0].start(), run[-1].end()
+        if re.search(rf"{_SIGN}\s*$", text[:start]):
+            continue
+        words = [m.group() for m in run]
+        currency_match = _HINDI_CURRENCY_AFTER.match(text, end)
+        prefix_currency = bool(re.search(rf"{_CURRENCY_PREFIX}\s*$", text[:start]))
+        before_currency = bool(currency_match or prefix_currency)
+        value = _parse_hindi_tokens(words, before_currency)
+        if value is None:
+            continue
+        category = "INR" if before_currency else "NUM"
+        found[f"{category}:{value}"] += 1
+        span_end = currency_match.end() if currency_match else end
+        spans.append((start, span_end))
+
+    if not spans:
+        return text, found
+    parts = []
+    cursor = 0
+    for start, end in spans:
+        parts.append(text[cursor:start])
+        parts.append(" ; ")
+        cursor = end
+    parts.append(text[cursor:])
+    return "".join(parts), found
+
+
 def _month_number(name: str, native_months: list[tuple[str, str]]) -> int:
     for number, pattern in enumerate(_ENGLISH_MONTHS, start=1):
         if re.fullmatch(pattern, name, re.IGNORECASE):
@@ -457,8 +609,22 @@ def extract_numeric_entities(text: str, language: str | None = None) -> Counter[
         entities[f"DATE:{month:02d}-{day:02d}"] += 1
         return " ; "
 
+    def take_hindi_date(match: re.Match[str]) -> str:
+        day = _HINDI_DAY_WORDS[match["day_word_first"] or match["day_word_second"]]
+        month = _month_number(match["month_second"] or match["month_first"], native_months)
+        if day > _DAYS_IN_MONTH[month - 1]:
+            return match.group()
+        entities[f"DATE:{month:02d}-{day:02d}"] += 1
+        return " ; "
+
     text = _DATE_PATTERNS.get(month_language, _DEFAULT_DATE_PATTERN).sub(take_date, text)
+    if language is None or month_language == "hi":
+        hindi_date_pattern = _HINDI_DATE_PATTERN_HI if month_language == "hi" else _HINDI_DATE_PATTERN_DEFAULT
+        text = hindi_date_pattern.sub(take_hindi_date, text)
     text = _NUMERIC_DATE_PATTERN.sub(take_numeric_date, text)
+    if language is None or month_language == "hi":
+        text, hindi_entities = _extract_hindi_spoken_entities(text)
+        entities.update(hindi_entities)
     for match in _AMOUNT_PATTERN.finditer(text):
         entities.update(_amount_entities(match))
     if language is None or language.lower().startswith("te"):

@@ -570,10 +570,16 @@ def test_telugu_words_are_not_read_for_another_language():
     assert entities("ఐదు వందల రూపాయలు", "hi-IN") == {}
 
 
-@pytest.mark.parametrize("text", ["पंद्रह सौ रुपये", "एक हज़ार चार सौ निन्यानवे रुपये", "पांच रुपये"])
-def test_hindi_spoken_numbers_stay_unparsed(text):
-    assert entities(text, "hi-IN") == {}
-    assert entities(text) == {}
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("एक हज़ार चार सौ निन्यानवे रुपये", {"INR:1499": 1}),
+        ("पांच रुपये", {"INR:5": 1}),
+    ],
+)
+def test_hindi_spoken_numbers_are_parsed(text, expected):
+    assert entities(text, "hi-IN") == expected
+    assert entities(text) == expected
 
 
 def test_pilot_style_sentence():
@@ -628,3 +634,106 @@ def test_evaluate_pair_numeric_fields_for_empty_text(reference, hypothesis, scor
 
     assert result["numeric_precision"] == result["numeric_recall"] == result["numeric_f1"] == score
     assert result["numeric_exact_match"] is (score == 1.0)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("पच्चीस", {"NUM:25": 1}),
+        ("पाँच", {"NUM:5": 1}),
+        ("पांच", {"NUM:5": 1}),
+        ("पंद्रह", {"NUM:15": 1}),
+        ("सौ", {"NUM:100": 1}),
+        ("चार सौ", {"NUM:400": 1}),
+        ("एक हज़ार", {"NUM:1000": 1}),
+        ("एक हज़ार चार सौ निन्यानवे", {"NUM:1499": 1}),
+        ("एक हजार चार सौ निन्यानबे", {"NUM:1499": 1}),
+        ("दो लाख पच्चीस हज़ार", {"NUM:225000": 1}),
+        ("तीन करोड़ पाँच लाख", {"NUM:30500000": 1}),
+        ("शून्य", {"NUM:0": 1}),
+    ],
+)
+def test_hindi_cardinal_number_words(text, expected):
+    assert entities(text, "hi-IN") == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("पच्चीस दिसंबर", {"DATE:12-25": 1}),
+        ("दिसंबर पच्चीस", {"DATE:12-25": 1}),
+        ("पच्चीस December", {"DATE:12-25": 1}),
+        ("पाँच जनवरी", {"DATE:01-05": 1}),
+        ("पंद्रह अगस्त", {"DATE:08-15": 1}),
+        ("इक्कीस मार्च", {"DATE:03-21": 1}),
+        ("एक नवंबर", {"DATE:11-01": 1}),
+        ("बत्तीस दिसंबर", {"NUM:32": 1}),
+        ("तीस फ़रवरी", {"NUM:30": 1}),
+        ("शून्य जनवरी", {"NUM:0": 1}),
+    ],
+)
+def test_hindi_word_dates_and_invalid_dates(text, expected):
+    assert entities(text, "hi-IN") == expected
+
+
+def test_hindi_ambiguous_numeric_date_is_not_guessed():
+    assert entities("03/04", "hi-IN") == {"NUM:3": 1, "NUM:4": 1}
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("एक हज़ार चार सौ निन्यानवे रुपये", {"INR:1499": 1}),
+        ("पच्चीस रुपये", {"INR:25": 1}),
+        ("एक रुपया", {"INR:1": 1}),
+        ("₹1499 रुपये", {"INR:1499": 1}),
+        ("एक हज़ार 499 रुपये", {"INR:1499": 1}),
+        ("दो लाख रुपये", {"INR:200000": 1}),
+    ],
+)
+def test_hindi_currency_and_mixed_expressions(text, expected):
+    assert entities(text, "hi-IN") == expected
+
+
+def test_hindi_repeated_entities_preserve_multiset_semantics():
+    result = evaluate_numeric_preservation(
+        "पच्चीस रुपये और पच्चीस रुपये",
+        "25 रुपये और 25 रुपये",
+        "hi-IN",
+    )
+    assert result.reference_entities == Counter({"INR:25": 2})
+    assert result.hypothesis_entities == Counter({"INR:25": 2})
+    assert result.exact_match
+    assert result.f1 == 1.0
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "एक किताब",
+        "एक अच्छा दिन",
+        "सौदा पक्का है",
+        "दोस्त आ रहे हैं",
+        "दसवीं कक्षा",
+        "तीसरा स्थान",
+        "हजारों लोग",
+        "लाखपति आदमी",
+    ],
+)
+def test_unrelated_hindi_words_do_not_produce_false_numbers(text):
+    assert entities(text, "hi-IN") == {}
+
+
+def test_voice_agents_live_call_transcripts_regression():
+    user_transcript = "आपका ऑर्डर 25 दिसंबर को डिलीवर होगा और टोटल अमाउंट 1499 रुपये है।"
+    agent_transcript = (
+        "अच्छा, तो आपका order पच्चीस दिसंबर को deliver होगा और total amount एक हज़ार चार सौ निन्यानवे रुपये है। "
+        "क्या मैंने ये दोनों details सही सुनी हैं?"
+    )
+
+    result = evaluate_numeric_preservation(user_transcript, agent_transcript, "hi-IN")
+
+    assert result.reference_entities == Counter({"DATE:12-25": 1, "INR:1499": 1})
+    assert result.hypothesis_entities == Counter({"DATE:12-25": 1, "INR:1499": 1})
+    assert result.exact_match is True
+    assert (result.precision, result.recall, result.f1) == (1.0, 1.0, 1.0)
