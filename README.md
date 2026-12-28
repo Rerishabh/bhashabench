@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Multilingual_Integrations-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-1053_passed-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-1159_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
 ![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
 ![Evaluations](https://img.shields.io/badge/Evaluations-180_Successful-8957E5)
@@ -48,6 +48,7 @@ BhashaBench evaluates these dimensions independently so developers can identify 
 - Sarvam Prism integration for structured evaluation decisions.
 - Token Factory integration for runtime model discovery and cross-model evaluation.
 - Dictate integration for long-form speech transcription evaluation.
+- Voice Agents (Samvaad) integration for conversational numeric-preservation evaluation (offline-tested; live verification pending).
 - Shared evaluation records with explicit `live`, `offline_fixture`, and `imported` modes.
 - Streamlit dashboard for benchmark exploration, comparisons, audio playback, transcripts, and integration evidence.
 - FastAPI health and evaluation endpoints.
@@ -89,6 +90,7 @@ Contains isolated integrations:
 - `prism_adapter.py` — structured evaluation decisions using Sarvam Prism.
 - `token_factory_adapter.py` — runtime model discovery and cross-model text evaluation.
 - `dictate_adapter.py` — Dictate transcription and text-quality evaluation.
+- `voice_agents_adapter.py` — headless Voice Agents conversations and reply evaluation.
 
 These adapters remain separate from the deterministic evaluation engine.
 
@@ -100,6 +102,7 @@ These adapters remain separate from the deterministic evaluation engine.
 - `backend/scripts/evaluate_numeric_day5.py` — numeric-preservation evaluation.
 - `backend/scripts/smoke_phase1_live.py` — gated live smoke testing for Phase 1 integrations.
 - `backend/scripts/smoke_phase2_live.py` — gated live smoke testing for Token Factory and Dictate.
+- `backend/scripts/smoke_phase3_live.py` — gated live smoke testing for Voice Agents.
 - `backend/app/phase1_workflow.py` — shared Phase 1 evaluation workflow.
 
 ### 4. API and Dashboard
@@ -704,6 +707,81 @@ outputs/
 
 Generated live evidence files are gitignored and remain local artifacts.
 
+## Phase 3: Voice Agents
+
+**Status: implemented and tested offline. Live verification is pending: the first live attempt was rejected during authentication (HTTP 401), and no live session has completed yet.**
+
+`backend/app/adapters/voice_agents_adapter.py`
+
+The adapter plays a recording to a Sarvam Voice Agent (Samvaad) and checks whether the agent's reply keeps the dates, amounts and numbers that were spoken. It uses `sarvam-conv-ai-sdk==1.1.1`. PyAudio, a microphone and speakers are not needed.
+
+### Workflow
+
+1. Open a `chat` or `call` interaction (`SARVAM_VOICE_AGENT_INTERACTION_TYPE`, default `chat`) and wait until Sarvam confirms it.
+2. Wait briefly for a greeting, so that it is not taken for the user's words.
+3. Send the recording:
+   - In `chat` mode, `send_voice_note` sends the recording as a single voice note (`client.media.audio`). Sarvam transcribes it and the agent replies.
+   - In `call` mode, `send_audio` streams 16-bit mono PCM chunks (`client.media.audio_chunk`, 20 ms per chunk) followed by short trailing silence (0.5 s) so server VAD detects end-of-speech. Sarvam's audio arrives on `audio_callback` and transcripts/text arrive on `transcript_callback` / `text_callback` — still headlessly without PyAudio.
+4. Finish when a complete reply has arrived (and no text or audio stream is still pending) and nothing follows for 3 seconds. Every wait has a time limit.
+5. Close the session, also after a failure.
+
+The user transcript, the agent reply, the interaction ID, the event types and the latency are saved separately. API keys and organization, workspace and app IDs are not saved.
+
+### Audio
+
+Input must be a 16-bit mono PCM WAV file. Other formats are rejected. The SDK documents 48 kHz raw PCM for voice notes, so `datasets/synthetic_dictate_hi_en.wav` (22,050 Hz) is resampled to 48 kHz in memory. Both rates are recorded.
+
+### Scores
+
+The expected values of the test recording are `DATE:12-25` and `INR:1499`. The reply is scored with `backend/app/metrics/numeric.py`: precision, recall, F1, exact match, and the preserved, missing and unexpected values. The wording is not compared.
+
+Session success and preservation are separate results: a session can complete while the agent loses the amount. If the reply has an expected value that the user transcript lacks, the session is not scored, because the two texts may be mixed up.
+
+### Agent Setup
+
+In the Sarvam agents platform, the agent needs:
+
+- A committed version.
+- Hindi as an allowed language.
+- An instruction to repeat the delivery date and total amount that it hears. The recording states both but does not ask for a confirmation.
+
+Set these variables in the environment or in `backend/.env`:
+
+- `SARVAM_VOICE_AGENT_API_KEY` (create it under **Settings → API Key** in the Voice Agents dashboard)
+- `SARVAM_VOICE_AGENT_ORG_ID`
+- `SARVAM_VOICE_AGENT_WORKSPACE_ID`
+- `SARVAM_VOICE_AGENT_APP_ID`
+- `SARVAM_VOICE_AGENT_VERSION` (optional; the default is the latest committed version)
+- `SARVAM_VOICE_AGENT_INTERACTION_TYPE` (optional; `chat` or `call`, default `chat`. Apps configured for `call` only return HTTP 404 when requested as `chat`.)
+
+Voice Agents never uses `SARVAM_API_KEY`, and the other products never use the Voice Agents key. A value in the environment takes precedence over `backend/.env`.
+
+If authentication fails, the runner prints the HTTP status, Sarvam's error code if there is one, and the step that failed. It never prints keys, IDs or signed URLs.
+
+### Running the Smoke Test
+
+The default is a dry run: no API calls, no `.env` reads and no output files.
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase3_live.py --product voice_agents
+```
+
+This command holds one real conversation and may use credits:
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase3_live.py --product voice_agents --live
+```
+
+The result is saved to `outputs/phase3_integrations/live_smoke_voice_agents.json`, with the transcripts in the `evidence` folder next to it. Existing results are never overwritten. Sessions that Sarvam never answered are not saved.
+
+### Limitations
+
+- In chat interactions the SDK does not label who is speaking. Unless the server sends labelled transcripts, the first text after the recording is taken as the user transcript, which is the order that the SDK documents.
+- The SDK has no event for the end of a reply. A message that arrives after the 3-second pause is missed.
+- Amounts written as Hindi words are not recognized and count as missing. A repeated value lowers precision.
+- The agent's spoken audio is not evaluated, and named entities such as people or places are not scored.
+- The recording is one synthetic clip. It cannot show how an agent performs in real conversations.
+
 ## Integration Modes
 
 BhashaBench keeps three result sources separate:
@@ -758,6 +836,12 @@ The Streamlit dashboard provides a visual interface for exploring benchmark and 
 - Dictate transcription records.
 - WER, CER, and numeric-preservation metrics.
 - Raw transcript and finished-text comparison.
+
+**Phase 3 Integrations**
+
+- Separate LIVE and OFFLINE FIXTURE result views when corresponding records exist.
+- Voice Agents session counts, reply latency and numeric-preservation scores.
+- User and agent transcripts with expected, preserved and missing values.
 
 **Audio and Transcript Explorer**
 
@@ -978,6 +1062,7 @@ The multilingual pilot also uses a separate nine-language draft dataset. Those p
 - Uvicorn
 - Pydantic
 - Sarvam `sarvamai` SDK
+- Sarvam `sarvam-conv-ai-sdk` (Voice Agents)
 - HTTPX
 - Pandas
 - Pytest
@@ -1012,6 +1097,7 @@ Populate the required values locally:
 - `SARVAM_API_KEY`
 - `SARVAM_CHAT_MODEL` (optional, for chat adapter use)
 - `SARVAM_BETA_TTS_MODEL` (for the isolated latest-TTS adapter)
+- `SARVAM_VOICE_AGENT_*` (for Voice Agents; see Phase 3)
 
 Never commit `.env` files or expose credentials, private model identifiers, or private preview URLs in source code, logs, or public documentation.
 
@@ -1064,7 +1150,7 @@ From the repository root:
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-**1,053 offline tests reported passing** in the latest recorded full-suite verification.
+**1,159 offline tests reported passing** in the latest recorded full-suite verification.
 
 Coverage includes:
 
@@ -1081,6 +1167,7 @@ Coverage includes:
 - Phase 1 live smoke-test runner behavior.
 - Token Factory and Dictate adapters.
 - Phase 2 live smoke-test runner behavior.
+- Voice Agents adapter and Phase 3 live smoke-test runner behavior.
 - Dashboard sections and result-mode separation.
 - JSONL dataset structure.
 
@@ -1127,13 +1214,14 @@ The live smoke tests described above are separate from the offline pytest suite.
 - Shared evaluation record schema.
 - Phase 1 offline fixtures and gated live smoke-test runner.
 - Phase 2 gated live smoke-test runner.
+- Voice Agents adapter, gated live smoke-test runner and dashboard section (live verification pending).
 - Live smoke-test verification for Mayura, Document AI, and Prism.
 - Live smoke-test verification for Token Factory and Dictate.
 - Streamlit dashboard with separate LIVE and OFFLINE FIXTURE views.
 - Phase 1 and Phase 2 integration dashboards.
 - Audio and transcript exploration.
 - FastAPI health and evaluation endpoints.
-- 1,053 reported passing offline tests.
+- 1,159 reported passing offline tests.
 
 ### Next Steps
 
@@ -1144,7 +1232,8 @@ The live smoke tests described above are separate from the offline pytest suite.
 - Introduce subjective audio-quality assessment alongside automated metrics.
 - Expand Token Factory evaluation across more models, prompts, and repeated runs.
 - Evaluate Dictate using independently recorded human speech and longer audio samples.
-- Extend structured evaluation to conversational voice agents and dubbing workflows.
+- Run the Voice Agents live smoke test and extend it to more conversations.
+- Extend structured evaluation to dubbing workflows.
 - Calibrate Prism thresholds against labelled evaluation data.
 - Expand document evaluation to more complex layouts, tables, and real-world document variations.
 - Add persistent experiment history and reproducibility metadata.

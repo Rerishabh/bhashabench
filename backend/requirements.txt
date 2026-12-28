@@ -1,6 +1,7 @@
 fastapi
 uvicorn[standard]
 sarvamai==0.1.52
+sarvam-conv-ai-sdk==1.1.1
 python-dotenv
 pytest
 httpx

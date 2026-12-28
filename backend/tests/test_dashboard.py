@@ -327,3 +327,92 @@ def test_phase2_skips_malformed_files_only(project):
     app = run(project)
 
     assert ["Phase 2 file skipped: broken.json" in warning.value for warning in app.warning] == [True]
+
+
+def phase3_dir(project):
+    return project / "outputs" / "phase3_integrations"
+
+
+def voice_record(mode="live", status="completed", evidence_path=None, **metrics):
+    return phase1_record("voice_agents", metrics, mode, status=status, evidence_path=evidence_path)
+
+
+def test_phase3_without_records_only_shows_a_note(project):
+    app = run(project)
+
+    assert "Phase 3 Integrations" in [element.value for element in app.subheader]
+    assert ["No Phase 3" in caption.value for caption in app.caption].count(True) == 1
+    assert len(app.radio) == 1
+
+
+def test_phase3_separates_session_success_from_preservation(project):
+    (phase3_dir(project) / "evidence").mkdir(parents=True)
+    evidence = {"user_transcript": "heard", "agent_transcript": "said"}
+    (phase3_dir(project) / "evidence" / "1.json").write_text(json.dumps(evidence), encoding="utf-8")
+    expected = {"DATE:12-25": 1, "INR:1499": 1}
+    save_records(
+        phase3_dir(project) / "run.json",
+        [
+            voice_record(
+                evidence_path="evidence/1.json", interaction_id="i1", latency_ms=1000.0, numeric_precision=1.0,
+                numeric_recall=0.5, numeric_f1=0.6667, numeric_exact_match=False, expected_entities=expected,
+                preserved_entities={"INR:1499": 1}, missing_entities={"DATE:12-25": 1}, unexpected_entities={},
+            ),
+            voice_record(interaction_id="i2", latency_ms=2000.0, expected_entities=expected, not_scored="mixed up"),
+            voice_record(status="failed", latency_ms=None, expected_entities=expected, error_kind="timeout"),
+        ],
+    )
+
+    app = run(project)
+
+    assert not app.warning
+    values = metrics(app)
+    assert [values[name] for name in ("Voice Sessions", "Completed Sessions", "Failed Sessions")] == ["3", "2", "1"]
+    assert values["Mean Reply Latency"] == "1500 ms"
+    assert [values[f"Voice Numeric {name}"] for name in ("Precision", "Recall", "F1")] == ["1.0000", "0.5000", "0.6667"]
+    assert values["Voice Exact-Match Rate"] == "0.0%"
+    table = next(table.value for table in app.dataframe if "agent_transcript" in table.value).reset_index(drop=True)
+    assert (table["user_transcript"][0], table["agent_transcript"][0]) == ("heard", "said")
+    assert (table["preserved_entities"][0], table["missing_entities"][0]) == ("INR:1499", "DATE:12-25")
+    assert set(table["expected_entities"]) == {"DATE:12-25, INR:1499"}
+    assert list(table["status"]) == ["completed", "completed", "failed"]
+    assert table["error_kind"][2] == "timeout"
+
+
+def test_phase3_never_combines_modes_and_ignores_the_filters(project):
+    scores = {"live": 1.0, "offline_fixture": 0.0}
+    save_records(
+        phase3_dir(project) / "run.json",
+        [voice_record(mode, numeric_f1=score, numeric_exact_match=score == 1.0) for mode, score in scores.items()],
+    )
+    save_records(phase2_dir(project) / "run.json", [token_factory_record("a", latency_ms=1.0, numeric_f1=1.0)])
+    app = run(project)
+    app.sidebar.multiselect[1].set_value(["te-IN"]).run()
+
+    assert app.radio[2].options == ["LIVE", "OFFLINE FIXTURE"]
+    for mode, score in scores.items():
+        app.radio[2].set_value(mode).run()
+        assert not app.exception
+        assert (metrics(app)["Voice Sessions"], metrics(app)["Voice Numeric F1"]) == ("1", f"{score:.4f}")
+        assert metrics(app)["Voice Exact-Match Rate"] == f"{score:.1%}"
+        assert [radio.value for radio in app.radio[:2]] == ["imported", "live"]
+        assert metrics(app)["Completions"] == "1"
+
+
+@pytest.mark.parametrize(
+    "unusable", [{}, {"latency_ms": "slow", "expected_entities": [1]}, {"preserved_entities": {"a": "b"}}]
+)
+def test_phase3_unexpected_metrics_do_not_break_the_dashboard(project, unusable):
+    save_records(phase3_dir(project) / "run.json", [voice_record(**unusable)])
+    run(project)
+
+
+@pytest.mark.parametrize("content", ["[{}]", "{broken", ""])
+def test_phase3_skips_malformed_files_only(project, content):
+    save_records(phase3_dir(project) / "run.json", [voice_record(numeric_f1=1.0)])
+    (phase3_dir(project) / "broken.json").write_text(content, encoding="utf-8")
+
+    app = run(project)
+
+    assert ["Phase 3 file skipped: broken.json" in warning.value for warning in app.warning] == [True]
+    assert metrics(app)["Voice Sessions"] == "1"

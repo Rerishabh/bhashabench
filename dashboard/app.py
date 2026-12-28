@@ -18,6 +18,7 @@ NUMERIC_COLUMNS = [
 
 PHASE1_DIR = ROOT / "outputs" / "phase1_integrations"
 PHASE2_DIR = ROOT / "outputs" / "phase2_integrations"
+PHASE3_DIR = ROOT / "outputs" / "phase3_integrations"
 SCHEMA_FILE = ROOT / "backend" / "app" / "metrics" / "schema.py"
 MODE_LABELS = {"live": "LIVE", "offline_fixture": "OFFLINE FIXTURE", "imported": "IMPORTED"}
 
@@ -312,6 +313,45 @@ def show_dictate(records: pd.DataFrame) -> None:
     )
 
 
+def show_voice_agents(records: pd.DataFrame) -> None:
+    st.markdown("#### Voice Agents")
+    scores = ["numeric_precision", "numeric_recall", "numeric_f1"]
+    runs = metric_columns(text_columns(records, "interaction_id", "error_kind", "not_scored"), "latency_ms", *scores)
+    done = runs[runs["status"] == "completed"]
+    exact = pd.Series([metrics.get("numeric_exact_match") for metrics in done["metrics"]], dtype=object).dropna()
+    columns = st.columns(4)
+    columns[0].metric("Voice Sessions", len(runs))
+    columns[1].metric("Completed Sessions", len(done))
+    columns[2].metric("Failed Sessions", len(runs) - len(done))
+    latency = done["latency_ms"].mean()
+    columns[3].metric("Mean Reply Latency", "n/a" if pd.isna(latency) else f"{latency:.0f} ms")
+    columns = st.columns(4)
+    show_mean(columns[0], "Voice Numeric Precision", done["numeric_precision"])
+    show_mean(columns[1], "Voice Numeric Recall", done["numeric_recall"])
+    show_mean(columns[2], "Voice Numeric F1", done["numeric_f1"])
+    columns[3].metric("Voice Exact-Match Rate", "n/a" if exact.empty else f"{exact.astype(bool).mean():.1%}")
+    st.caption(
+        "A completed session only means that the agent replied. The numeric scores show separately whether the reply "
+        "kept the dates, amounts and numbers of the recording. Failed and unscored sessions are not in the scores. "
+        "A few synthetic recordings cannot show how good an agent is in real conversations."
+    )
+    evidence = [read_evidence(path, PHASE3_DIR) for path in runs["evidence_path"]]
+    entities = {
+        name: [None if metrics.get(name) is None else format_entities(metrics[name]) for metrics in runs["metrics"]]
+        for name in ("expected_entities", "preserved_entities", "missing_entities", "unexpected_entities")
+    }
+    shown = runs[["interaction_id", "language", "status", "latency_ms", *scores, "not_scored", "error_kind"]]
+    st.dataframe(
+        shown.assign(
+            user_transcript=[item.get("user_transcript") for item in evidence],
+            agent_transcript=[item.get("agent_transcript") for item in evidence],
+            **entities,
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+
+
 def show_other_products(records: pd.DataFrame) -> None:
     st.markdown("#### Other products")
     st.dataframe(
@@ -343,6 +383,18 @@ def show_phase2() -> None:
         )
         return
     show_one_mode(records, {"token_factory": show_token_factory, "dictate": show_dictate}, "phase2_mode")
+
+
+def show_phase3() -> None:
+    st.subheader("Phase 3 Integrations")
+    records = load_integrations(PHASE3_DIR, "Phase 3")
+    if records.empty:
+        st.caption(
+            "No Phase 3 evaluation records yet. A live run of backend/scripts/smoke_phase3_live.py saves them to "
+            "outputs/phase3_integrations/."
+        )
+        return
+    show_one_mode(records, {"voice_agents": show_voice_agents}, "phase3_mode")
 
 
 def show_one_mode(records: pd.DataFrame, sections: dict, key: str) -> None:
@@ -469,7 +521,10 @@ show_phase1()
 # 6. Phase 2 Integrations
 show_phase2()
 
-# 7. Audio & Transcript Explorer
+# 7. Phase 3 Integrations
+show_phase3()
+
+# 8. Audio & Transcript Explorer
 st.subheader("Audio & Transcript Explorer")
 for _, r in exec_df.iterrows():
     with st.expander(
@@ -492,6 +547,6 @@ for _, r in exec_df.iterrows():
                 else:
                     st.warning(f"WAV file missing: {wav_path}")
 
-# 8. Raw Run Details Table
+# 9. Raw Run Details Table
 st.subheader("Run Details")
 st.dataframe(filtered, width="stretch")
