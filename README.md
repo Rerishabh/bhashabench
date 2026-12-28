@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Multilingual_Integrations-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-1159_passed-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-1219_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
 ![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
 ![Evaluations](https://img.shields.io/badge/Evaluations-180_Successful-8957E5)
@@ -48,7 +48,7 @@ BhashaBench evaluates these dimensions independently so developers can identify 
 - Sarvam Prism integration for structured evaluation decisions.
 - Token Factory integration for runtime model discovery and cross-model evaluation.
 - Dictate integration for long-form speech transcription evaluation.
-- Voice Agents (Samvaad) integration for conversational numeric-preservation evaluation (offline-tested; live verification pending).
+- Voice Agents (Samvaad) integration for conversational numeric-preservation evaluation (offline-tested; one synthetic live `call`-mode smoke session completed).
 - Shared evaluation records with explicit `live`, `offline_fixture`, and `imported` modes.
 - Streamlit dashboard for benchmark exploration, comparisons, audio playback, transcripts, and integration evidence.
 - FastAPI health and evaluation endpoints.
@@ -709,7 +709,7 @@ Generated live evidence files are gitignored and remain local artifacts.
 
 ## Phase 3: Voice Agents
 
-**Status: implemented and tested offline. Live verification is pending: the first live attempt was rejected during authentication (HTTP 401), and no live session has completed yet.**
+**Status: implemented and tested offline; one synthetic live `call`-mode smoke session completed (`error: None`, `close_code: 1000`, `completion: server_disconnected`) and captured the full utterance (`DATE:12-25` and `INR:1499`). The `1.0` precision/recall/F1 (`exact_match=True`) score was obtained by locally re-scoring the saved transcript pair after adding Hindi number-word normalization—not from a second live API call.**
 
 `backend/app/adapters/voice_agents_adapter.py`
 
@@ -717,19 +717,20 @@ The adapter plays a recording to a Sarvam Voice Agent (Samvaad) and checks wheth
 
 ### Workflow
 
-1. Open a `chat` or `call` interaction (`SARVAM_VOICE_AGENT_INTERACTION_TYPE`, default `chat`) and wait until Sarvam confirms it.
-2. Wait briefly for a greeting, so that it is not taken for the user's words.
-3. Send the recording:
+1. Open a `chat` or `call` interaction (`SARVAM_VOICE_AGENT_INTERACTION_TYPE`, default `chat`):
+   - In `chat` mode, wait for `server.action.interaction_connected`, then wait briefly for a greeting so that it is not taken for the user's words.
+   - In `call` mode, wait for WebSocket connection (`wait_for_connect()`) and begin streaming immediately.
+2. Send the recording:
    - In `chat` mode, `send_voice_note` sends the recording as a single voice note (`client.media.audio`). Sarvam transcribes it and the agent replies.
-   - In `call` mode, `send_audio` streams 16-bit mono PCM chunks (`client.media.audio_chunk`, 20 ms per chunk) followed by short trailing silence (0.5 s) so server VAD detects end-of-speech. Sarvam's audio arrives on `audio_callback` and transcripts/text arrive on `transcript_callback` / `text_callback` — still headlessly without PyAudio.
-4. Finish when a complete reply has arrived (and no text or audio stream is still pending) and nothing follows for 3 seconds. Every wait has a time limit.
-5. Close the session, also after a failure.
+   - In `call` mode, `send_audio` streams 16 kHz mono 16-bit PCM in 20 ms chunks (`client.media.audio_chunk`) with `4.5 s` of leading silence (`225` chunks) before speech and `0.5 s` of trailing silence (`25` chunks), emitting `call_audio.started`, `call_audio.speech_started`, and `call_audio.completed`. Sarvam's audio arrives on `audio_callback` and transcripts/text arrive on `transcript_callback` / `text_callback` — still headlessly without PyAudio.
+3. Finish when a complete reply has arrived (and no text or audio stream is still pending) and nothing follows for 3 seconds, or in `call` mode when the server closes normally (`close_code: 1000`) with both user and agent transcripts present. Every wait has a time limit.
+4. Close the session, also after a failure.
 
 The user transcript, the agent reply, the interaction ID, the event types and the latency are saved separately. API keys and organization, workspace and app IDs are not saved.
 
 ### Audio
 
-Input must be a 16-bit mono PCM WAV file. Other formats are rejected. The SDK documents 48 kHz raw PCM for voice notes, so `datasets/synthetic_dictate_hi_en.wav` (22,050 Hz) is resampled to 48 kHz in memory. Both rates are recorded.
+Input must be a 16-bit mono PCM WAV file. Other formats are rejected. In `chat` mode, the SDK documents 48 kHz raw PCM for voice notes, so `datasets/synthetic_dictate_hi_en.wav` (22,050 Hz) is resampled to 48 kHz in memory. In `call` mode, the input is resampled to 16 kHz mono 16-bit PCM in memory. Both rates are recorded.
 
 ### Scores
 
@@ -778,7 +779,7 @@ The result is saved to `outputs/phase3_integrations/live_smoke_voice_agents.json
 
 - In chat interactions the SDK does not label who is speaking. Unless the server sends labelled transcripts, the first text after the recording is taken as the user transcript, which is the order that the SDK documents.
 - The SDK has no event for the end of a reply. A message that arrives after the 3-second pause is missed.
-- Amounts written as Hindi words are not recognized and count as missing. A repeated value lowers precision.
+- Common Hindi cardinals (`0–99`), `सौ`/`हज़ार`/`लाख`/`करोड़` scales, Hindi word dates, and INR amounts are normalized in `backend/app/metrics/numeric.py` (with repeated values handled via multiset matching, so a repeated value still lowers precision). Unsupported Hindi constructions remain unparsed: teens-hundred forms above 9 (`पंद्रह सौ`), fractions (`डेढ़`, `ढाई`, `सवा`, `साढ़े`, `पौने`), ordinals (`पहला`, `तीसरा`), indefinite plurals (`हजारों`, `लाखों`), and spoken decimals/negatives (`दशमलव`, `माइनस`).
 - The agent's spoken audio is not evaluated, and named entities such as people or places are not scored.
 - The recording is one synthetic clip. It cannot show how an agent performs in real conversations.
 
@@ -1150,7 +1151,7 @@ From the repository root:
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-**1,159 offline tests reported passing** in the latest recorded full-suite verification.
+**1,219 offline tests reported passing** in the latest recorded full-suite verification.
 
 Coverage includes:
 
@@ -1214,14 +1215,14 @@ The live smoke tests described above are separate from the offline pytest suite.
 - Shared evaluation record schema.
 - Phase 1 offline fixtures and gated live smoke-test runner.
 - Phase 2 gated live smoke-test runner.
-- Voice Agents adapter, gated live smoke-test runner and dashboard section (live verification pending).
+- Voice Agents adapter, gated live smoke-test runner and dashboard section (one synthetic live `call`-mode smoke session completed).
 - Live smoke-test verification for Mayura, Document AI, and Prism.
 - Live smoke-test verification for Token Factory and Dictate.
 - Streamlit dashboard with separate LIVE and OFFLINE FIXTURE views.
 - Phase 1 and Phase 2 integration dashboards.
 - Audio and transcript exploration.
 - FastAPI health and evaluation endpoints.
-- 1,159 reported passing offline tests.
+- 1,219 reported passing offline tests.
 
 ### Next Steps
 
@@ -1232,7 +1233,7 @@ The live smoke tests described above are separate from the offline pytest suite.
 - Introduce subjective audio-quality assessment alongside automated metrics.
 - Expand Token Factory evaluation across more models, prompts, and repeated runs.
 - Evaluate Dictate using independently recorded human speech and longer audio samples.
-- Run the Voice Agents live smoke test and extend it to more conversations.
+- Extend Voice Agents evaluation beyond the verified synthetic `call`-mode smoke session to more conversations, and move on to the next Phase 3 integration.
 - Extend structured evaluation to dubbing workflows.
 - Calibrate Prism thresholds against labelled evaluation data.
 - Expand document evaluation to more complex layouts, tables, and real-world document variations.
