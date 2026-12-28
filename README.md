@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Multilingual_Integrations-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-963_passed-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-1053_passed-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/Sarvam_Hackathon-Beta_Testers-1F6FEB)
 ![Benchmark](https://img.shields.io/badge/Benchmark-3_TTS_Models-2EA043)
 ![Evaluations](https://img.shields.io/badge/Evaluations-180_Successful-8957E5)
@@ -46,6 +46,8 @@ BhashaBench evaluates these dimensions independently so developers can identify 
 - Mayura translation integration with numeric and entity preservation evaluation.
 - Document AI Parse and Extract integration with field-level evaluation.
 - Sarvam Prism integration for structured evaluation decisions.
+- Token Factory integration for runtime model discovery and cross-model evaluation.
+- Dictate integration for long-form speech transcription evaluation.
 - Shared evaluation records with explicit `live`, `offline_fixture`, and `imported` modes.
 - Streamlit dashboard for benchmark exploration, comparisons, audio playback, transcripts, and integration evidence.
 - FastAPI health and evaluation endpoints.
@@ -85,6 +87,8 @@ Contains isolated integrations:
 - `mayura_adapter.py` — Mayura translation integration.
 - `document_ai_adapter.py` — Document AI Parse and Extract integration.
 - `prism_adapter.py` — structured evaluation decisions using Sarvam Prism.
+- `token_factory_adapter.py` — runtime model discovery and cross-model text evaluation.
+- `dictate_adapter.py` — Dictate transcription and text-quality evaluation.
 
 These adapters remain separate from the deterministic evaluation engine.
 
@@ -95,6 +99,7 @@ These adapters remain separate from the deterministic evaluation engine.
 - `backend/scripts/audit_multilingual_compat.py` — language and speaker compatibility checks.
 - `backend/scripts/evaluate_numeric_day5.py` — numeric-preservation evaluation.
 - `backend/scripts/smoke_phase1_live.py` — gated live smoke testing for Phase 1 integrations.
+- `backend/scripts/smoke_phase2_live.py` — gated live smoke testing for Token Factory and Dictate.
 - `backend/app/phase1_workflow.py` — shared Phase 1 evaluation workflow.
 
 ### 4. API and Dashboard
@@ -548,7 +553,158 @@ outputs/
 
 Generated live records and supporting evidence are excluded from Git.
 
-### Integration Modes
+## Phase 2: Live Sarvam Integrations
+
+**Phase 2 integrations successfully smoke-tested against live Sarvam APIs.**
+
+Token Factory and Dictate have completed live API smoke tests using the verified `sarvamai==0.1.52` SDK contracts.
+
+Both integrations feed the shared evaluation record structure. Live evidence is saved separately from offline fixtures and imported records.
+
+### Live Integration Results
+
+| Product | Live operations | Result | Verified metrics |
+| --- | ---: | --- | --- |
+| Token Factory | Model discovery + 2 completions | 3/3 completed | Numeric F1: 1.0000 for both `sarvam-105b` and `gemma4` |
+| Dictate | 1 transcription | 1/1 completed | WER: 0.1538; CER: 0.1071; Numeric F1: 1.0000 |
+
+### 1. Token Factory: Cross-Model Evaluation
+
+`backend/app/adapters/token_factory_adapter.py`
+
+Token Factory enables evaluation across multiple discovered models using a shared prompt and deterministic evaluation metrics.
+
+The adapter records:
+
+- Runtime model discovery.
+- Model-specific response text.
+- Full-response latency.
+- Token usage.
+- Request metadata.
+- Completion status.
+- Numeric preservation metrics.
+
+**Runtime model discovery**
+
+The live `list_models_v2` request returned 14 models:
+
+1. `glm5.3-flash`
+2. `glm5.3`
+3. `gemma4`
+4. `sarvam-105b`
+5. `sarvam-105b-conversations`
+6. `deepseekv4.1-flash-1017`
+7. `deepseekv4.1-flash-1017-interactive`
+8. `deepseekv4.1-flash-1214`
+9. `clef`
+10. `sarvam-prism`
+11. `embeddinggemma-2`
+12. `qwen38-27b`
+13. `deepseekv4-pro`
+14. `kimi-k3.1-pro`
+
+**Two-model, single-prompt comparison**
+
+| Model | Latency | Completion tokens | Reasoning tokens | Total tokens | Numeric F1 | Exact numeric match |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `sarvam-105b` | 3,905 ms | 1,029 | 1,005 | 1,082 | 1.0000 | Yes |
+| `gemma4` | 795 ms | 22 | 0 | 78 | 1.0000 | Yes |
+
+Both models preserved the expected entities:
+
+- `DATE:12-28`
+- `INR:1499`
+
+Both completions returned successfully with `finish_reason=stop`.
+
+The single-prompt experiment verifies runtime discovery, multi-model execution, response capture, and deterministic numeric evaluation.
+
+It is not a statistically robust comparison of general model quality. The observed latency difference should not be attributed solely to reasoning tokens.
+
+### 2. Dictate: Speech Transcription Evaluation
+
+`backend/app/adapters/dictate_adapter.py`
+
+Dictate is integrated to evaluate long-form speech transcription and compare the raw transcript with the returned finished text.
+
+The evaluation records:
+
+- Transcription status.
+- Model identifier.
+- Full-response latency.
+- Audio duration and word count.
+- Raw transcript.
+- Finished text.
+- WER and CER.
+- Numeric precision, recall, and F1.
+- Numeric exact-match status.
+- Extracted date and currency entities.
+
+**Live verification**
+
+| Metric | Result |
+| --- | ---: |
+| Model | `dictate-v1-2026-11-11` |
+| Status | Completed |
+| Audio duration | 4.693 seconds |
+| Audio words | 12 |
+| Latency | 1,360 ms |
+| WER | 0.1538 |
+| CER | 0.1071 |
+| Numeric precision | 1.0000 |
+| Numeric recall | 1.0000 |
+| Numeric F1 | 1.0000 |
+| Exact numeric match | Yes |
+
+**Input audio**
+
+`datasets/synthetic_dictate_hi_en.wav`
+
+The sample is a Bulbul v3-generated Hindi-English audio clip.
+
+**Raw transcript and finished text**
+
+Both returned:
+
+`आपका order 25 December को deliver होगा और total amount ₹1499 है।`
+
+The reference text was:
+
+`आपका order 25 December को deliver होगा और total amount 1499 रुपये है।`
+
+The WER and CER reflect the surface-form difference between `₹1499` and `1499 रुपये`.
+
+The numeric evaluator independently normalized both representations and preserved:
+
+- `DATE:12-25`
+- `INR:1499`
+
+The raw transcript and finished text were identical in this smoke test. Therefore, the result verifies the transcription integration and evaluation workflow, not measurable text-cleanup improvement.
+
+**Scope limitation:** The input is synthetic, model-generated audio rather than an independently recorded human voice. This test does not establish real-world speech recognition accuracy.
+
+### Phase 2 Summary
+
+| Product | Live operations | Successful | Failed |
+| --- | ---: | ---: | ---: |
+| Token Factory | 3 | 3 | 0 |
+| Dictate | 1 | 1 | 0 |
+| **Total** | **4** | **4** | **0** |
+
+These are functional smoke tests, not statistically robust benchmarks or evidence of production readiness.
+
+### Reproducible Live Evidence
+
+```text
+outputs/
+└── phase2_integrations/
+    ├── live_smoke_token_factory.json
+    └── live_smoke_dictate.json
+```
+
+Generated live evidence files are gitignored and remain local artifacts.
+
+## Integration Modes
 
 BhashaBench keeps three result sources separate:
 
@@ -559,6 +715,8 @@ BhashaBench keeps three result sources separate:
 | `imported` | Results produced outside BhashaBench |
 
 The dashboard allows these modes to be inspected independently. Sources are never combined into one result set.
+
+Phase 1 and Phase 2 integration views have independent source selection. Phase 2 sidebar filters do not apply to that section.
 
 ## Interactive Dashboard
 
@@ -591,6 +749,15 @@ The Streamlit dashboard provides a visual interface for exploring benchmark and 
 - Document AI Parse and Extract results.
 - Prism structured decisions and probability distributions.
 - Integration-level status and metric summaries.
+
+**Phase 2 Integrations**
+
+- Separate LIVE and OFFLINE FIXTURE result views when corresponding records exist.
+- Token Factory model discovery and completion records.
+- Model comparison and token-usage information.
+- Dictate transcription records.
+- WER, CER, and numeric-preservation metrics.
+- Raw transcript and finished-text comparison.
 
 **Audio and Transcript Explorer**
 
@@ -668,7 +835,9 @@ Run from the repository root.
 
 ```powershell
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product mayura --dry-run
+
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product document_ai --dry-run
+
 .\.venv\Scripts\python.exe backend\scripts\smoke_phase1_live.py --product prism --dry-run
 ```
 
@@ -699,6 +868,54 @@ Run Mayura or Document AI before Prism because Prism evaluates saved live eviden
 - The runner returns a nonzero exit code when an operation fails.
 
 The Prism routing thresholds are uncalibrated placeholders and must not be interpreted as production decision thresholds.
+
+## Running Phase 2 Live Smoke Tests
+
+`backend/scripts/smoke_phase2_live.py`
+
+The Phase 2 runner supports Token Factory and Dictate.
+
+Without `--live`, the runner defaults to dry-run behavior.
+
+### Dry Run
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase2_live.py --product token_factory --dry-run
+
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase2_live.py --product dictate --dry-run
+```
+
+### Live Execution
+
+The following commands make actual API requests and may consume API credits.
+
+```powershell
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase2_live.py --product token_factory --live
+
+.\.venv\Scripts\python.exe backend\scripts\smoke_phase2_live.py --product dictate --live
+```
+
+### Smoke-Test Behavior
+
+- Token Factory discovers available models using the runtime model-listing API.
+- The configured model list is used for completion requests.
+- Each successful completion produces an evaluation record.
+- Dictate transcribes the configured synthetic audio sample.
+- Transcription output is evaluated using WER, CER, and numeric-preservation metrics.
+- Existing result files are never overwritten.
+- API responses containing errors are recorded as failed results.
+- Requests that receive no response are reported but are not falsely recorded as completed live operations.
+
+Live result files are saved under:
+
+```text
+outputs/
+└── phase2_integrations/
+    ├── live_smoke_token_factory.json
+    └── live_smoke_dictate.json
+```
+
+These files are local artifacts and are excluded from Git.
 
 ## Month Names and Numeric Normalization
 
@@ -847,7 +1064,7 @@ From the repository root:
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-**963 offline tests reported passing** in the latest recorded full-suite verification.
+**1,053 offline tests reported passing** in the latest recorded full-suite verification.
 
 Coverage includes:
 
@@ -861,11 +1078,15 @@ Coverage includes:
 - Repeated benchmark execution and aggregation.
 - Multilingual compatibility checks.
 - Phase 1 adapters and shared workflow.
-- Live smoke-test runner behavior.
+- Phase 1 live smoke-test runner behavior.
+- Token Factory and Dictate adapters.
+- Phase 2 live smoke-test runner behavior.
 - Dashboard sections and result-mode separation.
 - JSONL dataset structure.
 
 The offline tests use mocked adapters and do not make live model calls or consume model credits.
+
+The live smoke tests described above are separate from the offline pytest suite.
 
 ## Security Notes
 
@@ -901,13 +1122,18 @@ The offline tests use mocked adapters and do not make live model calls or consum
 - Mayura translation adapter.
 - Document AI Parse and Extract adapter.
 - Sarvam Prism structured-decision adapter.
+- Token Factory runtime model discovery and completion adapter.
+- Dictate transcription adapter.
 - Shared evaluation record schema.
 - Phase 1 offline fixtures and gated live smoke-test runner.
+- Phase 2 gated live smoke-test runner.
 - Live smoke-test verification for Mayura, Document AI, and Prism.
+- Live smoke-test verification for Token Factory and Dictate.
 - Streamlit dashboard with separate LIVE and OFFLINE FIXTURE views.
+- Phase 1 and Phase 2 integration dashboards.
 - Audio and transcript exploration.
 - FastAPI health and evaluation endpoints.
-- 963 reported passing offline tests.
+- 1,053 reported passing offline tests.
 
 ### Next Steps
 
@@ -916,8 +1142,8 @@ The offline tests use mocked adapters and do not make live model calls or consum
 - Inspect audio for detected TTS-to-STT round-trip substitutions.
 - Add duration-aware speech evaluation.
 - Introduce subjective audio-quality assessment alongside automated metrics.
-- Expand cross-model evaluation through Token Factory.
-- Evaluate long-form transcription through Dictate.
+- Expand Token Factory evaluation across more models, prompts, and repeated runs.
+- Evaluate Dictate using independently recorded human speech and longer audio samples.
 - Extend structured evaluation to conversational voice agents and dubbing workflows.
 - Calibrate Prism thresholds against labelled evaluation data.
 - Expand document evaluation to more complex layouts, tables, and real-world document variations.
