@@ -3,6 +3,7 @@ import React from "react";
 const EXPLORE_LINKS = [
   { id: "playground", label: "Playground" },
   { id: "voice_lab", label: "Voice Lab" },
+  { id: "content_studio", label: "Content Studio" },
   { id: "beta_findings", label: "Beta Findings" },
 ];
 
