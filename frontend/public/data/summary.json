@@ -1,0 +1,24 @@
+{
+  "supported_languages_count": 10,
+  "reported_offline_tests": 1219,
+  "products_with_evidence": [
+    "bulbul:v3",
+    "bulbul:v4-flash",
+    "dictate",
+    "document_ai",
+    "mayura",
+    "prism",
+    "saaras",
+    "sarvam-latest-tts",
+    "token_factory",
+    "voice_agents"
+  ],
+  "products_with_evidence_count": 10,
+  "live_record_count": 10,
+  "offline_fixture_count": 26,
+  "imported_count": 0,
+  "tts_shootout_runs": 90,
+  "multilingual_pilot_records": 18,
+  "exported_wav_count": 37,
+  "exported_audio_bytes": 8556470
+}

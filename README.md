@@ -1143,6 +1143,52 @@ Invalid request shapes, unknown fields, and `reference` or `hypothesis` values l
 
 The evaluation endpoint does not initialize model adapters or require API credentials.
 
+## Frontend Evaluation Console (`frontend/`)
+
+A standalone React + Vite + Tailwind CSS v3.4 web console that loads sanitized static evidence without requiring a running Python backend.
+
+### Architecture & Static Evidence
+
+- **Framework**: React 18, Vite 5, Tailwind CSS `^3.4`, PostCSS, Autoprefixer, and Lucide React icons.
+- **Navigation**: React state-based top-level tabs (`Playground`, `Voice Lab`, `Beta Findings`) with no URL-path router, preventing SPA refresh 404s on static hosts.
+- **Static evidence export**: `frontend/scripts/export_evidence.py` exports sanitized JSON records into `frontend/public/data/` (`summary.json`, `tts_shootout.json`, `multilingual_pilot.json`, `voice_agents_call.json`, `integrations.json`) and 37 curated WAV files (`8.16 MB` total, under the 20 MB budget) into `frontend/public/audio/`, stripping keys, tokens, signed URLs, and local filesystem paths, and labelling the early-access TTS model strictly as `sarvam-latest-tts` (**Sarvam's latest early-access TTS model**).
+- **Evidence mode labels**: `LIVE`, `OFFLINE FIXTURE`, and `IMPORTED` are badged per record and in the top bar; `Voice Lab` shows `LIVE EVIDENCE`, while `Playground` and `Beta Findings` show `LIVE + OFFLINE FIXTURE`.
+
+### UI Features
+
+- **Playground & Integration Explorer**: Hero summary metrics (`10` languages, `1,219` reported offline tests, live/offline record counts), three featured scenario cards, and filterable cards for Mayura, Document AI (including extracted layout blocks), Prism, Token Factory (`sarvam-105b`), Dictate, Saaras, and Voice Agents.
+- **Voice Lab**:
+  - **Three-Way TTS Shootout**: Side-by-side audio studio cards for `bulbul:v3`, `bulbul:v4-flash`, and `sarvam-latest-tts` with prompt selector, playable WAVs, mean/median/p95 latency, CER, and WER.
+  - **Multilingual Audio Explorer**: Filterable 9-language TTS pilot clips with audio playback, STT transcripts, and numeric F1.
+  - **Voice Agents CALL Trace**: Saved synthetic `CALL`-mode session (`close_code: 1000`, `completion: server_disconnected`), horizontal 4.5 s leading-silence / speech / 0.5 s trailing-silence timeline, and `call_audio.*` event timestamps.
+  - **Interactive Hindi Numeric Normalization**: Clickable `Raw Match (Before)` (`0.0`) vs `Normalized Match (After)` (`1.0`, `exact_match: True`) toggle highlighting `25 दिसंबर` ↔ `पच्चीस दिसंबर` and `1499 रुपये` ↔ `एक हज़ार चार सौ निन्यानवे रुपये`.
+- **Beta Findings**: Evidence-backed summary of what worked, 6 engineering discoveries, 9 explicit limitations, and `LIVE`/`OFFLINE FIXTURE`/`IMPORTED` definitions.
+- **Optional Add Sarvam Key**: In-memory-only modal (never persisted to `localStorage`, never logged, never transmitted).
+
+### Local Setup
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Production build:
+
+```powershell
+cd frontend
+npm run build
+```
+
+### Vercel Deployment (GitHub-Connected)
+
+Because the repository root is Python and the frontend lives in `frontend/`, configure Vercel with:
+
+- **Root Directory**: `frontend`
+- **Install Command**: `npm install`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+
 ## Testing
 
 From the repository root:
@@ -1219,6 +1265,7 @@ The live smoke tests described above are separate from the offline pytest suite.
 - Live smoke-test verification for Mayura, Document AI, and Prism.
 - Live smoke-test verification for Token Factory and Dictate.
 - Streamlit dashboard with separate LIVE and OFFLINE FIXTURE views.
+- Standalone React + Vite + Tailwind CSS v3.4 evaluation console (`frontend/`) with sanitized static evidence and curated WAV playback.
 - Phase 1 and Phase 2 integration dashboards.
 - Audio and transcript exploration.
 - FastAPI health and evaluation endpoints.

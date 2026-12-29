@@ -1,0 +1,668 @@
+[
+  {
+    "id": "bn_pilot",
+    "language": "bn-IN",
+    "stt_rest_code": "bn-IN",
+    "model": "bulbul:v3",
+    "speaker": "rehan",
+    "speaker_verified": true,
+    "prompt_chars": 68,
+    "prompt": "আপনার order 28 December তারিখে deliver হবে এবং total bill 1499 টাকা।",
+    "tts_ok": true,
+    "tts_latency_ms": 2425.01,
+    "tts_request_id": "20261228_6f0d7c9a-6f5f-4408-ba47-6ea12e7c351b",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 1185.66,
+    "stt_request_id": "20261228_daf8c3fb-24d5-4959-8d56-0cf924b17f48",
+    "transcript": "আপনার অর্ডার 28 ডিসেম্বর তারিখে ডেলিভার হবে এবং টোটাল বিল ₹1499।",
+    "detected_language": "bn-IN",
+    "cer": 0.6071428571428571,
+    "wer": 0.5833333333333334,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_bn_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "ta_pilot",
+    "language": "ta-IN",
+    "stt_rest_code": "ta-IN",
+    "model": "bulbul:v3",
+    "speaker": "ratan",
+    "speaker_verified": true,
+    "prompt_chars": 71,
+    "prompt": "உங்கள் order 28 December அன்று deliver ஆகும், மொத்தத் தொகை 1499 ரூபாய்.",
+    "tts_ok": true,
+    "tts_latency_ms": 1780.22,
+    "tts_request_id": "20261228_3d35ceef-b53b-4cde-aba5-ae25cc75b7f5",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 535.13,
+    "stt_request_id": "20261228_e7e9de16-b941-460b-8846-42fd8701f25a",
+    "transcript": "உங்கள் ஆர்டர் டிசம்பர் 28 அன்று டெலிவர் ஆகும். மொத்தத் தொகை ₹1499.",
+    "detected_language": "ta-IN",
+    "cer": 0.5084745762711864,
+    "wer": 0.5454545454545454,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_ta_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "te_pilot",
+    "language": "te-IN",
+    "stt_rest_code": "te-IN",
+    "model": "bulbul:v3",
+    "speaker": "shubh",
+    "speaker_verified": true,
+    "prompt_chars": 61,
+    "prompt": "మీ order 28 December న deliver అవుతుంది, మొత్తం 1499 రూపాయలు.",
+    "tts_ok": true,
+    "tts_latency_ms": 1209.25,
+    "tts_request_id": "20261228_21e574a0-9f0a-4f7a-93a3-d4952bd69b3a",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 541.18,
+    "stt_request_id": "20261228_81e31bc1-0284-4623-a21b-28fd8d8f6db0",
+    "transcript": "మీ ఆర్డర్ డిసెంబర్ 28న డెలివర్ అవుతుంది. మొత్తం ఒక 1,499 రూపాయలు.",
+    "detected_language": "te-IN",
+    "cer": 0.5,
+    "wer": 0.8,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_te_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "mr_pilot",
+    "language": "mr-IN",
+    "stt_rest_code": "mr-IN",
+    "model": "bulbul:v3",
+    "speaker": "ratan",
+    "speaker_verified": true,
+    "prompt_chars": 72,
+    "prompt": "तुमची order 28 December रोजी deliver होईल आणि एकूण रक्कम 1499 रुपये आहे.",
+    "tts_ok": true,
+    "tts_latency_ms": 1561.1,
+    "tts_request_id": "20261228_0fdbcd44-4af6-4a6c-a90f-a4b7f68d6a6c",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 568.19,
+    "stt_request_id": "20261228_ece88705-a525-4057-a741-253d630a0dd8",
+    "transcript": "तुमची ऑर्डर 28 डिसेंबर रोजी डिलिव्हर होईल आणि एकूण रक्कम ₹1499 आहे.",
+    "detected_language": "mr-IN",
+    "cer": 0.4576271186440678,
+    "wer": 0.38461538461538464,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_mr_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "gu_pilot",
+    "language": "gu-IN",
+    "stt_rest_code": "gu-IN",
+    "model": "bulbul:v3",
+    "speaker": "ratan",
+    "speaker_verified": true,
+    "prompt_chars": 70,
+    "prompt": "તમારો order 28 December ના રોજ deliver થશે અને કુલ રકમ 1499 રૂપિયા છે.",
+    "tts_ok": true,
+    "tts_latency_ms": 1454.88,
+    "tts_request_id": "20261228_cf940e34-3810-4d74-b431-95cf79c29167",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 560.9,
+    "stt_request_id": "20261228_d920f1f9-1bed-4a6f-bde6-c189067e9efb",
+    "transcript": "તમારો ઓર્ડર 28 ડિસેમ્બરના રોજ ડિલિવર થશે અને કુલ રકમ ₹1499 છે.",
+    "detected_language": "gu-IN",
+    "cer": 0.48214285714285715,
+    "wer": 0.42857142857142855,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_gu_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "kn_pilot",
+    "language": "kn-IN",
+    "stt_rest_code": "kn-IN",
+    "model": "bulbul:v3",
+    "speaker": "shubh",
+    "speaker_verified": true,
+    "prompt_chars": 69,
+    "prompt": "ನಿಮ್ಮ order 28 December ರಂದು deliver ಆಗಲಿದೆ, ಒಟ್ಟು ಮೊತ್ತ 1499 ರೂಪಾಯಿ.",
+    "tts_ok": true,
+    "tts_latency_ms": 1553.94,
+    "tts_request_id": "20261228_5aa4fe3a-ece4-44ce-8e5f-47d670ef2bb8",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 569.51,
+    "stt_request_id": "20261228_6406c72d-5b44-42f2-9e18-00d800c2235a",
+    "transcript": "ನಿಮ್ಮ ಆರ್ಡರ್ ಡಿಸೆಂಬರ್ 28 ರಂದು ಡೆಲಿವರ್ ಆಗಲಿದೆ. ಒಟ್ಟು ಮೊತ್ತ 1,499 ರೂಪಾಯಿ.",
+    "detected_language": "kn-IN",
+    "cer": 0.40350877192982454,
+    "wer": 0.5454545454545454,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_kn_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "ml_pilot",
+    "language": "ml-IN",
+    "stt_rest_code": "ml-IN",
+    "model": "bulbul:v3",
+    "speaker": "shubh",
+    "speaker_verified": true,
+    "prompt_chars": 69,
+    "prompt": "നിങ്ങളുടെ order 28 December-ന് deliver ചെയ്യും, ആകെ തുക 1499 രൂപയാണ്.",
+    "tts_ok": true,
+    "tts_latency_ms": 1411.98,
+    "tts_request_id": "20261228_70c5a317-8a99-4b58-88bc-5b6dd5c90d1c",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 660.94,
+    "stt_request_id": "20261228_7e37ec76-6c48-4e9d-8516-cd1313bd80db",
+    "transcript": "നിങ്ങളുടെ ഓർഡർ ഡിസംബർ 28-ന് ഡെലിവർ ചെയ്യും. ആകെ തുക 1499 രൂപയാണ്.",
+    "detected_language": "ml-IN",
+    "cer": 0.38596491228070173,
+    "wer": 0.36363636363636365,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_ml_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "pa_pilot",
+    "language": "pa-IN",
+    "stt_rest_code": "pa-IN",
+    "model": "bulbul:v3",
+    "speaker": "mani",
+    "speaker_verified": true,
+    "prompt_chars": 70,
+    "prompt": "ਤੁਹਾਡਾ order 28 December ਨੂੰ deliver ਹੋਵੇਗਾ ਅਤੇ ਕੁੱਲ ਰਕਮ 1499 ਰੁਪਏ ਹੈ।",
+    "tts_ok": true,
+    "tts_latency_ms": 1509.8,
+    "tts_request_id": "20261228_116c263b-0810-4a55-8a74-6918ea307ace",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 515.93,
+    "stt_request_id": "20261228_f100dd35-41bd-4a9f-bc64-8f713c147f3a",
+    "transcript": "ਤੁਹਾਡਾ ਆਰਡਰ 28 ਦਸੰਬਰ ਨੂੰ ਡਿਲੀਵਰ ਹੋਵੇਗਾ ਅਤੇ ਕੁੱਲ ਰਕਮ ₹1499 ਹੈ।",
+    "detected_language": "pa-IN",
+    "cer": 0.43859649122807015,
+    "wer": 0.38461538461538464,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_pa_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "od_pilot",
+    "language": "od-IN",
+    "stt_rest_code": "od-IN",
+    "model": "bulbul:v3",
+    "speaker": "shubh",
+    "speaker_verified": true,
+    "prompt_chars": 67,
+    "prompt": "ଆପଣଙ୍କ order 28 December ରେ deliver ହେବ ଏବଂ ମୋଟ ଦେୟ 1499 ଟଙ୍କା ଅଟେ।",
+    "tts_ok": true,
+    "tts_latency_ms": 1298.34,
+    "tts_request_id": "20261228_691a42e3-d650-4e1a-9caa-91f7b45bd081",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 673.29,
+    "stt_request_id": "20261228_f837e455-24dd-426f-8cb4-9e80774ef03e",
+    "transcript": "ଆପଣଙ୍କ ଅର୍ଡ଼ର୍ 28 ଡିସେମ୍ବରରେ ଡେଲିଭର୍ ହେବ ଏବଂ ମୋଟ ଦେୟ ₹1499 ଅଟେ।",
+    "detected_language": "od-IN",
+    "cer": 0.5185185185185185,
+    "wer": 0.46153846153846156,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v3_od_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "bn_pilot",
+    "language": "bn-IN",
+    "stt_rest_code": "bn-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "arnab_bn_conversation",
+    "speaker_verified": true,
+    "prompt_chars": 68,
+    "prompt": "আপনার order 28 December তারিখে deliver হবে এবং total bill 1499 টাকা।",
+    "tts_ok": true,
+    "tts_latency_ms": 1835.97,
+    "tts_request_id": "20261228_e6ca9920-56d7-442d-af6c-be1e98c4f0d9",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 433.47,
+    "stt_request_id": "20261228_0f15c89a-a605-40cf-9e41-ce754df4c940",
+    "transcript": "আপনার অর্ডার 28 ডিসেম্বর তারিখে ডেলিভার হবে এবং টোটাল বিল ₹1499।",
+    "detected_language": "bn-IN",
+    "cer": 0.6071428571428571,
+    "wer": 0.5833333333333334,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_bn_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "ta_pilot",
+    "language": "ta-IN",
+    "stt_rest_code": "ta-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "gokul_ta_narration",
+    "speaker_verified": true,
+    "prompt_chars": 71,
+    "prompt": "உங்கள் order 28 December அன்று deliver ஆகும், மொத்தத் தொகை 1499 ரூபாய்.",
+    "tts_ok": true,
+    "tts_latency_ms": 1181.98,
+    "tts_request_id": "20261228_dca7dd9c-6951-46d3-a7eb-08373c53207c",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 640.49,
+    "stt_request_id": "20261228_e0195489-e5fb-443e-902f-a33d7423d995",
+    "transcript": "உங்கள் ஆர்டர் டிசம்பர் 28 அன்று டெலிவர் ஆகும். மொத்தத் தொகை ₹1499.",
+    "detected_language": "ta-IN",
+    "cer": 0.5084745762711864,
+    "wer": 0.5454545454545454,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_ta_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "te_pilot",
+    "language": "te-IN",
+    "stt_rest_code": "te-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "kavitha_te_narration",
+    "speaker_verified": true,
+    "prompt_chars": 61,
+    "prompt": "మీ order 28 December న deliver అవుతుంది, మొత్తం 1499 రూపాయలు.",
+    "tts_ok": true,
+    "tts_latency_ms": 1046.16,
+    "tts_request_id": "20261228_a1614a74-5aca-4eae-91d1-664561ad5774",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 632.33,
+    "stt_request_id": "20261228_4a8c995d-f09d-460b-b5e4-18f5ca67d49a",
+    "transcript": "మీ ఆర్డర్ డిసెంబర్ 28న డెలివర్ అవుతుంది. మొత్తం ఒక వెయ్యి నాలుగు వందల తొంభై తొమ్మిది రూపాయలు.",
+    "detected_language": "te-IN",
+    "cer": 1.08,
+    "wer": 1.1,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_te_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "mr_pilot",
+    "language": "mr-IN",
+    "stt_rest_code": "mr-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "soham_mr_narration",
+    "speaker_verified": true,
+    "prompt_chars": 72,
+    "prompt": "तुमची order 28 December रोजी deliver होईल आणि एकूण रक्कम 1499 रुपये आहे.",
+    "tts_ok": true,
+    "tts_latency_ms": 969.17,
+    "tts_request_id": "20261228_26d36b45-1c3c-4285-8928-24b23d1f3a37",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 370.93,
+    "stt_request_id": "20261228_4b6a6997-c8c3-4873-8705-ff45be108895",
+    "transcript": "तुमची ऑर्डर 28 डिसेंबर रोजी डिलिव्हर होईल आणि एकूण रक्कम ₹1499 आहे.",
+    "detected_language": "mr-IN",
+    "cer": 0.4576271186440678,
+    "wer": 0.38461538461538464,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_mr_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "gu_pilot",
+    "language": "gu-IN",
+    "stt_rest_code": "gu-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "pooja_gu_conversational",
+    "speaker_verified": true,
+    "prompt_chars": 70,
+    "prompt": "તમારો order 28 December ના રોજ deliver થશે અને કુલ રકમ 1499 રૂપિયા છે.",
+    "tts_ok": true,
+    "tts_latency_ms": 896.2,
+    "tts_request_id": "20261228_e15df448-6643-40cd-b658-de89b17f873d",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 533.84,
+    "stt_request_id": "20261228_b59687a3-6814-4964-873e-24a163eb1da5",
+    "transcript": "તમારો ઓર્ડર 28 ડિસેમ્બરના રોજ ડિલિવર થશે અને કુલ રકમ ₹1499 છે.",
+    "detected_language": "gu-IN",
+    "cer": 0.48214285714285715,
+    "wer": 0.42857142857142855,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_gu_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "kn_pilot",
+    "language": "kn-IN",
+    "stt_rest_code": "kn-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "chaitra_kn_conversation",
+    "speaker_verified": true,
+    "prompt_chars": 69,
+    "prompt": "ನಿಮ್ಮ order 28 December ರಂದು deliver ಆಗಲಿದೆ, ಒಟ್ಟು ಮೊತ್ತ 1499 ರೂಪಾಯಿ.",
+    "tts_ok": true,
+    "tts_latency_ms": 1210.22,
+    "tts_request_id": "20261228_f09b0b65-45d8-4b4e-a5f8-f1a81562326b",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 537.2,
+    "stt_request_id": "20261228_2b9cedba-f1a5-4243-928d-ab2ca39ea5ec",
+    "transcript": "ನಿಮ್ಮ ಆರ್ಡರ್ ಡಿಸೆಂಬರ್ 28ರಂದು ಡೆಲಿವರ್ ಆಗಲಿದೆ. ಒಟ್ಟು ಮೊತ್ತ ₹1,499.",
+    "detected_language": "kn-IN",
+    "cer": 0.5263157894736842,
+    "wer": 0.6363636363636364,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_kn_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "ml_pilot",
+    "language": "ml-IN",
+    "stt_rest_code": "ml-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "sreejith_ml_customer",
+    "speaker_verified": true,
+    "prompt_chars": 69,
+    "prompt": "നിങ്ങളുടെ order 28 December-ന് deliver ചെയ്യും, ആകെ തുക 1499 രൂപയാണ്.",
+    "tts_ok": true,
+    "tts_latency_ms": 981.17,
+    "tts_request_id": "20261228_f8f03907-a975-4ec2-b26d-526c6d7e9b55",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 458.69,
+    "stt_request_id": "20261228_f07c79ab-b286-4dae-9c1f-51b594bd5a14",
+    "transcript": "നിങ്ങളുടെ ഓർഡർ ഡിസംബർ 28-ന് ഡെലിവർ ചെയ്യും. ആകെ തുക 1499 രൂപയാണ്.",
+    "detected_language": "ml-IN",
+    "cer": 0.38596491228070173,
+    "wer": 0.36363636363636365,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_ml_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "pa_pilot",
+    "language": "pa-IN",
+    "stt_rest_code": "pa-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "anand_pa_customer",
+    "speaker_verified": true,
+    "prompt_chars": 70,
+    "prompt": "ਤੁਹਾਡਾ order 28 December ਨੂੰ deliver ਹੋਵੇਗਾ ਅਤੇ ਕੁੱਲ ਰਕਮ 1499 ਰੁਪਏ ਹੈ।",
+    "tts_ok": true,
+    "tts_latency_ms": 1002.55,
+    "tts_request_id": "20261228_ef24db39-3969-4724-adb7-b59c0d263e06",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 540.89,
+    "stt_request_id": "20261228_97db420f-7e0e-4684-9ef4-8230325f4563",
+    "transcript": "ਤੁਹਾਡਾ ਆਰਡਰ 28 ਦਸੰਬਰ ਨੂੰ ਡਿਲੀਵਰ ਹੋਵੇਗਾ ਅਤੇ ਕੁੱਲ ਰਕਮ ₹1499 ਹੈ।",
+    "detected_language": "pa-IN",
+    "cer": 0.43859649122807015,
+    "wer": 0.38461538461538464,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_pa_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  },
+  {
+    "id": "od_pilot",
+    "language": "od-IN",
+    "stt_rest_code": "od-IN",
+    "model": "bulbul:v4-flash",
+    "speaker": "ipsita_or_customer",
+    "speaker_verified": true,
+    "prompt_chars": 67,
+    "prompt": "ଆପଣଙ୍କ order 28 December ରେ deliver ହେବ ଏବଂ ମୋଟ ଦେୟ 1499 ଟଙ୍କା ଅଟେ।",
+    "tts_ok": true,
+    "tts_latency_ms": 936.17,
+    "tts_request_id": "20261228_14f56c08-ff76-49dc-bd77-0f84b75e7d89",
+    "tts_error": null,
+    "stt_ok": true,
+    "stt_latency_ms": 616.61,
+    "stt_request_id": "20261228_a5e2e021-2a31-4182-81a7-650b30979d3d",
+    "transcript": "ଆପଣଙ୍କ ଅର୍ଡ଼ର୍ 28 ଡିସେମ୍ବରରେ ଡେଲିଭର୍ ହେବ ଏବଂ ମୋଟ ଦେୟ ₹1499 ଅଟେ।",
+    "detected_language": "od-IN",
+    "cer": 0.5185185185185185,
+    "wer": 0.46153846153846156,
+    "stt_error": null,
+    "audio_url": "/audio/pilot/bulbul-v4-flash_od_pilot.wav",
+    "numeric": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": true,
+      "reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    }
+  }
+]

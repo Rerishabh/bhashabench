@@ -1,0 +1,4708 @@
+[
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_document_ai.json",
+    "product": "document_ai",
+    "capability": "parse",
+    "input_id": "synthetic-invoice",
+    "language": "en-IN",
+    "evaluation_type": "document_structure",
+    "metrics": {
+      "pages": 1,
+      "blocks": 8,
+      "tables": 0
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "result": null,
+      "annotations": null,
+      "job_id": "01a2bb4f-de43-748b-a3ba-ded512f5dfb1",
+      "failure_code": null,
+      "latency_ms": 6431.3922000001185,
+      "error": null,
+      "raw": {
+        "submission": {
+          "job_id": "01a2bb4f-de43-748b-a3ba-ded512f5dfb1",
+          "status": "pending",
+          "run_id": "01a2bb4f-de91-7137-ba3c-514f455d390a",
+          "$schema": "https://api.sarvam.ai/doc-ai/schemas/PublicStartJobResponse.json"
+        },
+        "status": {
+          "job_id": "01a2bb4f-de43-748b-a3ba-ded512f5dfb1",
+          "status": "completed",
+          "pipeline": "digitise",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T06:21:43Z",
+          "updated_at": "2026-12-28T06:21:44Z",
+          "documents": [
+            {
+              "filename": "synthetic_invoice.png",
+              "status": "completed",
+              "language": "en-IN"
+            }
+          ],
+          "$schema": "https://api.sarvam.ai/doc-ai/schemas/PublicJobBody.json"
+        },
+        "results": {
+          "type": "digitise",
+          "job_id": "01a2bb4f-de43-748b-a3ba-ded512f5dfb1",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0,
+            "pages_discarded": 0
+          },
+          "documents": [
+            {
+              "filename": "synthetic_invoice.png",
+              "page_count": 1,
+              "language": "en-IN",
+              "status": "completed",
+              "partial": false,
+              "warnings": [],
+              "pages": [
+                {
+                  "page_num": 1,
+                  "status": "completed",
+                  "image_width": 1240,
+                  "image_height": 1000,
+                  "blocks": [
+                    {
+                      "block_id": "p1-b1",
+                      "text": "SYNTHETIC TEST DOCUMENT - NOT A REAL INVOICE",
+                      "layout_tag": "section-title",
+                      "reading_order": 1,
+                      "coordinates": {
+                        "x1": 75.0,
+                        "y1": 72.0,
+                        "x2": 969.0,
+                        "y2": 114.0
+                      },
+                      "bbox_norm": [
+                        0.06048387096774194,
+                        0.072,
+                        0.7814516129032258,
+                        0.114
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b2",
+                      "text": "INVOICE",
+                      "layout_tag": "section-title",
+                      "reading_order": 2,
+                      "coordinates": {
+                        "x1": 76.0,
+                        "y1": 177.0,
+                        "x2": 330.0,
+                        "y2": 239.0
+                      },
+                      "bbox_norm": [
+                        0.06129032258064516,
+                        0.177,
+                        0.2661290322580645,
+                        0.239
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b3",
+                      "text": "Vendor: Example Supplies",
+                      "layout_tag": "paragraph",
+                      "reading_order": 3,
+                      "coordinates": {
+                        "x1": 74.0,
+                        "y1": 298.0,
+                        "x2": 846.0,
+                        "y2": 351.0
+                      },
+                      "bbox_norm": [
+                        0.05967741935483871,
+                        0.298,
+                        0.682258064516129,
+                        0.351
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b4",
+                      "text": "Invoice number: INV-2026-001",
+                      "layout_tag": "paragraph",
+                      "reading_order": 4,
+                      "coordinates": {
+                        "x1": 73.0,
+                        "y1": 393.0,
+                        "x2": 771.0,
+                        "y2": 443.0
+                      },
+                      "bbox_norm": [
+                        0.05887096774193548,
+                        0.393,
+                        0.6217741935483871,
+                        0.443
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b5",
+                      "text": "Invoice date: 28 December 2026",
+                      "layout_tag": "paragraph",
+                      "reading_order": 5,
+                      "coordinates": {
+                        "x1": 73.0,
+                        "y1": 488.0,
+                        "x2": 861.0,
+                        "y2": 537.0
+                      },
+                      "bbox_norm": [
+                        0.05887096774193548,
+                        0.488,
+                        0.6943548387096774,
+                        0.537
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b6",
+                      "text": "Currency: INR",
+                      "layout_tag": "paragraph",
+                      "reading_order": 6,
+                      "coordinates": {
+                        "x1": 74.0,
+                        "y1": 584.0,
+                        "x2": 595.0,
+                        "y2": 634.0
+                      },
+                      "bbox_norm": [
+                        0.05967741935483871,
+                        0.584,
+                        0.4798387096774194,
+                        0.634
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b7",
+                      "text": "Total amount: ₹1499",
+                      "layout_tag": "paragraph",
+                      "reading_order": 7,
+                      "coordinates": {
+                        "x1": 74.0,
+                        "y1": 679.0,
+                        "x2": 635.0,
+                        "y2": 726.0
+                      },
+                      "bbox_norm": [
+                        0.05967741935483871,
+                        0.679,
+                        0.5120967741935484,
+                        0.726
+                      ]
+                    },
+                    {
+                      "block_id": "p1-b8",
+                      "text": "Invented data for BhashaBench testing. No person, company or payment is involved.",
+                      "layout_tag": "paragraph",
+                      "reading_order": 8,
+                      "coordinates": {
+                        "x1": 74.0,
+                        "y1": 833.0,
+                        "x2": 1039.0,
+                        "y2": 868.0
+                      },
+                      "bbox_norm": [
+                        0.05967741935483871,
+                        0.833,
+                        0.8379032258064516,
+                        0.868
+                      ]
+                    }
+                  ],
+                  "rotation_cw": 0
+                }
+              ],
+              "source_file": {
+                "url": "https://saas-prod-akshar-uploads.s3.ap-south-1.amazonaws.com/019f7b89-e44d-751b-9b68-0799dc6ef1e5/019f7b89-e458-769c-9e64-c6a27ac37aef/jobs/01a2bb4f-de43-748b-a3ba-ded512f5dfb1/input/01a2bb4f-de43-75bf-9bae-5b34a52cae1e?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAXII5LRIZ4RA27NQ5%2F20261228%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261228T062148Z&X-Amz-Expires=2236&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEOn%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRjBEAiBpaS7W562HK0rcepS7rJeQG76PsuHMWmTt3W3Vz%2Fs%2BCwIgHWnV6nKb8%2BmnVS%2BtCjHCYcj0FZ09hRiTsk%2BYSNYi5SoqzAUIsv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw0OTg4MTQ2NTA5MzEiDLkk7wmCiuCLRtPpRSqgBTHHZ67JolW%2BLEW2hOJpMKJ4%2Bty5Y0fCXzk1Mo1OQo%2FBr2RDoNi9KeAZAXqgI5p2ZOlipwDSTk6zQfNNA9END%2FaduzTOW2vP3gOiNe8hfk8P14x8Zay654GrwT%2F%2BgZZC509Yc2TtvG59%2B%2Fguct0zVABOzDxJwpeFH5V6R3fNavCEra8Z6OPwwLsW8W9ydnBStaTkaOSsjoV1nHogNwcir0IBN18JC9WveO5jwdG5HrBTwbSp6M%2BECB40cQ0iHdYHcJe7%2BLdAdm6Ud%2BxT9MrrtzHS33qNxaEkN34%2B5Av49kMxVVr4gsl3y9mZNAI%2FopV1BkjU1LLJ4OoPvU8pVuURrwsqUX2B2hFMlq3zQAn51mI7FNhdbvvzk0ZW9iqi6ZX46DceCDQ3zcUqqrVnC45joadzdjf0esM6R8O1ouLCLMWLorF1FXrvcOwPvwCDv7ceUkdeYf9JCpPveRycT0PCb047a9lCkwW6a7GuL3FIe4Xk2BBwYQ%2BukYGlSFkpzuqmwoYnVRN0Rf79rCsTYewYnKArtUNG3jEFUzSnAAr2Fp%2FS%2BnB7fqIw%2FaNqNC5vMbkelRLhmOetGTuvEjaUaXarh13by%2FRWmK%2B6DN5SgY%2BvqrBpmWdfSkGno3YO8cDOKe7%2FY3VbutryywOxOhR6N4aAS1cIhbxc8%2FMUhtIjpZ0JYEJ%2BILS3n5im6HrmVCu78hxvOAI25O8Htn6%2FNzzB01jwhEbMxkIABLJeBoh1CdWLQQjRMZ%2FJMel1TmrH6iZ85hcUT%2F6AiZOw%2F%2B%2FurohZIxM0XUhigQBlRSErVNPzG9ulMw8dpIahy3ZhVphr02xj%2FtG4hQKD1LUW%2BHAOQ0BJ2h71OLjQOeaQgB48Y7Vg2WOqzZjsDH98ff8H5BISt%2B0hE2bn1TCj68bZBjqRAbDqJ8t8AXZyiUau%2BrTUlCzjbk0KGPFnlvA%2BUbY46MrH1vu%2BelEERiZ0inbhT77PEM4LzkCvBsuOPseRwL0U3yUdhXNmRCloq6%2FTLLqCfg5Wl0772uxsl8fBXURbVviVlj%2BigKNs65L79xFDbV0DALCK%2Be42BCN4QllYodO01AwILFOjGNtNQKa%2F%2FP1nG9Ancp4%3D&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=17039d8e77933a667fe3e5586e54d2018a8bf38b9496062632ec677245d1fe9d",
+                "expires_at": "2026-12-28T06:59:05Z"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_document_ai.json",
+    "product": "document_ai",
+    "capability": "extract",
+    "input_id": "synthetic-invoice",
+    "language": "en-IN",
+    "evaluation_type": "field_extraction",
+    "metrics": {
+      "extraction_precision": 1.0,
+      "extraction_recall": 1.0,
+      "extraction_f1": 1.0,
+      "extraction_exact_match": true,
+      "date_accuracy": 1.0,
+      "amount_accuracy": 1.0,
+      "entity_accuracy": 1.0,
+      "required_completeness": 1.0,
+      "incomplete_required_fields": [],
+      "fields": [
+        {
+          "field": "invoice_number",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "TEXT:inv-2026-001",
+          "extracted": "TEXT:inv-2026-001"
+        },
+        {
+          "field": "invoice_date",
+          "type": "date",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "DATE:2026-12-28",
+          "extracted": "DATE:2026-12-28"
+        },
+        {
+          "field": "currency",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "TEXT:inr",
+          "extracted": "TEXT:inr"
+        },
+        {
+          "field": "total_amount",
+          "type": "amount",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "INR:1499",
+          "extracted": "INR:1499"
+        },
+        {
+          "field": "vendor",
+          "type": "entity",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "ENTITY:example supplies",
+          "extracted": "ENTITY:example supplies"
+        }
+      ],
+      "confidence": {
+        "invoice_number": 0.986,
+        "invoice_date": 0.9829,
+        "currency": 0.9942,
+        "total_amount": 0.9922,
+        "vendor": 0.9829
+      },
+      "schema_problems": []
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "expected": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "28 December 2026",
+        "currency": "INR",
+        "total_amount": "₹1499",
+        "vendor": "Example Supplies"
+      },
+      "result": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "28 December 2026",
+        "currency": "INR",
+        "total_amount": "₹1499",
+        "vendor": "Example Supplies"
+      },
+      "annotations": {
+        "invoice_number": {
+          "confidence": 0.986,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png",
+              "bbox_norm": [
+                0.42258064516129035,
+                0.403,
+                0.6129032258064516,
+                0.432
+              ],
+              "region_norm": [
+                0.05324193548387096,
+                0.388,
+                0.6274032258064517,
+                0.448
+              ]
+            }
+          ]
+        },
+        "invoice_date": {
+          "confidence": 0.9829,
+          "normalized_value": "2026-12-28",
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png",
+              "bbox_norm": [
+                0.42016129032258065,
+                0.498,
+                0.6895161290322581,
+                0.527
+              ],
+              "region_norm": [
+                0.05251612903225806,
+                0.483,
+                0.7007096774193549,
+                0.542
+              ]
+            }
+          ]
+        },
+        "currency": {
+          "confidence": 0.9942,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png",
+              "bbox_norm": [
+                0.42258064516129035,
+                0.593,
+                0.47419354838709676,
+                0.622
+              ],
+              "region_norm": [
+                0.05467741935483871,
+                0.579,
+                0.4848387096774194,
+                0.639
+              ]
+            }
+          ]
+        },
+        "total_amount": {
+          "confidence": 0.9922,
+          "normalized_value": {
+            "amount": 1499,
+            "currency": "INR"
+          },
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png",
+              "bbox_norm": [
+                0.42096774193548386,
+                0.688,
+                0.507258064516129,
+                0.717
+              ],
+              "region_norm": [
+                0.05467741935483871,
+                0.674,
+                0.5170967741935484,
+                0.731
+              ]
+            }
+          ]
+        },
+        "vendor": {
+          "confidence": 0.9829,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png",
+              "bbox_norm": [
+                0.4217741935483871,
+                0.308,
+                0.675,
+                0.345
+              ],
+              "region_norm": [
+                0.05345161290322581,
+                0.293,
+                0.6884838709677419,
+                0.356
+              ]
+            }
+          ]
+        }
+      },
+      "job_id": "01a2bb4f-f400-7641-aaea-d677cca83d4e",
+      "failure_code": null,
+      "latency_ms": 5583.320600000661,
+      "error": null,
+      "raw": {
+        "submission": {
+          "job_id": "01a2bb4f-f400-7641-aaea-d677cca83d4e",
+          "status": "pending",
+          "run_id": "01a2bb4f-f473-794c-812d-4b4c5194eed7",
+          "$schema": "https://api.sarvam.ai/doc-ai/schemas/PublicStartJobResponse.json"
+        },
+        "status": {
+          "job_id": "01a2bb4f-f400-7641-aaea-d677cca83d4e",
+          "status": "completed",
+          "pipeline": "extract",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T06:21:49Z",
+          "updated_at": "2026-12-28T06:21:50Z",
+          "documents": [
+            {
+              "filename": "synthetic_invoice.png",
+              "status": "completed",
+              "language": "en-IN"
+            }
+          ],
+          "$schema": "https://api.sarvam.ai/doc-ai/schemas/PublicJobBody.json"
+        },
+        "results": {
+          "type": "extract",
+          "job_id": "01a2bb4f-f400-7641-aaea-d677cca83d4e",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0,
+            "pages_discarded": 0
+          },
+          "result": {
+            "invoice_number": "INV-2026-001",
+            "invoice_date": "28 December 2026",
+            "currency": "INR",
+            "total_amount": "₹1499",
+            "vendor": "Example Supplies"
+          },
+          "annotations": {
+            "invoice_number": {
+              "confidence": 0.986,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+                  "filename": "synthetic_invoice.png",
+                  "bbox_norm": [
+                    0.42258064516129035,
+                    0.403,
+                    0.6129032258064516,
+                    0.432
+                  ],
+                  "region_norm": [
+                    0.05324193548387096,
+                    0.388,
+                    0.6274032258064517,
+                    0.448
+                  ]
+                }
+              ]
+            },
+            "invoice_date": {
+              "confidence": 0.9829,
+              "normalized_value": "2026-12-28",
+              "sources": [
+                {
+                  "page_num": 1,
+                  "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+                  "filename": "synthetic_invoice.png",
+                  "bbox_norm": [
+                    0.42016129032258065,
+                    0.498,
+                    0.6895161290322581,
+                    0.527
+                  ],
+                  "region_norm": [
+                    0.05251612903225806,
+                    0.483,
+                    0.7007096774193549,
+                    0.542
+                  ]
+                }
+              ]
+            },
+            "currency": {
+              "confidence": 0.9942,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+                  "filename": "synthetic_invoice.png",
+                  "bbox_norm": [
+                    0.42258064516129035,
+                    0.593,
+                    0.47419354838709676,
+                    0.622
+                  ],
+                  "region_norm": [
+                    0.05467741935483871,
+                    0.579,
+                    0.4848387096774194,
+                    0.639
+                  ]
+                }
+              ]
+            },
+            "total_amount": {
+              "confidence": 0.9922,
+              "normalized_value": {
+                "amount": 1499,
+                "currency": "INR"
+              },
+              "sources": [
+                {
+                  "page_num": 1,
+                  "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+                  "filename": "synthetic_invoice.png",
+                  "bbox_norm": [
+                    0.42096774193548386,
+                    0.688,
+                    0.507258064516129,
+                    0.717
+                  ],
+                  "region_norm": [
+                    0.05467741935483871,
+                    0.674,
+                    0.5170967741935484,
+                    0.731
+                  ]
+                }
+              ]
+            },
+            "vendor": {
+              "confidence": 0.9829,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+                  "filename": "synthetic_invoice.png",
+                  "bbox_norm": [
+                    0.4217741935483871,
+                    0.308,
+                    0.675,
+                    0.345
+                  ],
+                  "region_norm": [
+                    0.05345161290322581,
+                    0.293,
+                    0.6884838709677419,
+                    0.356
+                  ]
+                }
+              ]
+            }
+          },
+          "version": 1,
+          "source_map": {
+            "01a2bb4f-f400-776c-9ed5-01153cc3fa76:1": {
+              "document_id": "01a2bb4f-f400-776c-9ed5-01153cc3fa76",
+              "filename": "synthetic_invoice.png"
+            }
+          },
+          "documents": [
+            {
+              "filename": "synthetic_invoice.png",
+              "page_count": 1,
+              "status": "completed",
+              "partial": false,
+              "failed_pages": [],
+              "language": "en-IN",
+              "source_file": {
+                "url": "https://saas-prod-akshar-uploads.s3.ap-south-1.amazonaws.com/019f7b89-e44d-751b-9b68-0799dc6ef1e5/019f7b89-e458-769c-9e64-c6a27ac37aef/jobs/01a2bb4f-f400-7641-aaea-d677cca83d4e/input/01a2bb4f-f400-776c-9ed5-01153cc3fa76?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=ASIAXII5LRIZ4RA27NQ5%2F20261228%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261228T062154Z&X-Amz-Expires=2230&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEOn%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRjBEAiBpaS7W562HK0rcepS7rJeQG76PsuHMWmTt3W3Vz%2Fs%2BCwIgHWnV6nKb8%2BmnVS%2BtCjHCYcj0FZ09hRiTsk%2BYSNYi5SoqzAUIsv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw0OTg4MTQ2NTA5MzEiDLkk7wmCiuCLRtPpRSqgBTHHZ67JolW%2BLEW2hOJpMKJ4%2Bty5Y0fCXzk1Mo1OQo%2FBr2RDoNi9KeAZAXqgI5p2ZOlipwDSTk6zQfNNA9END%2FaduzTOW2vP3gOiNe8hfk8P14x8Zay654GrwT%2F%2BgZZC509Yc2TtvG59%2B%2Fguct0zVABOzDxJwpeFH5V6R3fNavCEra8Z6OPwwLsW8W9ydnBStaTkaOSsjoV1nHogNwcir0IBN18JC9WveO5jwdG5HrBTwbSp6M%2BECB40cQ0iHdYHcJe7%2BLdAdm6Ud%2BxT9MrrtzHS33qNxaEkN34%2B5Av49kMxVVr4gsl3y9mZNAI%2FopV1BkjU1LLJ4OoPvU8pVuURrwsqUX2B2hFMlq3zQAn51mI7FNhdbvvzk0ZW9iqi6ZX46DceCDQ3zcUqqrVnC45joadzdjf0esM6R8O1ouLCLMWLorF1FXrvcOwPvwCDv7ceUkdeYf9JCpPveRycT0PCb047a9lCkwW6a7GuL3FIe4Xk2BBwYQ%2BukYGlSFkpzuqmwoYnVRN0Rf79rCsTYewYnKArtUNG3jEFUzSnAAr2Fp%2FS%2BnB7fqIw%2FaNqNC5vMbkelRLhmOetGTuvEjaUaXarh13by%2FRWmK%2B6DN5SgY%2BvqrBpmWdfSkGno3YO8cDOKe7%2FY3VbutryywOxOhR6N4aAS1cIhbxc8%2FMUhtIjpZ0JYEJ%2BILS3n5im6HrmVCu78hxvOAI25O8Htn6%2FNzzB01jwhEbMxkIABLJeBoh1CdWLQQjRMZ%2FJMel1TmrH6iZ85hcUT%2F6AiZOw%2F%2B%2FurohZIxM0XUhigQBlRSErVNPzG9ulMw8dpIahy3ZhVphr02xj%2FtG4hQKD1LUW%2BHAOQ0BJ2h71OLjQOeaQgB48Y7Vg2WOqzZjsDH98ff8H5BISt%2B0hE2bn1TCj68bZBjqRAbDqJ8t8AXZyiUau%2BrTUlCzjbk0KGPFnlvA%2BUbY46MrH1vu%2BelEERiZ0inbhT77PEM4LzkCvBsuOPseRwL0U3yUdhXNmRCloq6%2FTLLqCfg5Wl0772uxsl8fBXURbVviVlj%2BigKNs65L79xFDbV0DALCK%2Be42BCN4QllYodO01AwILFOjGNtNQKa%2F%2FP1nG9Ancp4%3D&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=e38f54548a799757827e6a7754976e03a3ebec6aa063a457ac48b3d79f6cf9cb",
+                "expires_at": "2026-12-28T06:59:05Z"
+              }
+            }
+          ],
+          "mode": {
+            "requested": "basic",
+            "ran": "basic"
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_mayura.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "smoke-hi-IN",
+    "language": "hi-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {
+      "numeric_accuracy": 1.0,
+      "entity_accuracy": null,
+      "code_switch_accuracy": 0.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "reference_wer": null,
+      "reference_cer": null
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "source_text": "The appointment is on 28 December. The amount is ₹1499.",
+      "translated_text": "नियुक्ति 28 दिसंबर को है। राशि ₹1499 है।",
+      "metadata": {
+        "request_id": "20261228_7bf9355d-9178-4af6-b724-e440327a470d",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "hi-IN",
+        "detected_source_language": "en-IN",
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 1744.8827999996865,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_mayura.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "smoke-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {
+      "numeric_accuracy": 1.0,
+      "entity_accuracy": null,
+      "code_switch_accuracy": 1.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "reference_wer": null,
+      "reference_cer": null
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "source_text": "The appointment is on 28 December. The amount is ₹1499.",
+      "translated_text": "appointment டிசம்பர் 28 அன்று உள்ளது. தொகை ₹1499.",
+      "metadata": {
+        "request_id": "20261228_79c536c4-abaf-491d-87b0-2990862ec0c2",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "ta-IN",
+        "detected_source_language": "en-IN",
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 2317.42469999881,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_prism.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "smoke-hi-IN",
+    "language": "hi-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "date_and_amount_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.977249026298523
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.977249,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      },
+      "thresholds_calibrated": false
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "state": {
+        "source_text": "The appointment is on 28 December. The amount is ₹1499.",
+        "translated_text": "नियुक्ति 28 दिसंबर को है। राशि ₹1499 है।"
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Compare the source (source_text or expected) with the output (translated_text or result). Does the output keep both the date and the monetary amount of the source? Differences in language, script or number formatting do not matter."
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 522.0523999996658,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "date_and_amount_preserved": {
+            "type": "noul",
+            "noul": 0.977249026298523
+          }
+        },
+        "usage": {}
+      },
+      "upstream": {
+        "records_file": "live_smoke_mayura.json",
+        "evidence_path": "evidence/live_smoke_mayura/001.json",
+        "deterministic_checks": {
+          "numeric_exact_match": true
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "live_smoke_prism.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "smoke-hi-IN",
+    "language": "hi-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "preservation_quality",
+      "question_type": "score",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "score",
+        "score": 2.940586607903242,
+        "confidence": 0.9603912507494291,
+        "legend": {
+          "0": "The date and the amount are both wrong or missing",
+          "1": "The date or the amount is wrong or missing",
+          "2": "Both are present, but one is ambiguous or misleading",
+          "3": "Both are kept with the same value, whatever the language or formatting"
+        },
+        "probabilities": {
+          "0": 0.00919341016560793,
+          "1": 0.011008361354470253,
+          "2": 0.009816170670092106,
+          "3": 0.9699819684028625
+        }
+      },
+      "acceptable_answers": [
+        "3"
+      ],
+      "acceptable_probability": 0.969982,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      },
+      "thresholds_calibrated": false
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "state": {
+        "source_text": "The appointment is on 28 December. The amount is ₹1499.",
+        "translated_text": "नियुक्ति 28 दिसंबर को है। राशि ₹1499 है।"
+      },
+      "question": {
+        "type": "score",
+        "instructions": "Compare the source (source_text or expected) with the output (translated_text or result). How well does the output keep the date and the monetary amount of the source?",
+        "criteria": [
+          "The date and the amount are both wrong or missing",
+          "The date or the amount is wrong or missing",
+          "Both are present, but one is ambiguous or misleading",
+          "Both are kept with the same value, whatever the language or formatting"
+        ]
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 132.2703999994701,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "preservation_quality": {
+            "type": "score",
+            "score": 2.940586607903242,
+            "confidence": 0.9603912507494291,
+            "legend": {
+              "0": "The date and the amount are both wrong or missing",
+              "1": "The date or the amount is wrong or missing",
+              "2": "Both are present, but one is ambiguous or misleading",
+              "3": "Both are kept with the same value, whatever the language or formatting"
+            },
+            "probabilities": {
+              "0": 0.00919341016560793,
+              "1": 0.011008361354470253,
+              "2": 0.009816170670092106,
+              "3": 0.9699819684028625
+            }
+          }
+        },
+        "usage": {}
+      },
+      "upstream": {
+        "records_file": "live_smoke_mayura.json",
+        "evidence_path": "evidence/live_smoke_mayura/001.json",
+        "deterministic_checks": {
+          "numeric_exact_match": true
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "fixture-te-IN",
+    "language": "te-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {
+      "numeric_accuracy": 1.0,
+      "entity_accuracy": 1.0,
+      "code_switch_accuracy": 0.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "reference_wer": null,
+      "reference_cer": null
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+      "translated_text": "డిసెంబర్ 28 లోగా రవి కి ₹1,499 చెల్లించండి.",
+      "metadata": {
+        "request_id": "fx-translate",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "te-IN",
+        "detected_source_language": "en-IN",
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 159.05920000113838,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "fixture-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {
+      "numeric_accuracy": 0.5,
+      "entity_accuracy": 1.0,
+      "code_switch_accuracy": 0.0,
+      "numeric_precision": 0.5,
+      "numeric_recall": 0.5,
+      "numeric_f1": 0.5,
+      "numeric_exact_match": false,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1999": 1
+      },
+      "reference_wer": null,
+      "reference_cer": null
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+      "translated_text": "டிசம்பர் 28 க்குள் ரவி க்கு ₹1,999 செலுத்தவும்.",
+      "metadata": {
+        "request_id": "fx-translate",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "ta-IN",
+        "detected_source_language": "en-IN",
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 1.2538999999378575,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "fixture-mr-IN",
+    "language": "mr-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {
+      "numeric_accuracy": 1.0,
+      "entity_accuracy": 1.0,
+      "code_switch_accuracy": 0.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "reference_wer": null,
+      "reference_cer": null
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+      "translated_text": "28 डिसेंबरपर्यंत रवी ला ₹1,499 द्या.",
+      "metadata": {
+        "request_id": "fx-translate",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "mr-IN",
+        "detected_source_language": "en-IN",
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 1.027599999360973,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "mayura",
+    "capability": "translate",
+    "input_id": "fixture-kn-IN",
+    "language": "kn-IN",
+    "evaluation_type": "translation_preservation",
+    "metrics": {},
+    "status": "failed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+      "translated_text": null,
+      "metadata": {
+        "request_id": "fx-429",
+        "model": "mayura:v1",
+        "source_language": "en-IN",
+        "target_language": "kn-IN",
+        "detected_source_language": null,
+        "mode": "formal",
+        "output_script": null,
+        "numerals_format": "international",
+        "speaker_gender": null
+      },
+      "latency_ms": 0.942399999985355,
+      "error": {
+        "kind": "rate_limit",
+        "status_code": 429,
+        "message": "Sarvam rate limit exceeded.",
+        "retryable": true
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "document_ai",
+    "capability": "extract",
+    "input_id": "fixture-good.pdf",
+    "language": "en-IN",
+    "evaluation_type": "field_extraction",
+    "metrics": {
+      "extraction_precision": 1.0,
+      "extraction_recall": 1.0,
+      "extraction_f1": 1.0,
+      "extraction_exact_match": true,
+      "date_accuracy": 1.0,
+      "amount_accuracy": 1.0,
+      "entity_accuracy": 1.0,
+      "required_completeness": 1.0,
+      "incomplete_required_fields": [],
+      "fields": [
+        {
+          "field": "invoice_number",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "TEXT:fix/001",
+          "extracted": "TEXT:fix/001"
+        },
+        {
+          "field": "invoice_date",
+          "type": "date",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "DATE:2026-12-28",
+          "extracted": "DATE:2026-12-28"
+        },
+        {
+          "field": "seller",
+          "type": "entity",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "ENTITY:fixture traders",
+          "extracted": "ENTITY:fixture traders"
+        },
+        {
+          "field": "total",
+          "type": "amount",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "INR:1499",
+          "extracted": "INR:1499"
+        },
+        {
+          "field": "po_number",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "null",
+          "extracted_state": "null",
+          "expected": "",
+          "extracted": ""
+        }
+      ],
+      "confidence": {
+        "invoice_number": 0.9,
+        "invoice_date": 0.9,
+        "seller": 0.9,
+        "total": 0.9,
+        "po_number": 0.0
+      },
+      "schema_problems": []
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "expected": {
+        "invoice_number": "FIX/001",
+        "invoice_date": "2026-12-28",
+        "seller": "Fixture Traders",
+        "total": 1499,
+        "po_number": null
+      },
+      "result": {
+        "invoice_number": "FIX/001",
+        "invoice_date": "28 December 2026",
+        "seller": "FIXTURE TRADERS",
+        "total": "₹1,499.00",
+        "po_number": null
+      },
+      "annotations": {
+        "invoice_number": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "good.pdf"
+            }
+          ]
+        },
+        "invoice_date": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "good.pdf"
+            }
+          ]
+        },
+        "seller": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "good.pdf"
+            }
+          ]
+        },
+        "total": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "good.pdf"
+            }
+          ]
+        },
+        "po_number": {
+          "confidence": 0.0,
+          "sources": []
+        }
+      },
+      "job_id": "good.pdf",
+      "failure_code": null,
+      "latency_ms": 157.2619999988092,
+      "error": null,
+      "raw": {
+        "status": {
+          "job_id": "good.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T00:00:00Z",
+          "updated_at": "2026-12-28T00:00:00Z"
+        },
+        "results": {
+          "type": "extract",
+          "job_id": "good.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "result": {
+            "invoice_number": "FIX/001",
+            "invoice_date": "28 December 2026",
+            "seller": "FIXTURE TRADERS",
+            "total": "₹1,499.00",
+            "po_number": null
+          },
+          "annotations": {
+            "invoice_number": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "good.pdf"
+                }
+              ]
+            },
+            "invoice_date": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "good.pdf"
+                }
+              ]
+            },
+            "seller": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "good.pdf"
+                }
+              ]
+            },
+            "total": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "good.pdf"
+                }
+              ]
+            },
+            "po_number": {
+              "confidence": 0.0,
+              "sources": []
+            }
+          },
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "document_ai",
+    "capability": "extract",
+    "input_id": "fixture-wrong-total.pdf",
+    "language": "en-IN",
+    "evaluation_type": "field_extraction",
+    "metrics": {
+      "extraction_precision": 0.75,
+      "extraction_recall": 0.75,
+      "extraction_f1": 0.75,
+      "extraction_exact_match": false,
+      "date_accuracy": 1.0,
+      "amount_accuracy": 0.0,
+      "entity_accuracy": 1.0,
+      "required_completeness": 1.0,
+      "incomplete_required_fields": [],
+      "fields": [
+        {
+          "field": "invoice_number",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "TEXT:fix/001",
+          "extracted": "TEXT:fix/001"
+        },
+        {
+          "field": "invoice_date",
+          "type": "date",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "DATE:2026-12-28",
+          "extracted": "DATE:2026-12-28"
+        },
+        {
+          "field": "seller",
+          "type": "entity",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "ENTITY:fixture traders",
+          "extracted": "ENTITY:fixture traders"
+        },
+        {
+          "field": "total",
+          "type": "amount",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "exact_match": false,
+          "expected_state": "value",
+          "extracted_state": "value",
+          "expected": "INR:1499",
+          "extracted": "INR:14990"
+        },
+        {
+          "field": "po_number",
+          "type": "text",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": true,
+          "expected_state": "null",
+          "extracted_state": "null",
+          "expected": "",
+          "extracted": ""
+        }
+      ],
+      "confidence": {
+        "invoice_number": 0.9,
+        "invoice_date": 0.9,
+        "seller": 0.9,
+        "total": 0.9,
+        "po_number": 0.0
+      },
+      "schema_problems": []
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "expected": {
+        "invoice_number": "FIX/001",
+        "invoice_date": "2026-12-28",
+        "seller": "Fixture Traders",
+        "total": 1499,
+        "po_number": null
+      },
+      "result": {
+        "invoice_number": "FIX/001",
+        "invoice_date": "28/12/2026",
+        "seller": "Fixture Traders",
+        "total": "₹14,990",
+        "po_number": null
+      },
+      "annotations": {
+        "invoice_number": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "wrong-total.pdf"
+            }
+          ]
+        },
+        "invoice_date": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "wrong-total.pdf"
+            }
+          ]
+        },
+        "seller": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "wrong-total.pdf"
+            }
+          ]
+        },
+        "total": {
+          "confidence": 0.9,
+          "sources": [
+            {
+              "page_num": 1,
+              "filename": "wrong-total.pdf"
+            }
+          ]
+        },
+        "po_number": {
+          "confidence": 0.0,
+          "sources": []
+        }
+      },
+      "job_id": "wrong-total.pdf",
+      "failure_code": null,
+      "latency_ms": 12.144199998147087,
+      "error": null,
+      "raw": {
+        "status": {
+          "job_id": "wrong-total.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T00:00:00Z",
+          "updated_at": "2026-12-28T00:00:00Z"
+        },
+        "results": {
+          "type": "extract",
+          "job_id": "wrong-total.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "result": {
+            "invoice_number": "FIX/001",
+            "invoice_date": "28/12/2026",
+            "seller": "Fixture Traders",
+            "total": "₹14,990",
+            "po_number": null
+          },
+          "annotations": {
+            "invoice_number": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "wrong-total.pdf"
+                }
+              ]
+            },
+            "invoice_date": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "wrong-total.pdf"
+                }
+              ]
+            },
+            "seller": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "wrong-total.pdf"
+                }
+              ]
+            },
+            "total": {
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "page_num": 1,
+                  "filename": "wrong-total.pdf"
+                }
+              ]
+            },
+            "po_number": {
+              "confidence": 0.0,
+              "sources": []
+            }
+          },
+          "version": 1
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "document_ai",
+    "capability": "extract",
+    "input_id": "fixture-broken.pdf",
+    "language": "en-IN",
+    "evaluation_type": "field_extraction",
+    "metrics": {},
+    "status": "failed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "expected": {
+        "invoice_number": "FIX/001",
+        "invoice_date": "2026-12-28",
+        "seller": "Fixture Traders",
+        "total": 1499,
+        "po_number": null
+      },
+      "result": null,
+      "annotations": null,
+      "job_id": "broken.pdf",
+      "failure_code": "FIXTURE_FAILURE",
+      "latency_ms": 4.465199999685865,
+      "error": {
+        "kind": "job_failed",
+        "status_code": null,
+        "message": "Document AI reported the job as failed.",
+        "retryable": false
+      },
+      "raw": {
+        "status": {
+          "job_id": "broken.pdf",
+          "status": "failed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T00:00:00Z",
+          "updated_at": "2026-12-28T00:00:00Z",
+          "error": {
+            "code": "FIXTURE_FAILURE",
+            "message": "fixture",
+            "retryable": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "saaras",
+    "capability": "transcribe",
+    "input_id": "fixture-stt",
+    "language": "hi-IN",
+    "evaluation_type": "transcription_accuracy",
+    "metrics": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "numeric_accuracy": 1.0,
+      "entity_accuracy": null,
+      "code_switch_accuracy": 1.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "reference": "मीटिंग 28 डिसेंबर को है",
+      "transcript": "मीटिंग 28 डिसेंबर को है",
+      "metadata": {
+        "request_id": "fx-stt",
+        "model": "saaras:v4",
+        "mode": "transcribe",
+        "detected_language": "hi-IN",
+        "language_probability": null,
+        "has_timestamps": false
+      },
+      "latency_ms": 41.07090000070457,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "document_ai",
+    "capability": "parse",
+    "input_id": "fixture-table.pdf",
+    "language": null,
+    "evaluation_type": "document_structure",
+    "metrics": {
+      "pages": 1,
+      "blocks": 2,
+      "tables": 1
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "result": null,
+      "annotations": null,
+      "job_id": "table.pdf",
+      "failure_code": null,
+      "latency_ms": 9.207000000969856,
+      "error": null,
+      "raw": {
+        "status": {
+          "job_id": "table.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "created_at": "2026-12-28T00:00:00Z",
+          "updated_at": "2026-12-28T00:00:00Z"
+        },
+        "results": {
+          "type": "digitise",
+          "job_id": "table.pdf",
+          "status": "completed",
+          "usage": {
+            "pages_total": 1,
+            "pages_processed": 1,
+            "pages_succeeded": 1,
+            "pages_failed": 0
+          },
+          "documents": [
+            {
+              "filename": "table.pdf",
+              "page_count": 1,
+              "pages": [
+                {
+                  "page_num": 1,
+                  "blocks": [
+                    {
+                      "block_id": "b2",
+                      "text": "<table><tr><td>1</td></tr></table>",
+                      "layout_tag": "table",
+                      "reading_order": 2
+                    },
+                    {
+                      "block_id": "b1",
+                      "text": "Fixture",
+                      "layout_tag": "section-title",
+                      "reading_order": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-te-IN",
+    "language": "te-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "intent_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.97,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "డిసెంబర్ 28 లోగా రవి కి ₹1,499 చెల్లించండి."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Does the translation preserve the original intent of the source text?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 32.59499999876425,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9625,
+            "probabilities": {
+              "none": 0.97,
+              "number_or_date": 0.0075,
+              "name": 0.0075,
+              "meaning": 0.0075,
+              "other": 0.0075
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.575,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.485,
+              "1": 0.485,
+              "2": 0.01,
+              "3": 0.01,
+              "4": 0.01
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-te-IN",
+    "language": "te-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "amount_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.97,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "డిసెంబర్ 28 లోగా రవి కి ₹1,499 చెల్లించండి."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Is every monetary amount in the source preserved in the output?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 32.59499999876425,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9625,
+            "probabilities": {
+              "none": 0.97,
+              "number_or_date": 0.0075,
+              "name": 0.0075,
+              "meaning": 0.0075,
+              "other": 0.0075
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.575,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.485,
+              "1": 0.485,
+              "2": 0.01,
+              "3": 0.01,
+              "4": 0.01
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-te-IN",
+    "language": "te-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "main_problem",
+      "question_type": "choice",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.9625,
+        "probabilities": {
+          "none": 0.97,
+          "number_or_date": 0.0075,
+          "name": 0.0075,
+          "meaning": 0.0075,
+          "other": 0.0075
+        }
+      },
+      "acceptable_answers": [
+        "none"
+      ],
+      "acceptable_probability": 0.97,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "డిసెంబర్ 28 లోగా రవి కి ₹1,499 చెల్లించండి."
+      },
+      "question": {
+        "type": "choice",
+        "instructions": "What is the main problem with the output, compared with the source or ground truth?",
+        "criteria": {
+          "none": "No meaningful problem",
+          "number_or_date": "A number, amount or date is wrong or missing",
+          "name": "A person, place or organization is wrong or missing",
+          "meaning": "The meaning is changed",
+          "other": "Another problem"
+        }
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 32.59499999876425,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9625,
+            "probabilities": {
+              "none": 0.97,
+              "number_or_date": 0.0075,
+              "name": 0.0075,
+              "meaning": 0.0075,
+              "other": 0.0075
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.575,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.485,
+              "1": 0.485,
+              "2": 0.01,
+              "3": 0.01,
+              "4": 0.01
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-te-IN",
+    "language": "te-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "severity",
+      "question_type": "score",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "score",
+        "score": 0.575,
+        "confidence": 0.5,
+        "legend": {
+          "0": "no errors",
+          "1": "cosmetic",
+          "2": "minor",
+          "3": "major",
+          "4": "critical"
+        },
+        "probabilities": {
+          "0": 0.485,
+          "1": 0.485,
+          "2": 0.01,
+          "3": 0.01,
+          "4": 0.01
+        }
+      },
+      "acceptable_answers": [
+        "0",
+        "1"
+      ],
+      "acceptable_probability": 0.97,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "డిసెంబర్ 28 లోగా రవి కి ₹1,499 చెల్లించండి."
+      },
+      "question": {
+        "type": "score",
+        "instructions": "How severe are the errors in the output?",
+        "criteria": [
+          "no errors",
+          "cosmetic",
+          "minor",
+          "major",
+          "critical"
+        ]
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 32.59499999876425,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.97
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9625,
+            "probabilities": {
+              "none": 0.97,
+              "number_or_date": 0.0075,
+              "name": 0.0075,
+              "meaning": 0.0075,
+              "other": 0.0075
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.575,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.485,
+              "1": 0.485,
+              "2": 0.01,
+              "3": 0.01,
+              "4": 0.01
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "intent_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.95,
+      "prism_route": "auto_pass",
+      "route": "human_review",
+      "failed_checks": [
+        "numeric_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "டிசம்பர் 28 க்குள் ரவி க்கு ₹1,999 செலுத்தவும்."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Does the translation preserve the original intent of the source text?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 7.827800000086427,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9375,
+            "probabilities": {
+              "none": 0.95,
+              "number_or_date": 0.0125,
+              "name": 0.0125,
+              "meaning": 0.0125,
+              "other": 0.0125
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.625,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.475,
+              "1": 0.475,
+              "2": 0.016667,
+              "3": 0.016667,
+              "4": 0.016667
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "amount_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.95,
+      "prism_route": "auto_pass",
+      "route": "human_review",
+      "failed_checks": [
+        "numeric_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "டிசம்பர் 28 க்குள் ரவி க்கு ₹1,999 செலுத்தவும்."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Is every monetary amount in the source preserved in the output?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 7.827800000086427,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9375,
+            "probabilities": {
+              "none": 0.95,
+              "number_or_date": 0.0125,
+              "name": 0.0125,
+              "meaning": 0.0125,
+              "other": 0.0125
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.625,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.475,
+              "1": 0.475,
+              "2": 0.016667,
+              "3": 0.016667,
+              "4": 0.016667
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "main_problem",
+      "question_type": "choice",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.9375,
+        "probabilities": {
+          "none": 0.95,
+          "number_or_date": 0.0125,
+          "name": 0.0125,
+          "meaning": 0.0125,
+          "other": 0.0125
+        }
+      },
+      "acceptable_answers": [
+        "none"
+      ],
+      "acceptable_probability": 0.95,
+      "prism_route": "auto_pass",
+      "route": "human_review",
+      "failed_checks": [
+        "numeric_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "டிசம்பர் 28 க்குள் ரவி க்கு ₹1,999 செலுத்தவும்."
+      },
+      "question": {
+        "type": "choice",
+        "instructions": "What is the main problem with the output, compared with the source or ground truth?",
+        "criteria": {
+          "none": "No meaningful problem",
+          "number_or_date": "A number, amount or date is wrong or missing",
+          "name": "A person, place or organization is wrong or missing",
+          "meaning": "The meaning is changed",
+          "other": "Another problem"
+        }
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 7.827800000086427,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9375,
+            "probabilities": {
+              "none": 0.95,
+              "number_or_date": 0.0125,
+              "name": 0.0125,
+              "meaning": 0.0125,
+              "other": 0.0125
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.625,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.475,
+              "1": 0.475,
+              "2": 0.016667,
+              "3": 0.016667,
+              "4": 0.016667
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-ta-IN",
+    "language": "ta-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "severity",
+      "question_type": "score",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "score",
+        "score": 0.625,
+        "confidence": 0.5,
+        "legend": {
+          "0": "no errors",
+          "1": "cosmetic",
+          "2": "minor",
+          "3": "major",
+          "4": "critical"
+        },
+        "probabilities": {
+          "0": 0.475,
+          "1": 0.475,
+          "2": 0.016667,
+          "3": 0.016667,
+          "4": 0.016667
+        }
+      },
+      "acceptable_answers": [
+        "0",
+        "1"
+      ],
+      "acceptable_probability": 0.95,
+      "prism_route": "auto_pass",
+      "route": "human_review",
+      "failed_checks": [
+        "numeric_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "டிசம்பர் 28 க்குள் ரவி க்கு ₹1,999 செலுத்தவும்."
+      },
+      "question": {
+        "type": "score",
+        "instructions": "How severe are the errors in the output?",
+        "criteria": [
+          "no errors",
+          "cosmetic",
+          "minor",
+          "major",
+          "critical"
+        ]
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 7.827800000086427,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.95
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.9375,
+            "probabilities": {
+              "none": 0.95,
+              "number_or_date": 0.0125,
+              "name": 0.0125,
+              "meaning": 0.0125,
+              "other": 0.0125
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 0.625,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.475,
+              "1": 0.475,
+              "2": 0.016667,
+              "3": 0.016667,
+              "4": 0.016667
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-mr-IN",
+    "language": "mr-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "intent_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.6
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.6,
+      "prism_route": "human_review",
+      "route": "human_review",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "28 डिसेंबरपर्यंत रवी ला ₹1,499 द्या."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Does the translation preserve the original intent of the source text?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 12.087299999620882,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.5,
+            "probabilities": {
+              "none": 0.6,
+              "number_or_date": 0.1,
+              "name": 0.1,
+              "meaning": 0.1,
+              "other": 0.1
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 1.5,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.3,
+              "1": 0.3,
+              "2": 0.133333,
+              "3": 0.133333,
+              "4": 0.133333
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-mr-IN",
+    "language": "mr-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "amount_preserved",
+      "question_type": "noul",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "noul",
+        "noul": 0.6
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.6,
+      "prism_route": "human_review",
+      "route": "human_review",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "28 डिसेंबरपर्यंत रवी ला ₹1,499 द्या."
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Is every monetary amount in the source preserved in the output?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 12.087299999620882,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.5,
+            "probabilities": {
+              "none": 0.6,
+              "number_or_date": 0.1,
+              "name": 0.1,
+              "meaning": 0.1,
+              "other": 0.1
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 1.5,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.3,
+              "1": 0.3,
+              "2": 0.133333,
+              "3": 0.133333,
+              "4": 0.133333
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-mr-IN",
+    "language": "mr-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "main_problem",
+      "question_type": "choice",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.5,
+        "probabilities": {
+          "none": 0.6,
+          "number_or_date": 0.1,
+          "name": 0.1,
+          "meaning": 0.1,
+          "other": 0.1
+        }
+      },
+      "acceptable_answers": [
+        "none"
+      ],
+      "acceptable_probability": 0.6,
+      "prism_route": "human_review",
+      "route": "human_review",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "28 डिसेंबरपर्यंत रवी ला ₹1,499 द्या."
+      },
+      "question": {
+        "type": "choice",
+        "instructions": "What is the main problem with the output, compared with the source or ground truth?",
+        "criteria": {
+          "none": "No meaningful problem",
+          "number_or_date": "A number, amount or date is wrong or missing",
+          "name": "A person, place or organization is wrong or missing",
+          "meaning": "The meaning is changed",
+          "other": "Another problem"
+        }
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 12.087299999620882,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.5,
+            "probabilities": {
+              "none": 0.6,
+              "number_or_date": 0.1,
+              "name": 0.1,
+              "meaning": 0.1,
+              "other": 0.1
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 1.5,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.3,
+              "1": 0.3,
+              "2": 0.133333,
+              "3": 0.133333,
+              "4": 0.133333
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-mr-IN",
+    "language": "mr-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "severity",
+      "question_type": "score",
+      "upstream_product": "mayura",
+      "answer": {
+        "type": "score",
+        "score": 1.5,
+        "confidence": 0.5,
+        "legend": {
+          "0": "no errors",
+          "1": "cosmetic",
+          "2": "minor",
+          "3": "major",
+          "4": "critical"
+        },
+        "probabilities": {
+          "0": 0.3,
+          "1": 0.3,
+          "2": 0.133333,
+          "3": 0.133333,
+          "4": 0.133333
+        }
+      },
+      "acceptable_answers": [
+        "0",
+        "1"
+      ],
+      "acceptable_probability": 0.6,
+      "prism_route": "human_review",
+      "route": "human_review",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "source_text": "Pay ₹1,499 to Ravi by 28 December.",
+        "translated_text": "28 डिसेंबरपर्यंत रवी ला ₹1,499 द्या."
+      },
+      "question": {
+        "type": "score",
+        "instructions": "How severe are the errors in the output?",
+        "criteria": [
+          "no errors",
+          "cosmetic",
+          "minor",
+          "major",
+          "critical"
+        ]
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 12.087299999620882,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "intent_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "amount_preserved": {
+            "type": "noul",
+            "noul": 0.6
+          },
+          "main_problem": {
+            "type": "choice",
+            "choice": "none",
+            "confidence": 0.5,
+            "probabilities": {
+              "none": 0.6,
+              "number_or_date": 0.1,
+              "name": 0.1,
+              "meaning": 0.1,
+              "other": 0.1
+            }
+          },
+          "severity": {
+            "type": "score",
+            "score": 1.5,
+            "confidence": 0.5,
+            "legend": {
+              "0": "no errors",
+              "1": "cosmetic",
+              "2": "minor",
+              "3": "major",
+              "4": "critical"
+            },
+            "probabilities": {
+              "0": 0.3,
+              "1": 0.3,
+              "2": 0.133333,
+              "3": 0.133333,
+              "4": 0.133333
+            }
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-good.pdf",
+    "language": "en-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "invoice_total_agrees",
+      "question_type": "noul",
+      "upstream_product": "document_ai",
+      "answer": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.98,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "expected": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "2026-12-28",
+          "seller": "Fixture Traders",
+          "total": 1499,
+          "po_number": null
+        },
+        "result": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "28 December 2026",
+          "seller": "FIXTURE TRADERS",
+          "total": "₹1,499.00",
+          "po_number": null
+        }
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Does the extracted invoice total agree with the ground truth?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 5.069900000307825,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "invoice_total_agrees": {
+            "type": "noul",
+            "noul": 0.98
+          },
+          "needs_human_review": {
+            "type": "noul",
+            "noul": 0.02
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-good.pdf",
+    "language": "en-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "needs_human_review",
+      "question_type": "noul",
+      "upstream_product": "document_ai",
+      "answer": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "acceptable_answers": [
+        "no"
+      ],
+      "acceptable_probability": 0.98,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "expected": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "2026-12-28",
+          "seller": "Fixture Traders",
+          "total": 1499,
+          "po_number": null
+        },
+        "result": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "28 December 2026",
+          "seller": "FIXTURE TRADERS",
+          "total": "₹1,499.00",
+          "po_number": null
+        }
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Should this record be escalated for human review?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 5.069900000307825,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "invoice_total_agrees": {
+            "type": "noul",
+            "noul": 0.98
+          },
+          "needs_human_review": {
+            "type": "noul",
+            "noul": 0.02
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-wrong-total.pdf",
+    "language": "en-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "invoice_total_agrees",
+      "question_type": "noul",
+      "upstream_product": "document_ai",
+      "answer": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.03,
+      "prism_route": "fail",
+      "route": "fail",
+      "failed_checks": [
+        "extraction_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "expected": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "2026-12-28",
+          "seller": "Fixture Traders",
+          "total": 1499,
+          "po_number": null
+        },
+        "result": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "28/12/2026",
+          "seller": "Fixture Traders",
+          "total": "₹14,990",
+          "po_number": null
+        }
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Does the extracted invoice total agree with the ground truth?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 3.9816999997128733,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "invoice_total_agrees": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "needs_human_review": {
+            "type": "noul",
+            "noul": 0.97
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-wrong-total.pdf",
+    "language": "en-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "needs_human_review",
+      "question_type": "noul",
+      "upstream_product": "document_ai",
+      "answer": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "acceptable_answers": [
+        "no"
+      ],
+      "acceptable_probability": 0.03,
+      "prism_route": "fail",
+      "route": "fail",
+      "failed_checks": [
+        "extraction_exact_match"
+      ],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "expected": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "2026-12-28",
+          "seller": "Fixture Traders",
+          "total": 1499,
+          "po_number": null
+        },
+        "result": {
+          "invoice_number": "FIX/001",
+          "invoice_date": "28/12/2026",
+          "seller": "Fixture Traders",
+          "total": "₹14,990",
+          "po_number": null
+        }
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Should this record be escalated for human review?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 3.9816999997128733,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "invoice_total_agrees": {
+            "type": "noul",
+            "noul": 0.03
+          },
+          "needs_human_review": {
+            "type": "noul",
+            "noul": 0.97
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase1",
+    "source_file": "offline_fixture.json",
+    "product": "prism",
+    "capability": "decision",
+    "input_id": "fixture-stt",
+    "language": "hi-IN",
+    "evaluation_type": "review_routing",
+    "metrics": {
+      "question_id": "date_preserved",
+      "question_type": "noul",
+      "upstream_product": "saaras",
+      "answer": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "acceptable_answers": [
+        "yes"
+      ],
+      "acceptable_probability": 0.99,
+      "prism_route": "auto_pass",
+      "route": "auto_pass",
+      "failed_checks": [],
+      "thresholds": {
+        "pass_at": 0.9,
+        "fail_at": 0.1
+      }
+    },
+    "status": "completed",
+    "mode": "offline_fixture",
+    "evidence": {
+      "state": {
+        "reference": "मीटिंग 28 डिसेंबर को है",
+        "transcript": "मीटिंग 28 डिसेंबर को है"
+      },
+      "question": {
+        "type": "noul",
+        "instructions": "Is every date in the source preserved in the output?"
+      },
+      "metadata": {
+        "model": "sarvam-prism"
+      },
+      "latency_ms": 2.7328000014676945,
+      "error": null,
+      "raw": {
+        "model": "sarvam-prism",
+        "answers": {
+          "date_preserved": {
+            "type": "noul",
+            "noul": 0.99
+          }
+        },
+        "usage": {}
+      }
+    }
+  },
+  {
+    "phase": "phase2",
+    "source_file": "live_smoke_dictate.json",
+    "product": "dictate",
+    "capability": "transcribe",
+    "input_id": "synthetic_dictate_hi_en",
+    "language": "hi-IN",
+    "evaluation_type": "transcription_accuracy",
+    "metrics": {
+      "model": "dictate-v1-2026-11-11",
+      "latency_ms": 1360.3547000002436,
+      "request_id": "20261228_73b7a403-3d50-41d8-a79e-49576862bd8c",
+      "degraded": null,
+      "usage": {
+        "audio_duration_s": 4.693,
+        "words": 12
+      },
+      "error_kind": null,
+      "wer": 0.15384615384615385,
+      "cer": 0.10714285714285714,
+      "numeric_accuracy": 1.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "text_wer": 0.15384615384615385,
+      "text_cer": 0.10714285714285714,
+      "text_numeric_accuracy": 1.0,
+      "text_numeric_precision": 1.0,
+      "text_numeric_recall": 1.0,
+      "text_numeric_f1": 1.0,
+      "text_numeric_exact_match": true,
+      "text_numeric_reference_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "text_numeric_hypothesis_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      }
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "reference": "आपका order 25 December को deliver होगा और total amount 1499 रुपये है।",
+      "transcript": "आपका order 25 December को deliver होगा और total amount ₹1499 है।",
+      "text": "आपका order 25 December को deliver होगा और total amount ₹1499 है।",
+      "metadata": {
+        "request_id": "20261228_73b7a403-3d50-41d8-a79e-49576862bd8c",
+        "model": "dictate-v1-2026-11-11",
+        "mode": "codemix",
+        "language": "hi-IN",
+        "detected_language": "hi-IN",
+        "degraded": null,
+        "corrections": [],
+        "usage": {
+          "audio_duration_s": 4.693,
+          "words": 12
+        },
+        "output": null
+      },
+      "latency_ms": 1360.3547000002436,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase2",
+    "source_file": "live_smoke_token_factory.json",
+    "product": "token_factory",
+    "capability": "chat",
+    "input_id": "smoke-hi-en-numeric",
+    "language": "hi-IN",
+    "evaluation_type": "numeric_preservation",
+    "metrics": {
+      "model": "sarvam-105b",
+      "latency_ms": 3905.002500001501,
+      "request_id": "20261228_74226fd3-1d08-4219-be19-35f81d3d4c5d",
+      "finish_reason": "stop",
+      "usage": {},
+      "error_kind": null,
+      "numeric_accuracy": 1.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "prompt": "इस sentence को formal Hindi में लिखिए। Date और amount मत बदलिए, और सिर्फ़ नया sentence लिखिए:\nमेरा order 28 December को deliver होगा और total amount ₹1,499 है।",
+      "reference": "मेरा order 28 December को deliver होगा और total amount ₹1,499 है।",
+      "text": "\nमेरा आदेश 28 December को वितरित किया जाएगा और कुल राशि ₹1,499 है।",
+      "metadata": {
+        "request_id": "20261228_74226fd3-1d08-4219-be19-35f81d3d4c5d",
+        "model": "sarvam-105b",
+        "response_model": "sarvam-105b",
+        "finish_reason": "stop",
+        "usage": {},
+        "temperature": 0.0,
+        "seed": null,
+        "response_format": null
+      },
+      "latency_ms": 3905.002500001501,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase2",
+    "source_file": "live_smoke_token_factory.json",
+    "product": "token_factory",
+    "capability": "chat",
+    "input_id": "smoke-hi-en-numeric",
+    "language": "hi-IN",
+    "evaluation_type": "numeric_preservation",
+    "metrics": {
+      "model": "gemma4",
+      "latency_ms": 795.470999999452,
+      "request_id": "20261228_c6a08268-0a81-4229-b56f-5d92e4823ca5",
+      "finish_reason": "stop",
+      "usage": {},
+      "error_kind": null,
+      "numeric_accuracy": 1.0,
+      "numeric_precision": 1.0,
+      "numeric_recall": 1.0,
+      "numeric_f1": 1.0,
+      "numeric_exact_match": true,
+      "numeric_reference_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      },
+      "numeric_hypothesis_entities": {
+        "DATE:12-28": 1,
+        "INR:1499": 1
+      }
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "prompt": "इस sentence को formal Hindi में लिखिए। Date और amount मत बदलिए, और सिर्फ़ नया sentence लिखिए:\nमेरा order 28 December को deliver होगा और total amount ₹1,499 है।",
+      "reference": "मेरा order 28 December को deliver होगा और total amount ₹1,499 है।",
+      "text": "मेरा ऑर्डर 28 दिसंबर को डिलीवर होगा और कुल राशि ₹1,499 है।",
+      "metadata": {
+        "request_id": "20261228_c6a08268-0a81-4229-b56f-5d92e4823ca5",
+        "model": "gemma4",
+        "response_model": "gemma4",
+        "finish_reason": "stop",
+        "usage": {},
+        "temperature": 0.0,
+        "seed": null,
+        "response_format": null
+      },
+      "latency_ms": 795.470999999452,
+      "error": null
+    }
+  },
+  {
+    "phase": "phase3",
+    "source_file": "live_smoke_voice_agents.json",
+    "product": "voice_agents",
+    "capability": "conversation",
+    "input_id": "synthetic_dictate_hi_en",
+    "language": "hi-IN",
+    "evaluation_type": "numeric_preservation",
+    "metrics": {
+      "interaction_id": "20261228/1cd58eb0-19:39:40-aw1d8b30",
+      "agent_version": null,
+      "completion": "server_disconnected",
+      "latency_ms": 22318.175400003383,
+      "session_ms": 32111.499799997546,
+      "error_kind": null,
+      "error_status_code": null,
+      "error_code": null,
+      "failed_step": null,
+      "expected_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "heard_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "not_scored": null,
+      "numeric_precision": 0.0,
+      "numeric_recall": 0.0,
+      "numeric_f1": 0.0,
+      "numeric_exact_match": false,
+      "preserved_entities": {},
+      "missing_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "unexpected_entities": {}
+    },
+    "status": "completed",
+    "mode": "live",
+    "evidence": {
+      "reference": "आपका order 25 December को deliver होगा और total amount 1499 रुपये है।",
+      "user_transcript": "आपका ऑर्डर 25 दिसंबर को डिलीवर होगा और टोटल अमाउंट 1499 रुपये है।",
+      "agent_transcript": "अच्छा, तो आपका order पच्चीस दिसंबर को deliver होगा और total amount एक हज़ार चार सौ निन्यानवे रुपये है। क्या मैंने ये दोनों details सही सुनी हैं?",
+      "greeting": null,
+      "interaction_id": "20261228/1cd58eb0-19:39:40-aw1d8b30",
+      "completion": "server_disconnected",
+      "latency_ms": 22318.175400003383,
+      "session_ms": 32111.499799997546,
+      "metadata": {
+        "agent_version": null,
+        "interaction_type": "call",
+        "audio": {
+          "sample_rate": 16000,
+          "source_sample_rate": 22050,
+          "duration_s": 4.693333333333333
+        },
+        "audio_chunks_received": 288,
+        "audio_bytes_received": 900800,
+        "call_leading_silence_s": 4.5,
+        "leading_silence_chunks_sent": 225,
+        "speech_chunks_sent": 235,
+        "trailing_silence_chunks_sent": 25,
+        "audio_chunks_sent": 485,
+        "audio_bytes_sent": 310186,
+        "silence_chunks_sent": 25,
+        "close_code": 1000,
+        "close_reason": null,
+        "malformed_messages": 0,
+        "events": [
+          {
+            "type": "call_audio.started",
+            "at_ms": 2061.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 2429.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 2537.2
+          },
+          {
+            "type": "server.action.interaction_connected",
+            "at_ms": 2629.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 2783.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 2845.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 2996.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3045.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3157.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3236.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3346.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3462.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3546.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3865.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3865.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3865.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 3984.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4065.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4149.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4299.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4342.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4445.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4543.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4641.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4741.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4861.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 4967.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5080.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5198.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5319.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5346.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5461.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5551.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5655.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5748.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5884.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 5949.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6100.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6146.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6258.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6422.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6542.4
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 6562.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6662.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6751.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6859.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 6955.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7093.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7185.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7337.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7386.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7489.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7663.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7682.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7868.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7887.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 7988.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8092.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8198.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8302.5
+          },
+          {
+            "type": "call_audio.speech_started",
+            "at_ms": 8447.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8447.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8524.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8619.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8701.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 8798.2
+          },
+          {
+            "type": "server.event.user_interrupt",
+            "at_ms": 8926.9
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 8999.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9105.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9200.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9320.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9440.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9523.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9625.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9706.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9796.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9902.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 9999.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10105.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10207.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10303.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10435.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10516.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10644.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10761.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10882.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 10908.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11019.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11121.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11247.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11381.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11428.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11508.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11782.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11782.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 11846.3
+          },
+          {
+            "type": "server.event.user_interrupt",
+            "at_ms": 11955.8
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 12119.4
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 12208.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12303.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12392.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12472.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12581.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12722.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12783.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 12898.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13020.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13083.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13245.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13350.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13408.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13538.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13658.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13682.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13785.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 13882.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14060.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14175.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14231.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14328.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14479.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14540.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14621.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14700.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14857.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14889.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 14991.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15101.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15194.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15313.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15394.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15500.1
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 15605.5
+          },
+          {
+            "type": "transcript.user",
+            "at_ms": 15703.3
+          },
+          {
+            "type": "call_audio.completed",
+            "at_ms": 15792.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15813.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 15905.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16000.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16099.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16198.5
+          },
+          {
+            "type": "transcript.bot",
+            "at_ms": 16300.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16421.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16541.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16630.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16710.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16804.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 16953.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17002.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17108.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17210.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17312.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17416.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17517.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17621.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17862.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17862.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 17961.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18023.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18117.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18217.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18320.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18421.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18525.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18621.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18752.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18873.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 18974.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19101.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19191.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19291.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19323.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19490.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19548.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19629.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19778.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19853.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 19949.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20050.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20153.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20261.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20409.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20531.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20551.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20659.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20754.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20911.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 20961.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21135.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21164.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21265.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21376.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21459.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21563.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21662.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21857.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21864.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 21979.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22089.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22180.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22302.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22362.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22466.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22645.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22666.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22811.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22879.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 22971.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23081.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23192.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23307.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23531.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23531.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23575.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23685.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23787.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23891.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 23995.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24085.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24215.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24278.9
+          },
+          {
+            "type": "audio.completed",
+            "at_ms": 24379.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24484.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24629.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24776.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24874.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 24887.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25003.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25128.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25187.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25302.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25388.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25495.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25667.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25765.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25801.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 25895.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26080.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26095.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26201.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26305.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26395.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26507.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26610.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26706.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26853.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 26941.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27002.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27104.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27216.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27306.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27407.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27524.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27644.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27727.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27795.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 27922.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28023.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28110.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28227.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28305.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28407.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28509.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28686.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28710.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28862.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 28982.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29070.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29123.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29227.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29326.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29451.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29531.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29628.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29726.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29829.2
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 29945.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30044.9
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30151.8
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30305.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30342.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30435.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30747.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30747.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30747.4
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30840.6
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 30941.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31060.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31141.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31260.0
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31347.3
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31444.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31555.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31644.5
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31748.7
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31866.1
+          },
+          {
+            "type": "audio.pending",
+            "at_ms": 31982.4
+          },
+          {
+            "type": "disconnected",
+            "at_ms": 32111.4
+          }
+        ],
+        "failed_step": null,
+        "error_code": null
+      },
+      "error": null,
+      "execution_mode": "live"
+    }
+  }
+]

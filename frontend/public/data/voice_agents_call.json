@@ -1,0 +1,1268 @@
+{
+  "record": {
+    "product": "voice_agents",
+    "capability": "conversation",
+    "input_id": "synthetic_dictate_hi_en",
+    "language": "hi-IN",
+    "evaluation_type": "numeric_preservation",
+    "metrics": {
+      "interaction_id": "20261228/1cd58eb0-19:39:40-aw1d8b30",
+      "agent_version": null,
+      "completion": "server_disconnected",
+      "latency_ms": 22318.175400003383,
+      "session_ms": 32111.499799997546,
+      "error_kind": null,
+      "error_status_code": null,
+      "error_code": null,
+      "failed_step": null,
+      "expected_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "heard_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "not_scored": null,
+      "numeric_precision": 0.0,
+      "numeric_recall": 0.0,
+      "numeric_f1": 0.0,
+      "numeric_exact_match": false,
+      "preserved_entities": {},
+      "missing_entities": {
+        "DATE:12-25": 1,
+        "INR:1499": 1
+      },
+      "unexpected_entities": {}
+    },
+    "status": "completed",
+    "evidence_path": "evidence/live_smoke_voice_agents/001.json",
+    "mode": "live"
+  },
+  "evidence": {
+    "reference": "आपका order 25 December को deliver होगा और total amount 1499 रुपये है।",
+    "user_transcript": "आपका ऑर्डर 25 दिसंबर को डिलीवर होगा और टोटल अमाउंट 1499 रुपये है।",
+    "agent_transcript": "अच्छा, तो आपका order पच्चीस दिसंबर को deliver होगा और total amount एक हज़ार चार सौ निन्यानवे रुपये है। क्या मैंने ये दोनों details सही सुनी हैं?",
+    "greeting": null,
+    "interaction_id": "20261228/1cd58eb0-19:39:40-aw1d8b30",
+    "completion": "server_disconnected",
+    "latency_ms": 22318.175400003383,
+    "session_ms": 32111.499799997546,
+    "metadata": {
+      "agent_version": null,
+      "interaction_type": "call",
+      "audio": {
+        "sample_rate": 16000,
+        "source_sample_rate": 22050,
+        "duration_s": 4.693333333333333
+      },
+      "audio_chunks_received": 288,
+      "audio_bytes_received": 900800,
+      "call_leading_silence_s": 4.5,
+      "leading_silence_chunks_sent": 225,
+      "speech_chunks_sent": 235,
+      "trailing_silence_chunks_sent": 25,
+      "audio_chunks_sent": 485,
+      "audio_bytes_sent": 310186,
+      "silence_chunks_sent": 25,
+      "close_code": 1000,
+      "close_reason": null,
+      "malformed_messages": 0,
+      "events": [
+        {
+          "type": "call_audio.started",
+          "at_ms": 2061.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 2429.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 2537.2
+        },
+        {
+          "type": "server.action.interaction_connected",
+          "at_ms": 2629.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 2783.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 2845.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 2996.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3045.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3157.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3236.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3346.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3462.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3546.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3865.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3865.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3865.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 3984.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4065.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4149.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4299.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4342.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4445.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4543.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4641.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4741.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4861.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 4967.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5080.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5198.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5319.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5346.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5461.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5551.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5655.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5748.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5884.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 5949.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6100.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6146.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6258.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6422.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6542.4
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 6562.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6662.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6751.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6859.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 6955.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7093.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7185.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7337.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7386.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7489.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7663.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7682.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7868.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7887.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 7988.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8092.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8198.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8302.5
+        },
+        {
+          "type": "call_audio.speech_started",
+          "at_ms": 8447.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8447.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8524.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8619.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8701.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 8798.2
+        },
+        {
+          "type": "server.event.user_interrupt",
+          "at_ms": 8926.9
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 8999.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9105.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9200.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9320.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9440.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9523.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9625.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9706.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9796.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9902.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 9999.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10105.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10207.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10303.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10435.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10516.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10644.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10761.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10882.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 10908.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11019.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11121.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11247.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11381.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11428.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11508.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11782.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11782.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 11846.3
+        },
+        {
+          "type": "server.event.user_interrupt",
+          "at_ms": 11955.8
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 12119.4
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 12208.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12303.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12392.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12472.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12581.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12722.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12783.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 12898.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13020.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13083.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13245.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13350.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13408.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13538.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13658.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13682.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13785.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 13882.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14060.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14175.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14231.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14328.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14479.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14540.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14621.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14700.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14857.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14889.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 14991.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15101.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15194.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15313.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15394.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15500.1
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 15605.5
+        },
+        {
+          "type": "transcript.user",
+          "at_ms": 15703.3
+        },
+        {
+          "type": "call_audio.completed",
+          "at_ms": 15792.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15813.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 15905.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16000.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16099.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16198.5
+        },
+        {
+          "type": "transcript.bot",
+          "at_ms": 16300.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16421.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16541.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16630.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16710.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16804.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 16953.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17002.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17108.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17210.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17312.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17416.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17517.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17621.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17862.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17862.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 17961.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18023.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18117.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18217.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18320.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18421.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18525.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18621.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18752.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18873.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 18974.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19101.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19191.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19291.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19323.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19490.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19548.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19629.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19778.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19853.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 19949.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20050.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20153.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20261.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20409.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20531.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20551.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20659.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20754.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20911.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 20961.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21135.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21164.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21265.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21376.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21459.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21563.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21662.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21857.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21864.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 21979.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22089.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22180.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22302.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22362.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22466.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22645.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22666.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22811.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22879.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 22971.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23081.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23192.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23307.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23531.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23531.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23575.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23685.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23787.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23891.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 23995.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24085.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24215.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24278.9
+        },
+        {
+          "type": "audio.completed",
+          "at_ms": 24379.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24484.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24629.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24776.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24874.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 24887.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25003.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25128.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25187.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25302.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25388.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25495.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25667.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25765.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25801.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 25895.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26080.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26095.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26201.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26305.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26395.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26507.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26610.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26706.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26853.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 26941.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27002.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27104.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27216.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27306.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27407.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27524.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27644.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27727.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27795.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 27922.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28023.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28110.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28227.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28305.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28407.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28509.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28686.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28710.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28862.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 28982.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29070.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29123.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29227.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29326.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29451.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29531.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29628.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29726.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29829.2
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 29945.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30044.9
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30151.8
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30305.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30342.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30435.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30747.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30747.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30747.4
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30840.6
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 30941.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31060.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31141.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31260.0
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31347.3
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31444.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31555.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31644.5
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31748.7
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31866.1
+        },
+        {
+          "type": "audio.pending",
+          "at_ms": 31982.4
+        },
+        {
+          "type": "disconnected",
+          "at_ms": 32111.4
+        }
+      ],
+      "failed_step": null,
+      "error_code": null
+    },
+    "error": null,
+    "execution_mode": "live"
+  },
+  "audio_url": "/audio/voice_agents/synthetic_dictate_hi_en.wav"
+}

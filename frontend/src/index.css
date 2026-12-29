@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: 17 19 24;
+  --color-surface: 25 29 36;
+  --color-elevated: 32 38 48;
+  --color-primary: 245 243 238;
+  --color-secondary: 164 169 179;
+  --color-accent: 230 184 92;
+  --color-success: 99 201 149;
+  --color-warning: 233 168 74;
+  --color-danger: 228 119 119;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: 250 248 245;
+  --color-surface: 255 255 255;
+  --color-elevated: 243 239 232;
+  --color-primary: 20 23 31;
+  --color-secondary: 82 88 102;
+  --color-accent: 184 121 26;
+  --color-success: 22 128 74;
+  --color-warning: 180 105 14;
+  --color-danger: 185 56 56;
+}
+
+@layer base {
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-primary));
+  }
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Light-theme overrides for explicit dark-hex utilities */
+[data-theme="light"] .text-\[\#F5F3EE\] {
+  color: #14171F;
+}
+[data-theme="light"] .text-\[\#A4A9B3\] {
+  color: #525866;
+}
+[data-theme="light"] .text-\[\#E6B85C\] {
+  color: #B8791A;
+}
+[data-theme="light"] .bg-\[\#151921\] {
+  background-color: #FFFFFF;
+}
+[data-theme="light"] .hover\:bg-\[\#1A1F2A\]:hover {
+  background-color: #F7F3EC;
+}
+[data-theme="light"] .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+[data-theme="light"] .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+[data-theme="light"] .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .bg-white\/15 {
+  background-color: rgba(15, 23, 42, 0.15);
+}
+[data-theme="light"] .bg-white\/25,
+[data-theme="light"] .text-white\/25 {
+  color: rgba(15, 23, 42, 0.25);
+}
+[data-theme="light"] .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+[data-theme="light"] .hover\:border-white\/20:hover {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+[data-theme="light"] .bg-\[\#E6B85C\]\/10 {
+  background-color: rgba(217, 155, 38, 0.12);
+}
+[data-theme="light"] .border-\[\#E6B85C\]\/25 {
+  border-color: rgba(184, 121, 26, 0.30);
+}
+[data-theme="light"] .group:hover .group-hover\:bg-\[\#E6B85C\]\/20 {
+  background-color: rgba(217, 155, 38, 0.20);
+}
+[data-theme="light"] .group:hover .group-hover\:border-\[\#E6B85C\]\/50,
+[data-theme="light"] .hover\:border-\[\#E6B85C\]\/60:hover,
+[data-theme="light"] .hover\:border-\[\#E6B85C\]\/50:hover {
+  border-color: rgba(184, 121, 26, 0.55);
+}
+[data-theme="light"] .group:hover .group-hover\:text-\[\#E6B85C\] {
+  color: #B8791A;
+}
+[data-theme="light"] .group:hover .group-hover\:text-\[\#E6B85C\] svg {
+  color: #B8791A;
+}
+[data-theme="light"] .hover\:text-\[\#F5F3EE\]:hover {
+  color: #14171F;
+}
+[data-theme="light"] .hover\:shadow-black\/30:hover {
+  --tw-shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 136, 152, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 136, 152, 0.55);
+}
