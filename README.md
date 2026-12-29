@@ -13,7 +13,11 @@
 **Live Evaluation Console:** [bhashabench.vercel.app](https://bhashabench.vercel.app/)  
 **Source Code:** [github.com/Rerishabh/bhashabench](https://github.com/Rerishabh/bhashabench)
 
-**Demo Video:** [youtu.be/OJ07n9KmQug](https://youtu.be/OJ07n9KmQug)
+**Demo Video:** [Watch the BhashaBench Demo](https://youtu.be/OJ07n9KmQug)
+
+[![BhashaBench Demo Video](https://img.youtube.com/vi/OJ07n9KmQug/maxresdefault.jpg)](https://www.youtube.com/watch?v=OJ07n9KmQug)
+
+*Click the thumbnail to watch the complete BhashaBench demonstration on YouTube.*
 
 **Sarvam Year-End Hackathon 2026**  
 **Track:** Beta Testers  
@@ -24,6 +28,42 @@ BhashaBench is an open-source, reproducible evaluation platform for Indian-langu
 It combines deterministic evaluation metrics, isolated Sarvam AI integrations, multilingual speech experiments, numeric-preservation analysis, and interactive evidence exploration.
 
 The objective is simple: make multilingual AI performance measurable beyond a single broad accuracy score.
+
+## Table of Contents
+
+- [Explore BhashaBench](#explore-bhashabench)
+- [Problem Statement](#problem-statement)
+- [Project Objectives](#project-objectives)
+- [Core Features](#core-features)
+- [Architecture](#architecture)
+  - [Deterministic Evaluation Engine](#1-deterministic-evaluation-engine)
+  - [Model Adapter Layer](#2-model-adapter-layer)
+  - [Benchmark and Workflow Layer](#3-benchmark-and-workflow-layer)
+  - [Shared Evaluation Records](#4-shared-evaluation-records)
+  - [Visualization](#5-visualization)
+- [Supported Evaluation Metrics](#supported-evaluation-metrics)
+- [Three-Way TTS Benchmark](#three-way-tts-benchmark)
+- [Multilingual TTS Pilot](#multilingual-tts-pilot)
+- [Numeric Preservation](#numeric-preservation)
+- [Sarvam AI Integrations](#sarvam-ai-integrations)
+  - [Phase 1: Translation, Document AI, and Prism](#phase-1-translation-document-ai-and-prism)
+  - [Phase 2: Token Factory and Dictate](#phase-2-token-factory-and-dictate)
+  - [Phase 3: Voice Agents](#phase-3-voice-agents)
+- [Integration Execution Modes](#integration-execution-modes)
+- [Hosted React Evaluation Console](#hosted-react-evaluation-console)
+- [Phase 3B: Content Studio](#phase-3b-content-studio)
+- [Static Evidence Export](#static-evidence-export)
+- [Repository Structure](#repository-structure)
+- [Local Installation](#local-installation)
+- [Environment Configuration](#environment-configuration)
+- [Running the Benchmark](#running-the-benchmark)
+- [API Reference](#api-reference)
+- [Testing and Verification](#testing-and-verification)
+- [Security and Data Handling](#security-and-data-handling)
+- [Known Limitations](#known-limitations)
+- [Roadmap](#roadmap)
+- [Deployment](#deployment)
+- [License and Contributions](#license-and-contributions)
 
 ## Explore BhashaBench
 
