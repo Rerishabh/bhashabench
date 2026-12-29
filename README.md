@@ -5,7 +5,7 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam_AI-Integrations-6F42C1)
-![pytest](https://img.shields.io/badge/pytest-1219_reported_passes-0A9EDC?logo=pytest&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-offline_tests-0A9EDC?logo=pytest&logoColor=white)
 ![Benchmark](https://img.shields.io/badge/TTS_Configurations-3-2EA043)
 
 **Making Indian-language AI measurable.**
@@ -14,7 +14,6 @@
 **Source Code:** [github.com/Rerishabh/bhashabench](https://github.com/Rerishabh/bhashabench)
 
 **Demo Video:** [youtu.be/OJ07n9KmQug](https://youtu.be/OJ07n9KmQug)
-
 
 **Sarvam Year-End Hackathon 2026**  
 **Track:** Beta Testers  
@@ -46,6 +45,7 @@ You can:
 - Inspect Voice Agents CALL-mode transcripts and event timelines.
 - Compare raw and normalized Hindi number-word matching.
 - Browse integration evidence and engineering findings.
+- Prepare, validate, and export multilingual evaluation drafts through Content Studio.
 - Review documented limitations before using Sarvam AI integrations in your own application.
 
 The website does not make live Sarvam API requests. It displays previously generated and sanitized evidence.
@@ -152,28 +152,28 @@ The multilingual audio pilot specifically tests the nine languages beyond Hindi.
 BhashaBench separates evaluation logic from provider-specific integrations and visualization.
 
 ```text
-                    BhashaBench
+                     BhashaBench
                          |
-          +--------------+--------------+
-          |                             |
-     Python Repository             Hosted Website
-          |                             |
-  +-------+--------+             React + Vite
-  |                |                    |
+           +--------------+--------------+
+           |                             |
+      Python Repository             Hosted Website
+           |                             |
+   +-------+--------+             React + Vite
+   |                |                    |
 Evaluation      Sarvam AI          Static Evidence
 Engine          Adapters           JSON + WAV
-  |                |                    |
-  +-------+--------+                    |
-          |                             |
-   Benchmark Runners                    |
-          |                             |
-   EvaluationRecord                     |
-          |                             |
-    JSON / CSV Reports                  |
-          |                             |
-   Streamlit Dashboard                  |
+   |                |                    |
+   +-------+--------+                    |
+           |                             |
+    Benchmark Runners                    |
+           |                             |
+    EvaluationRecord                     |
+           |                             |
+     JSON / CSV Reports                  |
+           |                             |
+    Streamlit Dashboard                  |
                                         |
-                              Explore & Audit
+                               Explore & Audit
 ```
 
 ### 1. Deterministic Evaluation Engine
@@ -254,7 +254,7 @@ This allows different provider integrations to feed a consistent evaluation work
 
 BhashaBench has two visualization interfaces:
 
-- **React + Vite frontend:** The deployed, read-only evidence explorer.
+- **React + Vite frontend:** The deployed evidence explorer.
 - **Streamlit dashboard:** A local research dashboard for exploring benchmark outputs and integration records.
 
 Both are separate from the deterministic evaluation engine.
@@ -776,7 +776,99 @@ The website also includes:
 - Language information modal.
 - Footer navigation to the project and documentation.
 
-### Static Evidence Export
+---
+
+## Phase 3B: Content Studio
+
+Content Studio extends the React/Vite evaluation console with a workspace for preparing, validating, and exporting multilingual evaluation drafts.
+
+It was implemented as a separate feature and subsequently merged into `main` through PR #6.
+
+### Draft Management
+
+Content Studio supports:
+
+- Creating new evaluation drafts.
+- Editing existing drafts.
+- Deleting local drafts.
+- Editing structured form fields.
+- Working with raw JSON.
+- Validating draft data before export.
+- Previewing sanitized JSON.
+- Downloading validated JSON files.
+
+### Drafts vs. Evidence
+
+BhashaBench distinguishes unreviewed drafts from existing evaluation evidence.
+
+**Drafts:**
+
+- Marked with `prompt_status: "draft"`.
+- Marked with `native_reviewer_verified: false`.
+- Use `status: "draft"`.
+- Use `mode: "offline_fixture"`.
+- Start with empty `metrics: {}`.
+- Cannot claim live execution or invent evaluation scores.
+
+**Evidence:**
+
+- Existing evidence records remain read-only.
+- Records can be filtered by language and capability.
+- Existing evaluation metadata can be inspected.
+- Draft editing does not modify the original published evidence.
+
+### Validation
+
+The Content Studio validates:
+
+- Required fields, including `product`, `capability`, `input_id`, `language`, `evaluation_type`, `status`, `mode`, and `input`.
+- Supported language codes.
+- Expected-output requirements for applicable evaluation types.
+- JSON structure.
+- Draft provenance.
+- Evaluation status and execution mode.
+
+### Local Persistence
+
+Drafts are stored in browser `localStorage` under:
+
+```text
+bhashabench-content-drafts
+```
+
+They remain local to the browser and are not synchronized with a server or GitHub repository.
+
+### Export
+
+Validated drafts can be previewed and downloaded as JSON.
+
+The export process applies sanitization before generated data is downloaded.
+
+Content Studio does not execute live Sarvam API requests or automatically promote drafts into verified live evidence.
+
+### Implementation Files
+
+| File | Responsibility |
+|---|---|
+| `frontend/src/components/ContentStudio.jsx` | Content Studio interface |
+| `frontend/src/utils/contentStudio.js` | Draft management, validation, and browser-side sanitization |
+| `frontend/scripts/test_content_studio.mjs` | JavaScript Content Studio tests |
+| `backend/app/metrics/export_sanitizer.py` | Python export sanitization |
+| `backend/tests/test_content_studio_security.py` | Security and sanitization tests |
+| `frontend/scripts/export_evidence.py` | Static evidence export pipeline |
+
+### Architecture & Limitations
+
+- Content Studio runs client-side.
+- It does not require browser-side API credentials.
+- It does not make live Sarvam API calls.
+- It does not expose backend write endpoints.
+- Drafts are stored locally.
+- Server-side persistence and automatic evidence promotion are intentionally unsupported.
+
+---
+
+## Static Evidence Export
 
 `frontend/scripts/export_evidence.py`
 
@@ -801,7 +893,7 @@ frontend/
     └── export_evidence.py
 ```
 
-The published frontend includes 37 curated WAV recordings.
+The published frontend includes curated WAV recordings.
 
 The export process is designed to remove credentials, tokens, signed URLs, and local filesystem paths from public evidence.
 
@@ -818,11 +910,15 @@ bhashabench/
 │   ├── app/
 │   │   ├── adapters/
 │   │   ├── metrics/
+│   │   │   ├── schema.py
+│   │   │   ├── numeric.py
+│   │   │   └── export_sanitizer.py
 │   │   ├── main.py
 │   │   └── phase1_workflow.py
 │   │
 │   ├── scripts/
 │   ├── tests/
+│   │   └── test_content_studio_security.py
 │   ├── requirements.txt
 │   └── .env.example
 │
@@ -838,13 +934,20 @@ bhashabench/
 │   ├── public/
 │   │   ├── audio/
 │   │   └── data/
+│   │
 │   ├── scripts/
-│   │   └── export_evidence.py
+│   │   ├── export_evidence.py
+│   │   └── test_content_studio.mjs
+│   │
 │   ├── src/
 │   │   ├── components/
+│   │   │   └── ContentStudio.jsx
+│   │   ├── utils/
+│   │   │   └── contentStudio.js
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
+│   │
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
@@ -901,9 +1004,9 @@ From the repository root:
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-The latest recorded full-suite verification reported 1,219 passing offline tests.
-
 The offline tests use mocked or predefined data where appropriate. They do not require live API credentials or consume model credits.
+
+The exact collected test count should be confirmed against the current checkout before publishing a numeric test-count badge.
 
 ### 4. Run the FastAPI Evaluation API
 
@@ -1144,40 +1247,19 @@ Request validation rejects unknown fields and text values longer than 10,000 cha
 
 ---
 
-## Phase 3B: Content Studio
-
-Content Studio extends the static React/Vite console (`frontend/src/components/ContentStudio.jsx`) with a workspace for preparing, validating, and exporting multilingual evaluation drafts alongside read-only evidence.
-
-### Drafts vs. Evidence
-
-- **Drafts (Local, Unreviewed):** New or edited evaluation items are explicitly marked with `prompt_status: "draft"`, `native_reviewer_verified: false`, `mode: "offline_fixture"`, `status: "draft"`, and empty `metrics: {}`. Drafts cannot claim `mode: "live"` or invent evaluation scores.
-- **Evidence (Read-Only):** Existing records from `frontend/public/data/integrations.json` can be browsed, filtered by `language` and `capability`, and inspected for expected outputs and evaluation metadata without modifying source evidence.
-
-### Supported Operations & Validation
-
-- Create, edit, and delete local drafts via form fields or raw JSON (`frontend/src/utils/contentStudio.js`).
-- Validate required fields (`product`, `capability`, `input_id`, `language`, `evaluation_type`, `status`, `mode`, `input`), supported BCP-47 language codes, expected output presence for `translate`/`field_extraction`/`transcribe`/`numeric_preservation`, valid JSON structure, and draft provenance before export.
-- Preview sanitized JSON and download validated `.json` drafts.
-
-### Export Sanitization
-
-Both the Python export pipeline (`backend/app/metrics/export_sanitizer.py`, used by `frontend/scripts/export_evidence.py`) and the browser exporter (`sanitizeExportData` in `frontend/src/utils/contentStudio.js`) strip presigned S3 URLs (`X-Amz-*`), AWS temporary credentials (`ASIA...`/`AKIA...`), API keys, Bearer tokens, environment secret patterns, and local user paths while preserving legitimate content and public model aliases such as `sarvam-latest-tts`.
-
-### Architecture & Limitations
-
-- **Static Vercel architecture:** Content Studio runs 100% client-side with zero live Sarvam API calls, zero browser-side credentials, and no backend write endpoints.
-- **Local persistence:** Drafts are stored only in browser `localStorage` (`bhashabench-content-drafts`) and are not synced to a server or repository.
-- **Unsupported:** Server-side persistence, live API execution from the browser, and automatic promotion of drafts to verified `live` evidence are intentionally unsupported.
-
----
-
 ## Testing and Verification
 
-The latest recorded full backend test-suite verification reported:
+BhashaBench uses offline tests, integration tests, and live smoke tests to evaluate different parts of the platform.
 
-**1,219 offline tests passed.**
+### Backend Testing
 
-Coverage includes:
+Run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
+Coverage areas include:
 
 - Deterministic evaluation metrics.
 - Numeric and entity normalization.
@@ -1192,10 +1274,36 @@ Coverage includes:
 - Voice Agents adapter and smoke-test behavior.
 - Dashboard sections and execution-mode separation.
 - Dataset structure.
+- Export sanitization and security behavior.
 
-These are the latest recorded results, not a claim that a fresh test run has been performed for every deployment.
+### Content Studio Testing
 
-Live smoke tests are separate from offline pytest tests.
+The Content Studio has a dedicated JavaScript test script:
+
+```powershell
+cd frontend
+node scripts/test_content_studio.mjs
+```
+
+This covers the browser-side Content Studio utilities and related validation behavior.
+
+### Frontend Production Build
+
+From the frontend directory:
+
+```powershell
+npm run build
+```
+
+### Verification Notes
+
+- Offline pytest tests and live provider smoke tests are separate.
+- Live smoke tests may consume API credits.
+- A successful production build does not establish that every browser interaction has been visually verified.
+- Browser-level visual verification should be performed separately across the relevant UI states.
+- The exact current pytest collection count should be confirmed before adding a numeric test badge.
+
+Test results should be interpreted according to the specific environment and execution mode in which they were produced.
 
 ---
 
@@ -1203,14 +1311,50 @@ Live smoke tests are separate from offline pytest tests.
 
 BhashaBench separates public evidence from local execution credentials.
 
+### Credential Isolation
+
 - The hosted frontend does not make live Sarvam API requests.
 - The hosted frontend does not require users to enter an API key.
+- Credentials are configured locally for integrations that require live execution.
+- Voice Agents credentials are separate from general Sarvam credentials.
+- `.env` files must not be committed or published.
+
+### Static Evidence Protection
+
 - Static JSON and WAV files are curated exports.
 - Credentials, signed URLs, and local filesystem paths must not be included in public evidence.
-- `.env` files are excluded from Git.
 - Generated outputs and live integration evidence are kept in local output directories.
-- Voice Agents credentials are separate from general Sarvam credentials.
 - The early-access TTS configuration is represented publicly only by `sarvam-latest-tts`.
+
+### Export Sanitization
+
+The Python export sanitizer is located at:
+
+`backend/app/metrics/export_sanitizer.py`
+
+The browser-side sanitizer is implemented in:
+
+`frontend/src/utils/contentStudio.js`
+
+The sanitization workflow is designed to detect and remove sensitive values, including:
+
+- Presigned S3 URLs and `X-Amz-*` parameters.
+- AWS temporary credentials and access-key patterns.
+- API keys.
+- Bearer tokens.
+- Environment secret patterns.
+- Local user filesystem paths.
+
+The goal is to prevent sensitive execution details from leaking into downloadable or published evidence.
+
+### Content Studio Data Handling
+
+- Drafts are stored in browser `localStorage`.
+- Drafts are not synchronized with a server.
+- Drafts remain distinct from verified evaluation evidence.
+- Exported drafts pass through sanitization.
+- Content Studio does not execute live Sarvam API requests.
+- Drafts cannot automatically become verified live evidence.
 
 The hosted console is intended for exploring published evidence, not submitting private user data or running arbitrary live API requests.
 
@@ -1234,6 +1378,8 @@ Important limitations include:
 10. **Token Factory:** The recorded model comparison uses a single prompt and is not a general model-quality ranking.
 11. **Dictate:** The recorded sample is synthetic model-generated audio, not independently recorded human speech.
 12. **Voice Agents:** The live CALL-mode evaluation is based on one synthetic session. The offline re-score is not a second live execution.
+13. **Content Studio:** Drafts are stored in browser `localStorage` and are not synchronized across browsers or devices.
+14. **Browser verification:** Production builds and automated tests do not replace complete manual visual and interaction testing.
 
 Results should be interpreted within the scope of their underlying evidence.
 
@@ -1255,6 +1401,8 @@ Potential future improvements include:
 - Calibrate Prism thresholds against labelled evaluation data.
 - Add experiment history and richer reproducibility metadata.
 - Improve language-specific numeric and entity normalization.
+- Explore optional persistence for Content Studio drafts without compromising evidence provenance.
+- Expand browser-level visual and interaction verification.
 
 ---
 
@@ -1284,7 +1432,7 @@ BhashaBench is developed as an open-source evaluation project.
 
 Before reusing or redistributing the repository, check the license included in the source repository.
 
-Contributions that improve deterministic evaluation, multilingual reference quality, reproducibility, and methodological transparency are welcome.
+Contributions that improve deterministic evaluation, multilingual reference quality, reproducibility, security, and methodological transparency are welcome.
 
 ---
 
