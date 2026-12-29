@@ -1144,6 +1144,33 @@ Request validation rejects unknown fields and text values longer than 10,000 cha
 
 ---
 
+## Phase 3B: Content Studio
+
+Content Studio extends the static React/Vite console (`frontend/src/components/ContentStudio.jsx`) with a workspace for preparing, validating, and exporting multilingual evaluation drafts alongside read-only evidence.
+
+### Drafts vs. Evidence
+
+- **Drafts (Local, Unreviewed):** New or edited evaluation items are explicitly marked with `prompt_status: "draft"`, `native_reviewer_verified: false`, `mode: "offline_fixture"`, `status: "draft"`, and empty `metrics: {}`. Drafts cannot claim `mode: "live"` or invent evaluation scores.
+- **Evidence (Read-Only):** Existing records from `frontend/public/data/integrations.json` can be browsed, filtered by `language` and `capability`, and inspected for expected outputs and evaluation metadata without modifying source evidence.
+
+### Supported Operations & Validation
+
+- Create, edit, and delete local drafts via form fields or raw JSON (`frontend/src/utils/contentStudio.js`).
+- Validate required fields (`product`, `capability`, `input_id`, `language`, `evaluation_type`, `status`, `mode`, `input`), supported BCP-47 language codes, expected output presence for `translate`/`field_extraction`/`transcribe`/`numeric_preservation`, valid JSON structure, and draft provenance before export.
+- Preview sanitized JSON and download validated `.json` drafts.
+
+### Export Sanitization
+
+Both the Python export pipeline (`backend/app/metrics/export_sanitizer.py`, used by `frontend/scripts/export_evidence.py`) and the browser exporter (`sanitizeExportData` in `frontend/src/utils/contentStudio.js`) strip presigned S3 URLs (`X-Amz-*`), AWS temporary credentials (`ASIA...`/`AKIA...`), API keys, Bearer tokens, environment secret patterns, and local user paths while preserving legitimate content and public model aliases such as `sarvam-latest-tts`.
+
+### Architecture & Limitations
+
+- **Static Vercel architecture:** Content Studio runs 100% client-side with zero live Sarvam API calls, zero browser-side credentials, and no backend write endpoints.
+- **Local persistence:** Drafts are stored only in browser `localStorage` (`bhashabench-content-drafts`) and are not synced to a server or repository.
+- **Unsupported:** Server-side persistence, live API execution from the browser, and automatic promotion of drafts to verified `live` evidence are intentionally unsupported.
+
+---
+
 ## Testing and Verification
 
 The latest recorded full backend test-suite verification reported:

@@ -2,37 +2,26 @@
 
 import json
 from pathlib import Path
-import re
 import shutil
+import sys
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.metrics.export_sanitizer import sanitize_export_value  # noqa: E402
+
 OUTPUTS = ROOT / "outputs"
 FRONTEND_PUBLIC = ROOT / "frontend" / "public"
 DATA_DIR = FRONTEND_PUBLIC / "data"
 AUDIO_DIR = FRONTEND_PUBLIC / "audio"
 
 MAX_AUDIO_BYTES = 20 * 1024 * 1024
-PRIVATE_KEYS = ("api_key", "token", "signed_url", "authorization", "endpoint_url", "secret")
 
 
 def sanitize_value(value: Any) -> Any:
-    if isinstance(value, dict):
-        cleaned = {}
-        for k, v in value.items():
-            if any(pk in k.lower() for pk in PRIVATE_KEYS):
-                continue
-            cleaned[k] = sanitize_value(v)
-        return cleaned
-    if isinstance(value, list):
-        return [sanitize_value(item) for item in value]
-    if isinstance(value, str):
-        # Strip any accidental Windows/POSIX user paths or signed query tokens
-        value = re.sub(r"[A-Za-z]:\\Users\\[^\s\"']+", "[local-path]", value)
-        value = re.sub(r"https?://[^\s\"']*\?(?:[^\"'\s]*token=[^\"'\s]*)", "[redacted-url]", value)
-        value = re.sub(r"wss?://[^\s\"']+", "[redacted-ws-url]", value)
-        return value
-    return value
+    cleaned, _ = sanitize_export_value(value)
+    return cleaned
 
 
 def write_json(name: str, payload: Any) -> None:

@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Playground from "./components/Playground";
 import VoiceLab from "./components/VoiceLab";
 import BetaFindings from "./components/BetaFindings";
+import ContentStudio from "./components/ContentStudio";
 import Footer from "./components/Footer";
 import WaveformBackground from "./components/WaveformBackground";
 
@@ -141,6 +142,9 @@ export default function App() {
                 />
               )}
               {activeTab === "beta_findings" && <BetaFindings />}
+              {activeTab === "content_studio" && (
+                <ContentStudio integrations={data.integrations} />
+              )}
             </>
           )}
         </main>
