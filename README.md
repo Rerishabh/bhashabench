@@ -13,6 +13,9 @@
 **Live Evaluation Console:** [bhashabench.vercel.app](https://bhashabench.vercel.app/)  
 **Source Code:** [github.com/Rerishabh/bhashabench](https://github.com/Rerishabh/bhashabench)
 
+**Demo Video:** [youtu.be/OJ07n9KmQug](https://youtu.be/OJ07n9KmQug)
+
+
 **Sarvam Year-End Hackathon 2026**  
 **Track:** Beta Testers  
 **Category:** Multilingual AI Evaluation & Reliability Engineering
